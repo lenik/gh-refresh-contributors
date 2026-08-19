@@ -1,3 +1,11 @@
+gh-utils-lenik (1.5.0) unstable; urgency=medium
+
+  * gh-makerelease: when rpm/Makefile exists, build dist and RPM
+    (`make -C rpm rpm srpm`) and attach the tarball plus binary/source
+    RPMs to the GitHub release (otherwise keep git archive).
+
+ -- Lenik (谢继雷) <lenik@bodz.net>  Thu, 20 Aug 2026 01:40:00 +0800
+
 gh-utils-lenik (1.4.4) unstable; urgency=medium
 
   * Publish to open-vsx and visualstudio marketplace for vsix projects.

@@ -290,6 +290,28 @@ function find_changes_file() {
     done < <(awk -F': ' '/^Source:/ {print $2}' "$project_dir/debian/control")
 }
 
+function has_rpm_makefile() {
+    [ -f "$1/rpm/Makefile" ]
+}
+
+function build_dist_rpm() {
+    local projectdir="$1"
+    has_rpm_makefile "$projectdir" || return 0
+    _log1 "Building dist and RPM (rpm/Makefile)"
+    # rpm depends on spec/dist; srpm is a separate RPM source package.
+    run make -C "$projectdir/rpm" rpm srpm
+}
+
+function find_rpm_artifacts() {
+    local projectdir="$1"
+    local topdir="$projectdir/rpmbuild"
+    local f
+    [ -d "$topdir" ] || return 0
+    for f in "$topdir"/RPMS/*/*.rpm "$topdir"/SRPMS/*.rpm; do
+        [ -f "$f" ] && echo "$f"
+    done
+}
+
 # Get release notes
 function get_release_notes() {
     local type="$1"
@@ -346,6 +368,18 @@ function check_prereqs() {
             fi
             if [ "$n_tool" -eq 0 ]; then
                 quit "debuild or dpkg-buildpackage not found."
+            fi
+            if has_rpm_makefile "$projectdir"; then
+                if command -v make &>/dev/null; then
+                    _log1 "  ✅ make available (rpm/)"
+                else
+                    quit "make not found (required for rpm/Makefile)."
+                fi
+                if command -v rpmbuild &>/dev/null; then
+                    _log1 "  ✅ rpmbuild available"
+                else
+                    quit "rpmbuild not found (required for rpm/Makefile)."
+                fi
             fi
             ;;
         vsix|nodejs)
@@ -434,6 +468,11 @@ function main() {
         return 1
     fi
 
+    if ! build_dist_rpm "$projectdir"; then
+        quit "RPM/dist build failed."
+        return 1
+    fi
+
     if [ "$project_type" == "vsix" ] && [ "$opt_local" == 0 ]; then
         publish_vsix_marketplaces "$projectdir" "$pkgname" "$version"
     fi
@@ -477,19 +516,38 @@ function main() {
     fi
 
     # Find attachments
-        local attachments=( "${deb_files[@]}" )
+        local attachments=()
         local att
+        if [ "$project_type" == "debian" ]; then
+            attachments+=( "${deb_files[@]}" )
+        fi
         while IFS= read -r att; do
             [ -n "$att" ] && attachments+=( "$att" )
         done < <(find_attachments "$project_type" "$projectdir" "$version" "$pkgname")
-        [ ${#attachments[@]} -gt 0 ] || quit "No build artifacts produced."
-        _log1 "Attachments: ${attachments[*]}"
+        while IFS= read -r att; do
+            [ -n "$att" ] && attachments+=( "$att" )
+        done < <(find_rpm_artifacts "$projectdir")
 
-    # create source tarball
-        local tarball
-        _log1 "Creating source tarball preserving original sources"
-        tarball="${pkgname}-${version}.tar.gz"
-        run git archive --format=tar.gz --prefix="${pkgname}-${version}/" -o "$tarball" HEAD
+    # Source tarball: prefer rpm/Makefile dist; else git archive.
+        local tarball=""
+        local f
+        for f in "$projectdir"/rpmbuild/SOURCES/"${pkgname}"-*.tar.xz \
+                 "$projectdir"/rpmbuild/SOURCES/"${pkgname}"-*.tar.gz; do
+            if [ -f "$f" ]; then
+                tarball=$f
+                break
+            fi
+        done
+        if [ -z "$tarball" ]; then
+            _log1 "Creating source tarball preserving original sources"
+            tarball="${pkgname}-${version}.tar.gz"
+            run git archive --format=tar.gz --prefix="${pkgname}-${version}/" -o "$tarball" HEAD
+        else
+            _log1 "Using dist tarball $tarball"
+        fi
+
+        [ ${#attachments[@]} -gt 0 ] || [ -n "$tarball" ] || quit "No build artifacts produced."
+        _log1 "Attachments: $tarball ${attachments[*]}"
 
     # Get release notes
         local notes

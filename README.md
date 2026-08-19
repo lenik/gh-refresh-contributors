@@ -32,7 +32,7 @@ gh-refresh-contributors [OPTIONS]
 
 ### gh-makerelease
 
-Create a GitHub release with auto-detected project type. Detects debian (if `debian/control` exists), vsix (if `package.json` contains `vsce package` script), or nodejs (if `package.json` exists) projects.
+Detects debian (if `debian/control` exists), vsix (if `package.json` contains `vsce package` script), or nodejs (if `package.json` exists) projects. When `rpm/Makefile` is present, also builds a source tarball and RPM packages (`make -C rpm rpm srpm`) and attaches them to the GitHub release.
 
 ```bash
 gh-makerelease [OPTIONS]
@@ -49,7 +49,7 @@ gh-makerelease [OPTIONS]
 
 | Type | Version Source | Build Command | Release Attachments |
 |------|---------------|---------------|---------------------|
-| debian | `debian/changelog` | `debuild -b -us -uc` | `{pkg}_{version}_*.deb` + source tarball |
+| debian | `debian/changelog` | `debuild -b` (+ `make -C rpm rpm srpm` when `rpm/Makefile` exists) | `{pkg}_{version}_*.deb` + dist tarball + `.rpm` / `.src.rpm` |
 | vsix | `package.json` | `pnpm package` | `{pkg}-{version}.vsix` |
 | nodejs | `package.json` | `pnpm package` | `{pkg}-{version}-dist.zip` |
 

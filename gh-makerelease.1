@@ -1,6 +1,6 @@
 .\" Copyright (C) 2026 Lenik <gh-utils-lenik@bodz.net>
 .\" License: GPL-2.0-or-later
-.TH GH-MAKERELEASE 1 "2026-03-01" "gh-makerelease 1.1" "User Commands"
+.TH GH-MAKERELEASE 1 "2026-08-20" "gh-makerelease 1.5" "User Commands"
 .SH NAME
 gh-makerelease \- create a GitHub release with auto-detected project type
 .SH SYNOPSIS
@@ -14,7 +14,11 @@ release with a source tarball and build outputs. Requires \fBgh\fR(1)
 authenticated for GitHub.
 .PP
 For \fIdebian\fR projects it runs \fBdebuild\fR(1) or
-\fBdpkg-buildpackage\fR(1); for \fIvsix\fR and \fInodejs\fR it runs
+\fBdpkg-buildpackage\fR(1). If \fIrpm/Makefile\fR exists, it also runs
+\fBmake \-C rpm rpm srpm\fR (source tarball under \fIrpmbuild/SOURCES\fR,
+binary and source RPMs under \fIrpmbuild/RPMS\fR and \fIrpmbuild/SRPMS\fR)
+and attaches those files to the release. Without \fIrpm/Makefile\fR the
+source tarball is \fBgit archive\fR. For \fIvsix\fR and \fInodejs\fR it runs
 \fBpnpm package\fR. Release notes come from \fIdebian/changelog\fR (debian)
 or the latest commit message (vsix/nodejs).
 .SS VSIX extensions
