@@ -5,8 +5,13 @@
 
     . shlib-import cliboot
 
+    option -b --build-binary    "Debian binary-only build (no .dsc)"
     option -n --no-pre-clean    "Reuse build cache"
-    option -u --unsigned        "Build unsigned packages"
+    option -u --upload          "Reuse existing artifacts; build only if missing"
+    option    --unsigned        "Build unsigned packages"
+    option -d --docker          "Build debian package with build4 (Docker)"
+    option -B --base-image =IMAGE "build4 target image (default: b4f-debian:trixie)"
+    option -s --docker-server =SERVER "Run build4 over SSH on SERVER (implies -d)"
     option -l --local           "Build in local, no tag/push/release"
     option -f --force           "Replace existing release and tag if present"
     option -v --verbose         "Verbose logging"
@@ -15,16 +20,33 @@
 
     opt_force=
     opt_local=0
+    opt_upload=0
+    opt_docker=0
+    # b4f-<distro>:<dist> == <distro>:<dist> with CDN mirrors preconfigured
+    opt_base_image=b4f-debian:trixie
+    opt_docker_server=
 
+    # Default: full build (source + binary) so .dsc is produced for the release.
     # -b: Equivalent to --build=binary or --build=any,all
     # -us: --unsigned-source
     # -uc: --unsigned-changes
-    dpkg_buildopts=( -b  )
+    dpkg_buildopts=( )
 
 function setopt() {
     case "$1" in
-        -u|--unsigned)
+        -b|--build-binary)
+            dpkg_buildopts+=( -b );;
+        -u|--upload)
+            opt_upload=1;;
+        --unsigned)
             dpkg_buildopts+=( -us -uc );;
+        -d|--docker)
+            opt_docker=1;;
+        -B|--base-image)
+            opt_base_image="$2";;
+        -s|--docker-server)
+            opt_docker_server="$2"
+            opt_docker=1;;
         -n|--no-pre-clean)
             dpkg_buildopts+=( -nc );;
         -l|--local)
@@ -182,6 +204,168 @@ function make_build_dir() {
     esac
 }
 
+# Ensure the target image works with build4 (clear interactive ENTRYPOINT if needed).
+# Prints the image name to use with build4 -t (stdout must be only the image name).
+function prepare_build4_image() {
+    local src="$1"
+    local name tag dst
+    if [[ "$src" == *:* ]]; then
+        name="${src%:*}"
+        tag="${src##*:}"
+    else
+        name="$src"
+        tag=latest
+    fi
+    dst="${name}:${tag}-build4"
+
+    _log1 "Preparing build4 image $dst from $src"
+    docker pull "$src" >&2 || true
+    # Interactive ENTRYPOINT ["/bin/bash","-i"] breaks build4's sh -c / argv form.
+    if ! printf 'FROM %s\nENTRYPOINT []\n' "$src" | docker build -t "$dst" - >&2; then
+        quit "Could not prepare build4 image from $src"
+    fi
+    printf '%s\n' "$dst"
+}
+
+# Debian build via build4(1).
+# build4 mounts cwd at -w; we cd to the package parent and run from /workspace/<name>
+# so debuild can write sibling .deb/.dsc next to the package dir.
+function build4_debian() {
+    local projectdir="$1"
+    local parent name opts_q target build_cmd
+    parent=$(dirname "$projectdir")
+    name=$(basename "$projectdir")
+    printf -v opts_q '%q ' "${dpkg_buildopts[@]}"
+
+    command -v build4 &>/dev/null || quit "build4 not found (required for -d/--docker)."
+    command -v docker &>/dev/null || quit "docker not found (required for -d/--docker)."
+
+    target=$(prepare_build4_image "$opt_base_image")
+    _log1 "build4 target=$target (from $opt_base_image) package=$name"
+
+    # Single argv string: build4's cache mode joins BUILD_CMD with spaces and re-parses.
+    build_cmd=$(cat <<EOF
+bash -lc $(printf %q "set -euo pipefail
+cd $(printf %q "$name")
+if ! command -v debuild >/dev/null 2>&1 && ! command -v dpkg-buildpackage >/dev/null 2>&1; then
+  export DEBIAN_FRONTEND=noninteractive
+  apt-get update -qq
+  apt-get install -y -qq --no-install-recommends build-essential debhelper devscripts dpkg-dev fakeroot
+fi
+if command -v mk-build-deps >/dev/null 2>&1 && [ -f debian/control ]; then
+  mk-build-deps -i -r -t 'apt-get -y --no-install-recommends' || true
+fi
+if command -v debuild >/dev/null 2>&1; then
+  debuild ${opts_q}
+else
+  dpkg-buildpackage ${opts_q}
+fi")
+EOF
+)
+
+    (
+        cd "$parent" || exit 1
+        run build4 -t "$target" -w /workspace -- "$build_cmd"
+    )
+}
+
+# Run build4 on a remote SSH host: rsync tree, build4, rsync artifacts back.
+function build4_debian_remote() {
+    local projectdir="$1"
+    local server="$opt_docker_server"
+    local parent name remote_root remote_parent remote_pkg opts_q
+    parent=$(dirname "$projectdir")
+    name=$(basename "$projectdir")
+    printf -v opts_q '%q ' "${dpkg_buildopts[@]}"
+
+    _log1 "build4 remote ssh=$server base-image=$opt_base_image"
+    command -v rsync &>/dev/null || quit "rsync not found (required for -s/--docker-server)."
+
+    remote_root=$(ssh -o BatchMode=yes "$server" 'mktemp -d /tmp/gh-makerelease-XXXXXX') \
+        || quit "Could not create remote temp dir on $server."
+    remote_parent="$remote_root/work"
+    remote_pkg="$remote_parent/$name"
+
+    _log1 "Remote workdir: $server:$remote_pkg"
+    ssh -o BatchMode=yes "$server" "mkdir -p $(printf %q "$remote_pkg")"
+    run rsync -a --delete \
+        --exclude '.git/modules/' \
+        "$projectdir"/ "$server:$remote_pkg"/
+
+    local build_inner build_cmd remote_script
+    build_inner=$(cat <<INNER
+set -euo pipefail
+cd $(printf %q "$name")
+if ! command -v debuild >/dev/null 2>&1 && ! command -v dpkg-buildpackage >/dev/null 2>&1; then
+  export DEBIAN_FRONTEND=noninteractive
+  apt-get update -qq
+  apt-get install -y -qq --no-install-recommends build-essential debhelper devscripts dpkg-dev fakeroot
+fi
+if command -v mk-build-deps >/dev/null 2>&1 && [ -f debian/control ]; then
+  mk-build-deps -i -r -t 'apt-get -y --no-install-recommends' || true
+fi
+if command -v debuild >/dev/null 2>&1; then
+  debuild ${opts_q}
+else
+  dpkg-buildpackage ${opts_q}
+fi
+INNER
+)
+    build_cmd="bash -lc $(printf %q "$build_inner")"
+
+    remote_script=$(cat <<EOF
+set -euo pipefail
+command -v build4 >/dev/null || { echo "build4 not found on ${server}" >&2; exit 1; }
+command -v docker >/dev/null || { echo "docker not found on ${server}" >&2; exit 1; }
+docker pull $(printf %q "$opt_base_image") || true
+src=$(printf %q "$opt_base_image")
+if [[ "\$src" == *:* ]]; then
+  dst="\${src%:*}:\${src##*:}-build4"
+else
+  dst="\${src}:latest-build4"
+fi
+printf 'FROM %s\\nENTRYPOINT []\\n' "\$src" | docker build -t "\$dst" -
+cd $(printf %q "$remote_parent")
+build4 -t "\$dst" -w /workspace -- $(printf %q "$build_cmd")
+EOF
+)
+    if ! ssh -o BatchMode=yes "$server" "bash -s" <<<"$remote_script"; then
+        ssh -o BatchMode=yes "$server" "rm -rf $(printf %q "$remote_root")" >/dev/null 2>&1 || true
+        quit "Remote build4 failed on $server."
+    fi
+
+    run rsync -a \
+        --include="${name}_*.deb" \
+        --include="${name}-*_*.deb" \
+        --include="${name}_*.dsc" \
+        --include="${name}_*.changes" \
+        --include="${name}_*.buildinfo" \
+        --include="${name}_*.tar.*" \
+        --include="${name}_*.orig.tar.*" \
+        --include="${name}_*.debian.tar.*" \
+        --exclude='*' \
+        "$server:$remote_parent"/ "$parent"/
+
+    ssh -o BatchMode=yes "$server" "rm -rf $(printf %q "$remote_root")" >/dev/null 2>&1 || true
+}
+
+function build_debian_package() {
+    local projectdir="$1"
+    if [ "$opt_docker" == 1 ]; then
+        if [ -n "$opt_docker_server" ]; then
+            build4_debian_remote "$projectdir"
+        else
+            build4_debian "$projectdir"
+        fi
+    else
+        if command -v debuild &>/dev/null; then
+            run debuild           "${dpkg_buildopts[@]}"
+        else
+            run dpkg-buildpackage "${dpkg_buildopts[@]}"
+        fi
+    fi
+}
+
 # Build project by type
 function build_project() {
     local type="$1"
@@ -193,22 +377,19 @@ function build_project() {
     case "$type" in
         debian)
             _log1 "Building debian package"
-            # if [ -n "${outputdir}" ]; then
-            #     dpkg_buildopts+=( --outdir="${outputdir}" )
-            #     dpkg_buildopts+=( --buildinfo-option=-u${outputdir}" )
-            #     dpkg_buildopts+=( --preserve-envvar=ARTIFACTS_DIR )
-            # fi
-            if command -v debuild &>/dev/null; then
-                run debuild           "${dpkg_buildopts[@]}"
-            else
-                run dpkg-buildpackage "${dpkg_buildopts[@]}"
-            fi
+            build_debian_package "$projectdir"
             ;;
         vsix)
+            if [ "$opt_docker" == 1 ]; then
+                quit "Docker/build4 (-d/-s) is only supported for debian projects."
+            fi
             _log1 "Building vsix package"
             run pnpm package
             ;;
         nodejs)
+            if [ "$opt_docker" == 1 ]; then
+                quit "Docker/build4 (-d/-s) is only supported for debian projects."
+            fi
             _log1 "Building nodejs package"
             run pnpm package
             ;;
@@ -294,6 +475,56 @@ function has_rpm_makefile() {
     [ -f "$1/rpm/Makefile" ]
 }
 
+# True if local tag resolves to HEAD (annotated tags peeled to commit).
+function tag_points_at_head() {
+    local tag="$1"
+    local tip
+    tip=$(git rev-parse "${tag}^{commit}" 2>/dev/null) || return 1
+    [ "$tip" = "$(git rev-parse HEAD)" ]
+}
+
+# True if origin has the tag and it points at HEAD.
+function remote_tag_points_at_head() {
+    local tag="$1"
+    local remote_sha head_sha
+    head_sha=$(git rev-parse HEAD)
+    remote_sha=$(git ls-remote origin "refs/tags/${tag}^{}" 2>/dev/null | awk '{print $1; exit}')
+    if [ -z "$remote_sha" ]; then
+        remote_sha=$(git ls-remote origin "refs/tags/${tag}" 2>/dev/null | awk '{print $1; exit}')
+    fi
+    [ -n "$remote_sha" ] && [ "$remote_sha" = "$head_sha" ]
+}
+
+# True if version-scoped build outputs already exist (for --upload reuse).
+function have_build_artifacts() {
+    local type="$1"
+    local projectdir="$2"
+    local version="$3"
+    local pkg="$4"
+    local builddir="$5"
+    local f
+
+    case "$type" in
+        debian)
+            f=$(find_deb_files "$projectdir" "$builddir" "$version" | head -n1)
+            [ -n "$f" ] || return 1
+            ;;
+        vsix|nodejs)
+            f=$(find_attachments "$type" "$projectdir" "$version" "$pkg" | head -n1)
+            [ -n "$f" ] || return 1
+            ;;
+        *)
+            return 1
+            ;;
+    esac
+
+    if has_rpm_makefile "$projectdir"; then
+        f=$(find_rpm_artifacts "$projectdir" "$pkg" "$version" | head -n1)
+        [ -n "$f" ] || return 1
+    fi
+    return 0
+}
+
 function build_dist_rpm() {
     local projectdir="$1"
     has_rpm_makefile "$projectdir" || return 0
@@ -302,14 +533,57 @@ function build_dist_rpm() {
     run make -C "$projectdir/rpm" rpm srpm
 }
 
+# RPM/SRPM for this release only: name-version-*.rpm (exclude older builds left in rpmbuild/).
 function find_rpm_artifacts() {
     local projectdir="$1"
+    local pkg="$2"
+    local version="$3"
     local topdir="$projectdir/rpmbuild"
     local f
     [ -d "$topdir" ] || return 0
-    for f in "$topdir"/RPMS/*/*.rpm "$topdir"/SRPMS/*.rpm; do
+    for f in "$topdir"/RPMS/*/"${pkg}-${version}"-*.rpm \
+             "$topdir"/SRPMS/"${pkg}-${version}"-*.rpm; do
         [ -f "$f" ] && echo "$f"
     done
+}
+
+# Prefer dist tarball matching release version; do not pick leftover git-describe names.
+function find_dist_tarball() {
+    local projectdir="$1"
+    local pkg="$2"
+    local version="$3"
+    local f
+    for f in "$projectdir"/rpmbuild/SOURCES/"${pkg}-${version}".tar.xz \
+             "$projectdir"/rpmbuild/SOURCES/"${pkg}-${version}".tar.gz \
+             "$projectdir"/rpmbuild/SOURCES/"${pkg}_${version}".orig.tar.xz \
+             "$projectdir"/rpmbuild/SOURCES/"${pkg}_${version}".orig.tar.gz; do
+        if [ -f "$f" ]; then
+            echo "$f"
+            return 0
+        fi
+    done
+    return 1
+}
+
+# Debian .dsc and companion source archives for this version (full/source build).
+function find_dsc_files() {
+    local project_dir="$1"
+    local output_dir="$2"
+    local version="$3"
+    local pkg f
+    while IFS= read -r pkg; do
+        if [ -n "$pkg" ]; then
+            for f in "$output_dir"/${pkg}_${version}.dsc \
+                     "$output_dir"/${pkg}_${version}.tar.xz \
+                     "$output_dir"/${pkg}_${version}.tar.gz \
+                     "$output_dir"/${pkg}_${version}.orig.tar.xz \
+                     "$output_dir"/${pkg}_${version}.orig.tar.gz \
+                     "$output_dir"/${pkg}_${version}.debian.tar.xz \
+                     "$output_dir"/${pkg}_${version}.debian.tar.gz; do
+                [ -f "$f" ] && echo "$f"
+            done
+        fi
+    done < <(awk -F': ' '/^Source:/ {print $2}' "$project_dir/debian/control")
 }
 
 # Get release notes
@@ -428,10 +702,18 @@ function main() {
     if [ "$opt_local" == 0 ]; then
         if [[ -z $opt_force ]]; then
             if git rev-parse "$tag" &>/dev/null; then
-                quit "Tag $tag already exists locally. Use -f to replace."
+                if tag_points_at_head "$tag"; then
+                    _log1 "Tag $tag already points at HEAD; reusing"
+                else
+                    quit "Tag $tag already exists locally (not on HEAD). Use -f to replace."
+                fi
             fi
             if git ls-remote origin "refs/tags/$tag" 2>/dev/null | grep -q .; then
-                quit "Tag $tag already exists on origin. Use -f to replace."
+                if remote_tag_points_at_head "$tag"; then
+                    _log1 "Origin tag $tag already points at HEAD; reusing"
+                else
+                    quit "Tag $tag already exists on origin (not on HEAD). Use -f to replace."
+                fi
             fi
             if gh release view "$tag" &>/dev/null; then
                 quit "Release $tag already exists. Use -f to replace."
@@ -451,7 +733,12 @@ function main() {
         if [[ -n $opt_force ]]; then
             run git push -f origin "$tag"
         else
-            run git push origin "$tag"
+            # Already-on-HEAD remote tag: push is a no-op / rejected as up-to-date-safe
+            if remote_tag_points_at_head "$tag" 2>/dev/null; then
+                _log1 "Skipping push: origin/$tag already at HEAD"
+            else
+                run git push origin "$tag"
+            fi
         fi
 
     # Build the project
@@ -463,14 +750,22 @@ function main() {
 
     # builddir not work, yet
     # --outdir, --buildinfo-option=-u... not working.
-    if ! build_project "$project_type" "$projectdir" "$version" "$pkgname"; then
-        quit "Build failed."
-        return 1
+    local need_build=1
+    if [ "$opt_upload" == 1 ] && have_build_artifacts "$project_type" "$projectdir" "$version" "$pkgname" "$builddir"; then
+        _log1 "Reusing existing build artifacts (--upload)"
+        need_build=0
     fi
 
-    if ! build_dist_rpm "$projectdir"; then
-        quit "RPM/dist build failed."
-        return 1
+    if [ "$need_build" == 1 ]; then
+        if ! build_project "$project_type" "$projectdir" "$version" "$pkgname"; then
+            quit "Build failed."
+            return 1
+        fi
+
+        if ! build_dist_rpm "$projectdir"; then
+            quit "RPM/dist build failed."
+            return 1
+        fi
     fi
 
     if [ "$project_type" == "vsix" ] && [ "$opt_local" == 0 ]; then
@@ -515,35 +810,30 @@ function main() {
         return 0
     fi
 
-    # Find attachments
+    # Find attachments (version-scoped; no leftover older builds).
         local attachments=()
         local att
         if [ "$project_type" == "debian" ]; then
             attachments+=( "${deb_files[@]}" )
+            while IFS= read -r att; do
+                [ -n "$att" ] && attachments+=( "$att" )
+            done < <(find_dsc_files "$projectdir" "$debdir" "$version")
         fi
         while IFS= read -r att; do
             [ -n "$att" ] && attachments+=( "$att" )
         done < <(find_attachments "$project_type" "$projectdir" "$version" "$pkgname")
         while IFS= read -r att; do
             [ -n "$att" ] && attachments+=( "$att" )
-        done < <(find_rpm_artifacts "$projectdir")
+        done < <(find_rpm_artifacts "$projectdir" "$pkgname" "$version")
 
-    # Source tarball: prefer rpm/Makefile dist; else git archive.
+    # Source tarball: prefer version-matching rpm dist; else git archive.
         local tarball=""
-        local f
-        for f in "$projectdir"/rpmbuild/SOURCES/"${pkgname}"-*.tar.xz \
-                 "$projectdir"/rpmbuild/SOURCES/"${pkgname}"-*.tar.gz; do
-            if [ -f "$f" ]; then
-                tarball=$f
-                break
-            fi
-        done
-        if [ -z "$tarball" ]; then
+        if tarball=$(find_dist_tarball "$projectdir" "$pkgname" "$version"); then
+            _log1 "Using dist tarball $tarball"
+        else
             _log1 "Creating source tarball preserving original sources"
             tarball="${pkgname}-${version}.tar.gz"
             run git archive --format=tar.gz --prefix="${pkgname}-${version}/" -o "$tarball" HEAD
-        else
-            _log1 "Using dist tarball $tarball"
         fi
 
         [ ${#attachments[@]} -gt 0 ] || [ -n "$tarball" ] || quit "No build artifacts produced."

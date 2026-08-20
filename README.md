@@ -40,6 +40,14 @@ gh-makerelease [OPTIONS]
 
 | Option | Description |
 |--------|-------------|
+| `-b`, `--build-binary` | Debian binary-only build (no `.dsc`; default is full source+binary) |
+| `-n`, `--no-pre-clean` | Reuse Debian build cache |
+| `-u`, `--upload` | Reuse existing artifacts; build only if missing |
+| `--unsigned` | Build unsigned Debian packages |
+| `-d`, `--docker` | Build debian package with `build4` (default image `b4f-debian:trixie`) |
+| `-B`, `--base-image IMAGE` | `build4 -t` image (`b4f-<distro>:<dist>` = distro with CDN mirrors) |
+| `-s`, `--docker-server SERVER` | Run `build4` over SSH on SERVER (implies `-d`) |
+| `-l`, `--local` | Build only; no tag/push/marketplace/release |
 | `-f`, `--force` | Replace existing release and tag if present |
 | `-v`, `--verbose` | Verbose logging |
 | `-q`, `--quiet` | Less output |
@@ -49,7 +57,7 @@ gh-makerelease [OPTIONS]
 
 | Type | Version Source | Build Command | Release Attachments |
 |------|---------------|---------------|---------------------|
-| debian | `debian/changelog` | `debuild -b` (+ `make -C rpm rpm srpm` when `rpm/Makefile` exists) | `{pkg}_{version}_*.deb` + dist tarball + `.rpm` / `.src.rpm` |
+| debian | `debian/changelog` | `debuild` full (source+binary; + `make -C rpm rpm srpm` when `rpm/Makefile` exists) | `{pkg}_{version}_*.deb`, `{pkg}_{version}.dsc` (+ debian source tarballs), version-matched dist tarball + `{pkg}-{version}-*.rpm` / `.src.rpm` |
 | vsix | `package.json` | `pnpm package` | `{pkg}-{version}.vsix` |
 | nodejs | `package.json` | `pnpm package` | `{pkg}-{version}-dist.zip` |
 

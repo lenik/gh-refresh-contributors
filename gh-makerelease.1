@@ -38,17 +38,42 @@ Personal access tokens are read from the first non-empty line of each file:
 If a file is missing or empty, that registry is skipped with a log message.
 .SH OPTIONS
 .TP
+\fB\-b\fR, \fB\-\-build-binary\fR
+Debian binary-only build (\fB\-b\fR); no \fI.dsc\fR. Default is a full
+source+binary build so the \fI.dsc\fR is attached to the release.
+.TP
 \fB\-n\fR, \fB\-\-no-pre-clean\fR
 Reuse build cache (passed through to Debian builds).
 .TP
-\fB\-u\fR, \fB\-\-unsigned\fR
+\fB\-u\fR, \fB\-\-upload\fR
+Reuse existing version-scoped build artifacts when present; only rebuild if
+they are missing. Still installs, uploads, and creates the GitHub release.
+.TP
+\fB\-\-unsigned\fR
 Build unsigned Debian packages (\fB\-us \-uc\fR).
+.TP
+\fB\-d\fR, \fB\-\-docker\fR
+Build the Debian package with \fBbuild4\fR(1) inside Docker. Default target
+image is \fIb4f-debian:trixie\fR (\fIb4f\-<distro>:<dist>\fR is
+\fI<distro>:<dist>\fR with CDN mirrors). Only for debian projects.
+.TP
+\fB\-B\fR, \fB\-\-base-image\fR \fIIMAGE\fR
+\fBbuild4\fR \fB\-t\fR target image (default: \fIb4f-debian:trixie\fR).
+.TP
+\fB\-s\fR, \fB\-\-docker-server\fR \fISERVER\fR
+Run \fBbuild4\fR on \fISERVER\fR over SSH (implies \fB\-d\fR). Sources are
+rsync'd to a temp dir on the server; built \fI.deb\fR/\fI.dsc\fR artifacts
+are rsync'd back.
 .TP
 \fB\-l\fR, \fB\-\-local\fR
 Build only; do not tag, push, publish to marketplaces, or create a GitHub release.
 .TP
 \fB\-f\fR, \fB\-\-force\fR
 If the release or tag already exists, delete it and recreate. Use with care.
+.PP
+If a version tag already exists locally or on origin but points at \fBHEAD\fR,
+it is reused without \fB\-f\fR. A tag on a different commit still requires
+\fB\-f\fR. An existing GitHub release still requires \fB\-f\fR.
 .TP
 \fB\-v\fR, \fB\-\-verbose\fR
 Enable verbose logging to stderr.
@@ -63,6 +88,7 @@ Print usage and exit.
 failure, marketplace publish failure, \fBgh\fR not authenticated, or release
 creation failure).
 .SH SEE ALSO
+.BR build4 (1),
 .BR debuild (1),
 .BR gh (1),
 .BR git (1),

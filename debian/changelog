@@ -1,3 +1,24 @@
+gh-utils-lenik (1.6.0) unstable; urgency=medium
+
+  * gh-makerelease: add -d/--docker to build debian packages with build4.
+  * gh-makerelease: add -B/--base-image (default b4f-debian:trixie).
+  * gh-makerelease: add -s/--docker-server to run build4 over SSH.
+  * Document that b4f-<distro>:<dist> is <distro>:<dist> with CDN mirrors.
+
+ -- Lenik (谢继雷) <lenik@bodz.net>  Thu, 20 Aug 2026 09:45:00 +0800
+
+gh-utils-lenik (1.5.1) unstable; urgency=medium
+
+  * gh-makerelease: attach only current-version RPM/SRPM (exclude leftovers).
+  * gh-makerelease: use version-matched dist tarball, not git-describe leftovers.
+  * gh-makerelease: default to full Debian build; attach .dsc and source tarballs.
+  * gh-makerelease: add -b/--build-binary for Debian binary-only builds.
+  * gh-makerelease: add -u/--upload to reuse artifacts (build only if missing).
+  * gh-makerelease: reuse version tag when it already points at HEAD.
+  * gh-makerelease: --unsigned is long-only (short -u is --upload).
+
+ -- Lenik (谢继雷) <lenik@bodz.net>  Thu, 20 Aug 2026 09:25:00 +0800
+
 gh-utils-lenik (1.5.0) unstable; urgency=medium
 
   * gh-makerelease: when rpm/Makefile exists, build dist and RPM
