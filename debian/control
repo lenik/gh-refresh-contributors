@@ -2,8 +2,9 @@ Source: gh-utils-lenik
 Section: devel
 Priority: optional
 Maintainer: Lenik <gh-utils-lenik@bodz.net>
-Build-Depends: debhelper-compat (= 13)
+Build-Depends: debhelper-compat (= 13), meson, ninja-build, asciidoctor
 Standards-Version: 4.6.2
+Homepage: https://github.com/lenik/gh-utils-lenik
 Rules-Requires-Root: no
 
 Package: gh-utils-lenik

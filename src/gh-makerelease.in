@@ -1,5 +1,6 @@
 #!/bin/bash
-    : ${RCSID:=$Id: gh-makerelease 1.1 2026-03-01 - $}
+    : ${RCSID:=$Id: - @VERSION@ @DATE@ @TIME@ - $}
+    : ${PACKAGE:=@PACKAGE@}
     : ${PROGRAM_TITLE:="Create a GitHub release with auto-detected project type"}
     : ${PROGRAM_SYNTAX:="[OPTIONS]"}
 

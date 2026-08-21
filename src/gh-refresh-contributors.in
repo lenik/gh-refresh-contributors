@@ -1,5 +1,6 @@
 #!/bin/bash
-    : ${RCSID:=$Id: gh-refresh-contributors 1.0 2025-02-13 - $}
+    : ${RCSID:=$Id: - @VERSION@ @DATE@ @TIME@ - $}
+    : ${PACKAGE:=@PACKAGE@}
     : ${PROGRAM_TITLE:="Force GitHub to refresh the contributors list by temporarily renaming the default branch"}
     : ${PROGRAM_SYNTAX:="[OPTIONS]"}
 

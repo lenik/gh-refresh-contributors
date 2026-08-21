@@ -1,6 +1,6 @@
 # bash completion for gh-refresh-contributors
 # Author: Lenik <gh-utils-lenik@bodz.net>
-# License: GPL-2.0-or-later
+# License: AGPL-3.0-or-later
 
 _gh_refresh_contributors() {
     local cur prev words cword

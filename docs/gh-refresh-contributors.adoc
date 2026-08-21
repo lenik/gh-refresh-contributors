@@ -1,0 +1,53 @@
+= gh-refresh-contributors(1)
+{project-author} <{project-email}>
+v{project-version}, {project-year}
+:doctype: manpage
+:manmanual: User Commands
+:mansource: gh-refresh-contributors
+:man-linkstyle: blue R <>
+:nofooter:
+
+== NAME
+
+gh-refresh-contributors - force GitHub to refresh the repository contributors list
+
+== SYNOPSIS
+
+*gh-refresh-contributors* [_OPTIONS_]
+
+== DESCRIPTION
+
+*gh-refresh-contributors* temporarily renames the repository default branch (e.g. _main_ or _master_) to a temporary name and renames it back. This triggers GitHub to refresh the repository contributors list shown on the web interface.
+
+Run from the root of a git repository whose _origin_ remote points to the GitHub repository. Requires the GitHub CLI (*gh*(1)) to be installed and authenticated (*gh auth login*).
+
+The temporary branch must exist on the remote before GitHub can set it as default, so the script pushes the temporary branch first, then sets it as default. At the end the remote temporary branch is deleted. The script checks the current state before each step and can resume if interrupted (e.g. default branch already set to the temporary name).
+
+== OPTIONS
+
+*-b*, *--branch* _NAME_::
+  Branch to use as the default branch. If omitted, auto-detected from the remote (prefers _origin/main_, then _origin/master_).
+*-t*, *--tmp-branch* _NAME_::
+  Temporary branch name used during the refresh. Default: _temp-refresh-branch_.
+*-v*, *--verbose*::
+  Enable verbose logging to stderr.
+*-q*, *--quiet*::
+  Reduce verbosity. Repeat to reduce further.
+*-h*, *--help*::
+  Print usage and exit.
+
+== EXIT STATUS
+
+0 on success; non-zero on error (invalid options, not a git repo, *gh* not authenticated, or failure during branch rename/push).
+
+== SEE ALSO
+
+*gh*(1), *git*(1)
+
+== AUTHOR
+
+Lenik <gh-refresh-contributors@bodz.net>
+
+== LICENSE
+
+GPL-2.0-or-later

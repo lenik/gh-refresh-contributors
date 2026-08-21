@@ -1,3 +1,12 @@
+gh-utils-lenik (1.7.0) unstable; urgency=medium
+
+  * Refactor to Meson + AsciiDoc man pages (Meson bash app layout).
+  * Move CLI tools to src/*.in; bash completions to *.bash at project root.
+  * AGPL-3.0-or-later; debian/rules uses dh --buildsystem=meson.
+  * Add rpm/ packaging aligned with debian/control.
+
+ -- Lenik (谢继雷) <lenik@bodz.net>  Fri, 21 Aug 2026 22:40:00 +0800
+
 gh-utils-lenik (1.6.0) unstable; urgency=medium
 
   * gh-makerelease: add -d/--docker to build debian packages with build4.

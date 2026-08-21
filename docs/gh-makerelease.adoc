@@ -1,0 +1,79 @@
+= gh-makerelease(1)
+{project-author} <{project-email}>
+v{project-version}, {project-year}
+:doctype: manpage
+:manmanual: User Commands
+:mansource: gh-makerelease
+:man-linkstyle: blue R <>
+:nofooter:
+
+== NAME
+
+gh-makerelease - create a GitHub release with auto-detected project type
+
+== SYNOPSIS
+
+*gh-makerelease* [_OPTIONS_]
+
+== DESCRIPTION
+
+*gh-makerelease* detects the project type at the repository root (_debian_, _vsix_, or _nodejs_), builds artifacts, tags _vVERSION_, and creates a GitHub release with a source tarball and build outputs. Requires *gh*(1) authenticated for GitHub.
+
+For _debian_ projects it runs *debuild*(1) or *dpkg-buildpackage*(1). If _rpm/Makefile_ exists, it also runs *make -C rpm rpm srpm* (source tarball under _rpmbuild/SOURCES_, binary and source RPMs under _rpmbuild/RPMS_ and _rpmbuild/SRPMS_) and attaches those files to the release. Without _rpm/Makefile_ the source tarball is *git archive*. For _vsix_ and _nodejs_ it runs *pnpm package*. Release notes come from _debian/changelog_ (debian) or the latest commit message (vsix/nodejs).
+
+=== VSIX extensions
+
+After a successful *pnpm package*, when not using *-l* (*--local*), the extension is published to the Visual Studio Marketplace (*vsce publish*) and to Open VSX (*ovsx publish*) when credentials are available.
+
+Personal access tokens are read from the first non-empty line of each file:
+
+* _~/.identity/azure-devops.id_ - Azure DevOps PAT with Marketplace (Manage) scope for *vsce*(1) (*VSCE_PAT*).
+* _~/.identity/open-vsx.id_ - Open VSX token for *ovsx*(1) (*OVSX_PAT*).
+
+If a file is missing or empty, that registry is skipped with a log message.
+
+== OPTIONS
+
+*-b*, *--build-binary*::
+  Debian binary-only build (*-b*); no _.dsc_. Default is a full source+binary build so the _.dsc_ is attached to the release.
+*-n*, *--no-pre-clean*::
+  Reuse build cache (passed through to Debian builds).
+*-u*, *--upload*::
+  Reuse existing version-scoped build artifacts when present; only rebuild if they are missing. Still installs, uploads, and creates the GitHub release.
+*--unsigned*::
+  Build unsigned Debian packages (*-us -uc*).
+*-d*, *--docker*::
+  Build the Debian package with *build4*(1) inside Docker. Default target image is _b4f-debian:trixie_ (_b4f-<distro>:<dist>_ is _<distro>:<dist>_ with CDN mirrors). Only for debian projects.
+*-B*, *--base-image* _IMAGE_::
+  *build4* *-t* target image (default: _b4f-debian:trixie_).
+*-s*, *--docker-server* _SERVER_::
+  Run *build4* on _SERVER_ over SSH (implies *-d*). Sources are rsync'd to a temp dir on the server; built _.deb_/_.dsc_ artifacts are rsync'd back.
+*-l*, *--local*::
+  Build only; do not tag, push, publish to marketplaces, or create a GitHub release.
+*-f*, *--force*::
+  If the release or tag already exists, delete it and recreate. Use with care.
+
+If a version tag already exists locally or on origin but points at *HEAD*, it is reused without *-f*. A tag on a different commit still requires *-f*. An existing GitHub release still requires *-f*.
+
+*-v*, *--verbose*::
+  Enable verbose logging to stderr.
+*-q*, *--quiet*::
+  Reduce verbosity.
+*-h*, *--help*::
+  Print usage and exit.
+
+== EXIT STATUS
+
+0 on success; non-zero on error (invalid options, not a git repo, build failure, marketplace publish failure, *gh* not authenticated, or release creation failure).
+
+== SEE ALSO
+
+*build4*(1), *debuild*(1), *gh*(1), *git*(1), *ovsx*(1), *vsce*(1), *debian/changelog*(5)
+
+== AUTHOR
+
+Lenik <gh-utils-lenik@bodz.net>
+
+== LICENSE
+
+GPL-2.0-or-later

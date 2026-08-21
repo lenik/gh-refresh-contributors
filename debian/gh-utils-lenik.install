@@ -1,6 +1,0 @@
-gh-refresh-contributors usr/bin
-gh-refresh-contributors.1 usr/share/man/man1
-gh-makerelease usr/bin
-gh-makerelease.1 usr/share/man/man1
-bash-completion/gh-refresh-contributors usr/share/bash-completion/completions
-bash-completion/gh-makerelease usr/share/bash-completion/completions

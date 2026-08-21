@@ -1,8 +1,8 @@
 # bash completion for gh-makerelease
 # Author: Lenik <gh-utils-lenik@bodz.net>
-# License: GPL-2.0-or-later
+# License: AGPL-3.0-or-later
 
-_gh_release() {
+_gh_makerelease() {
     local cur
     _init_completion -s || return
 
@@ -14,4 +14,4 @@ _gh_release() {
     return
 }
 
-complete -F _gh_release gh-makerelease
+complete -F _gh_makerelease gh-makerelease

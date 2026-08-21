@@ -1,16 +1,18 @@
 # gh-utils-lenik
 
-GitHub CLI helper tools: refresh repository contributors list and create releases from `debian/changelog`.
+GitHub CLI helper tools: refresh repository contributors list and create
+releases from `debian/changelog`.
 
 **Author:** Lenik <gh-utils-lenik@bodz.net>  
 **Copyright:** 2026  
-**License:** GPL-2.0-or-later
+**License:** AGPL-3.0-or-later
 
 ## Requirements
 
 - Git
 - [GitHub CLI](https://cli.github.com/) (`gh`), authenticated (`gh auth login`)
 - Repository with remote `origin` pointing to the GitHub repo
+- Build: meson, ninja-build, asciidoctor, bash-shlib
 
 ## Tools
 
@@ -70,24 +72,20 @@ Run from the repo root.
 
 ## Install
 
-### From source
-
-Copy the scripts into your `PATH`:
+### Meson
 
 ```bash
-cp gh-refresh-contributors gh-makerelease /usr/local/bin/
-chmod +x /usr/local/bin/gh-refresh-contributors /usr/local/bin/gh-makerelease
+sudo apt install meson ninja-build asciidoctor bash-shlib
+meson setup /build
+ninja -C /build
+meson install -C /build
 ```
-
-Optional: install man pages and bash completions from `debian/*.1` and `bash-completion/`.
 
 ### Debian package
 
 ```bash
-dpkg-buildpackage -us -uc -b
+dpkg-buildpackage -us -uc
 sudo dpkg -i ../gh-utils-lenik_*.deb
-```
-
 ```
 
 ## How gh-refresh-contributors works
@@ -103,4 +101,4 @@ Each step checks the current state so the script can resume if interrupted.
 
 ## License
 
-GPL-2.0-or-later. See [debian/copyright](debian/copyright) for the full license text.
+AGPL-3.0-or-later. See [LICENSE](LICENSE) and [debian/copyright](debian/copyright).
