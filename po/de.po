@@ -1,0 +1,92 @@
+# German translations for gh-utils-lenik package.
+# Copyright (C) 2026 THE gh-utils-lenik'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the gh-utils-lenik package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: gh-utils-lenik 2.0.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-23 12:06+0800\n"
+"PO-Revision-Date: 2026-08-23 12:06+0800\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=ASCII\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/gh_makerelease.py:40
+msgid "Create a GitHub release with auto-detected project type"
+msgstr ""
+
+#: src/gh_makerelease.py:48
+msgid "Debian binary-only build (no .dsc)"
+msgstr ""
+
+#: src/gh_makerelease.py:54
+msgid "Reuse build cache"
+msgstr ""
+
+#: src/gh_makerelease.py:60
+msgid "Reuse existing artifacts; build only if missing"
+msgstr ""
+
+#: src/gh_makerelease.py:65
+msgid "Build unsigned packages"
+msgstr ""
+
+#: src/gh_makerelease.py:72
+msgid "dput upload host for .changes (debian)"
+msgstr ""
+
+#: src/gh_makerelease.py:78
+msgid "Build debian package with build4 (Docker)"
+msgstr ""
+
+#: src/gh_makerelease.py:85
+msgid "build4 target image (default: b4f-debian:trixie)"
+msgstr ""
+
+#: src/gh_makerelease.py:92
+msgid "Run build4 over SSH on SERVER (implies -d)"
+msgstr ""
+
+#: src/gh_makerelease.py:98
+msgid "Build in local, no tag/push/release"
+msgstr ""
+
+#: src/gh_makerelease.py:104
+msgid "Replace existing release and tag if present"
+msgstr ""
+
+#: src/gh_makerelease.py:110
+msgid "Skip sudo dpkg -i (still find debs/changes)"
+msgstr ""
+
+#: src/gh_makerelease.py:117 src/gh_refresh_contributors.py:274
+msgid "Verbose logging"
+msgstr ""
+
+#: src/gh_makerelease.py:124 src/gh_refresh_contributors.py:281
+msgid "Less output"
+msgstr ""
+
+#: src/gh_makerelease.py:130 src/gh_refresh_contributors.py:283
+msgid "Show help"
+msgstr ""
+
+#: src/gh_refresh_contributors.py:250
+msgid ""
+"Force GitHub to refresh the contributors list by temporarily renaming the "
+"default branch"
+msgstr ""
+
+#: src/gh_refresh_contributors.py:260
+msgid "Branch to use (default: main or master)"
+msgstr ""
+
+#: src/gh_refresh_contributors.py:267
+msgid "Temporary branch name (default: temp-refresh-branch)"
+msgstr ""

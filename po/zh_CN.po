@@ -1,0 +1,90 @@
+# Chinese translations for gh-utils-lenik package
+# gh-utils-lenik �������ļ������ķ���.
+# Copyright (C) 2026 THE gh-utils-lenik'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the gh-utils-lenik package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: gh-utils-lenik 2.0.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-23 12:06+0800\n"
+"PO-Revision-Date: 2026-08-23 12:10+0800\n"
+"Last-Translator: Lenik <gh-utils-lenik@bodz.net>\n"
+"Language-Team: Chinese (Simplified)\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/gh_makerelease.py:40
+msgid "Create a GitHub release with auto-detected project type"
+msgstr "根据自动检测的项目类型创建 GitHub 发布"
+
+#: src/gh_makerelease.py:48
+msgid "Debian binary-only build (no .dsc)"
+msgstr "仅构建 Debian 二进制包（无 .dsc）"
+
+#: src/gh_makerelease.py:54
+msgid "Reuse build cache"
+msgstr "复用构建缓存"
+
+#: src/gh_makerelease.py:60
+msgid "Reuse existing artifacts; build only if missing"
+msgstr "复用已有产物；仅在缺失时构建"
+
+#: src/gh_makerelease.py:65
+msgid "Build unsigned packages"
+msgstr "构建未签名的包"
+
+#: src/gh_makerelease.py:72
+msgid "dput upload host for .changes (debian)"
+msgstr "dput 上传 .changes 的主机（debian）"
+
+#: src/gh_makerelease.py:78
+msgid "Build debian package with build4 (Docker)"
+msgstr "使用 build4（Docker）构建 debian 包"
+
+#: src/gh_makerelease.py:85
+msgid "build4 target image (default: b4f-debian:trixie)"
+msgstr ""
+
+#: src/gh_makerelease.py:92
+msgid "Run build4 over SSH on SERVER (implies -d)"
+msgstr ""
+
+#: src/gh_makerelease.py:98
+msgid "Build in local, no tag/push/release"
+msgstr "仅本地构建，不打标签/推送/发布"
+
+#: src/gh_makerelease.py:104
+msgid "Replace existing release and tag if present"
+msgstr "若已存在则替换发布与标签"
+
+#: src/gh_makerelease.py:110
+msgid "Skip sudo dpkg -i (still find debs/changes)"
+msgstr "跳过 sudo dpkg -i（仍查找 deb/changes）"
+
+#: src/gh_makerelease.py:117 src/gh_refresh_contributors.py:274
+msgid "Verbose logging"
+msgstr "详细日志"
+
+#: src/gh_makerelease.py:124 src/gh_refresh_contributors.py:281
+msgid "Less output"
+msgstr "减少输出"
+
+#: src/gh_makerelease.py:130 src/gh_refresh_contributors.py:283
+msgid "Show help"
+msgstr "显示帮助"
+
+#: src/gh_refresh_contributors.py:250
+msgid "Force GitHub to refresh the contributors list by temporarily renaming the default branch"
+msgstr ""
+
+#: src/gh_refresh_contributors.py:260
+msgid "Branch to use (default: main or master)"
+msgstr ""
+
+#: src/gh_refresh_contributors.py:267
+msgid "Temporary branch name (default: temp-refresh-branch)"
+msgstr ""

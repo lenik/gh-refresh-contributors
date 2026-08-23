@@ -19,7 +19,7 @@ gh-makerelease - create a GitHub release with auto-detected project type
 
 *gh-makerelease* detects the project type at the repository root (_debian_, _vsix_, or _nodejs_), builds artifacts, tags _vVERSION_, and creates a GitHub release with a source tarball and build outputs. Requires *gh*(1) authenticated for GitHub.
 
-Implementation is modular: a thin CLI loads step modules from the package library directory. Modules share a building context (_ctx_projectdir_, _ctx_project_type_, _ctx_version_, _ctx_pkgname_, _ctx_tag_, _ctx_builddir_, artifact lists, and related fields). The pipeline is detect → prereqs → git tag → build → VSIX publish / deb upload → GitHub release.
+The tool is implemented in Python 3 as package _gh_makerelease_, with a shared building context (_Context_ / _Options_). The pipeline is detect → prereqs → git tag → build → VSIX publish / deb upload → GitHub release.
 
 For _debian_ projects it runs *debuild*(1) or *dpkg-buildpackage*(1). If _rpm/Makefile_ exists, it also runs *make -C rpm rpm srpm* (source tarball under _rpmbuild/SOURCES_, binary and source RPMs under _rpmbuild/RPMS_ and _rpmbuild/SRPMS_) and attaches those files to the release. Without _rpm/Makefile_ the source tarball is *git archive*. For _vsix_ and _nodejs_ it runs *pnpm package*. Release notes come from _debian/changelog_ (debian) or the latest commit message (vsix/nodejs).
 
@@ -56,6 +56,8 @@ If a file is missing or empty, that registry is skipped with a log message.
   Build only; do not tag, push, publish to marketplaces, or create a GitHub release.
 *-f*, *--force*::
   If the release or tag already exists, delete it and recreate. Use with care.
+*-I*, *--no-install*::
+  Skip *sudo dpkg -i* after a Debian build (artifacts are still located). Useful for CI or when root is unavailable; combine with *-l* for a local build-only dry run.
 
 If a version tag already exists locally or on origin but points at *HEAD*, it is reused without *-f*. A tag on a different commit still requires *-f*. An existing GitHub release still requires *-f*.
 
@@ -84,4 +86,4 @@ Lenik <gh-utils-lenik@bodz.net>
 
 == LICENSE
 
-GPL-2.0-or-later
+AGPL-3.0-or-later

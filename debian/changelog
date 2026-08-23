@@ -1,3 +1,15 @@
+gh-utils-lenik (2.0.0) unstable; urgency=medium
+
+  * Major rewrite: port gh-makerelease and gh-refresh-contributors to Python 3.
+  * Keep modular pipeline (detect / prereqs / git-tag / build / upload / release)
+    as an importable gh_makerelease package with shared Context/Options.
+  * Add -I/--no-install to skip sudo dpkg -i; keep -p/--dput-host and
+    ~/.config/gh-makerelease.options defaults.
+  * Add gettext translations (po/) and pytest unit tests.
+  * Drop bash-shlib runtime dependency; Depends: python3, git, gh.
+
+ -- Lenik (谢继雷) <lenik@bodz.net>  Sun, 23 Aug 2026 12:00:00 +0800
+
 gh-utils-lenik (1.8.0) unstable; urgency=medium
 
   * gh-makerelease: split into modular step sources under src/gh-makerelease/.

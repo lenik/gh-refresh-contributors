@@ -1,0 +1,17 @@
+src/gh_makerelease.py
+src/gh_refresh_contributors.py
+src/gh_utils_lib.py
+src/gh_makerelease/artifacts.py
+src/gh_makerelease/build.py
+src/gh_makerelease/build_debian.py
+src/gh_makerelease/build_docker.py
+src/gh_makerelease/build_nodejs.py
+src/gh_makerelease/build_rpm.py
+src/gh_makerelease/context.py
+src/gh_makerelease/deb_upload.py
+src/gh_makerelease/detect.py
+src/gh_makerelease/gh_release.py
+src/gh_makerelease/git_tag.py
+src/gh_makerelease/prereqs.py
+src/gh_makerelease/util.py
+src/gh_makerelease/vsix_publish.py

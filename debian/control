@@ -2,14 +2,15 @@ Source: gh-utils-lenik
 Section: devel
 Priority: optional
 Maintainer: Lenik <gh-utils-lenik@bodz.net>
-Build-Depends: debhelper-compat (= 13), meson, ninja-build, asciidoctor
+Build-Depends: debhelper-compat (= 13), meson, ninja-build, python3, gettext, asciidoctor
 Standards-Version: 4.6.2
 Homepage: https://github.com/lenik/gh-utils-lenik
 Rules-Requires-Root: no
 
 Package: gh-utils-lenik
 Architecture: all
-Depends: git (>= 1:2), gh, bash-shlib, ${misc:Depends}
+Depends: python3, git (>= 1:2), gh, ${misc:Depends}
+Recommends: devscripts, dpkg-dev, dput, rsync
 Description: GitHub CLI helper tools
  This package provides:
  .
@@ -23,3 +24,5 @@ Description: GitHub CLI helper tools
  .
  Requires a GitHub CLI (gh) authenticated session and a git repo with
  remote "origin" pointing to the GitHub repository.
+ .
+ Implemented in Python 3 (Meson build).

@@ -26,84 +26,109 @@ project_author = 'Lenik'
 project_email = 'gh-utils-lenik@bodz.net'
 project_year = 2026
 
-asciidoctor = find_program('asciidoctor', required: true)
+py = import('python').find_installation('python3')
 fs = import('fs')
+asciidoctor = find_program('asciidoctor', required: true)
 
 prefix = get_option('prefix')
 bindir = prefix / get_option('bindir')
-libdir = prefix / get_option('libdir')
 datadir = prefix / get_option('datadir')
+localedir = prefix / get_option('localedir')
 mandir = prefix / get_option('mandir')
 pkgdocdir = datadir / 'doc' / meson.project_name()
-pkglibdir = prefix / 'lib' / meson.project_name() / 'gh-makerelease'
-modulesrcdir = meson.current_source_dir() / 'src' / 'gh-makerelease'
 
-datetime = run_command(
-    'sh',
-    '-c', '''
-    ts=$(git log -1 --format=%ai 2>/dev/null || true)
-    if [ -z "$ts" ]; then
-        ts=$(date '+%Y-%m-%d %H:%M:%S %z')
-    fi
-    DATE=${ts%% *}
-    rest=${ts#* }
-    TIME=${rest%% *}
-    printf '%s %s' "$DATE" "$TIME"
-    ''',
-    check: false,
-).stdout().strip().split(' ')
+subdir('po')
 
-script_cfg = configuration_data()
-script_cfg.set('PACKAGE', meson.project_name())
-script_cfg.set('VERSION', meson.project_version())
-script_cfg.set('DATE', datetime[0])
-script_cfg.set('TIME', datetime[1])
-script_cfg.set('pkglibdir', pkglibdir)
-script_cfg.set('modulesrcdir', modulesrcdir)
+# Stamp VERSION into a tiny generated module for --version.
+version_cfg = configuration_data()
+version_cfg.set('VERSION', meson.project_version())
+version_py = configure_file(
+    input: 'src/gh_utils_version.py.in',
+    output: 'gh_utils_version.py',
+    configuration: version_cfg,
+)
 
-app_scripts = [
-    'src/gh-makerelease.in',
-    'src/gh-refresh-contributors.in',
-]
+apps = {
+    'gh-makerelease': 'src/gh_makerelease.py',
+    'gh-refresh-contributors': 'src/gh_refresh_contributors.py',
+}
 
-foreach script : app_scripts
-    name = fs.stem(script.split('/')[-1])
-    configured = configure_file(
-        input: script,
+foreach name, src : apps
+    custom_target(
+        name,
+        input: src,
         output: name,
-        configuration: script_cfg,
+        command: [
+            py,
+            '-c',
+            'import os, shutil, sys; shutil.copyfile(sys.argv[1], sys.argv[2]); os.chmod(sys.argv[2], 0o755)',
+            '@INPUT@',
+            '@OUTPUT@',
+        ],
+        build_by_default: true,
+        install: true,
+        install_dir: bindir,
     )
-    install_data(configured, install_dir: bindir, install_mode: 'rwxr-xr-x')
 endforeach
 
-gmr_modules = [
-    'src/gh-makerelease/context.bash',
-    'src/gh-makerelease/util.bash',
-    'src/gh-makerelease/detect.bash',
-    'src/gh-makerelease/prereqs.bash',
-    'src/gh-makerelease/artifacts.bash',
-    'src/gh-makerelease/git-tag.bash',
-    'src/gh-makerelease/build-docker.bash',
-    'src/gh-makerelease/build-debian.bash',
-    'src/gh-makerelease/build-rpm.bash',
-    'src/gh-makerelease/build-nodejs.bash',
-    'src/gh-makerelease/build.bash',
-    'src/gh-makerelease/deb-upload.bash',
-    'src/gh-makerelease/vsix-publish.bash',
-    'src/gh-makerelease/gh-release.bash',
+# Shared lib (builddir + install) for same-dir imports.
+custom_target(
+    'gh_utils_lib',
+    input: 'src/gh_utils_lib.py',
+    output: 'gh_utils_lib.py',
+    command: ['cp', '@INPUT@', '@OUTPUT@'],
+    build_by_default: true,
+    install: true,
+    install_dir: bindir,
+)
+
+# version_py is already generated into the builddir by configure_file.
+install_data(version_py, install_dir: bindir)
+
+# Package modules next to entry scripts (builddir copy + install).
+gmr_py_modules = [
+    'src/gh_makerelease/__init__.py',
+    'src/gh_makerelease/artifacts.py',
+    'src/gh_makerelease/build.py',
+    'src/gh_makerelease/build_debian.py',
+    'src/gh_makerelease/build_docker.py',
+    'src/gh_makerelease/build_nodejs.py',
+    'src/gh_makerelease/build_rpm.py',
+    'src/gh_makerelease/context.py',
+    'src/gh_makerelease/deb_upload.py',
+    'src/gh_makerelease/detect.py',
+    'src/gh_makerelease/gh_release.py',
+    'src/gh_makerelease/git_tag.py',
+    'src/gh_makerelease/prereqs.py',
+    'src/gh_makerelease/util.py',
+    'src/gh_makerelease/vsix_publish.py',
 ]
 
-install_data(gmr_modules, install_dir: pkglibdir)
+run_command(
+    py,
+    '-c',
+    '''
+import pathlib, shutil, sys
+src = pathlib.Path(sys.argv[1])
+dst = pathlib.Path(sys.argv[2])
+dst.mkdir(parents=True, exist_ok=True)
+for p in src.glob("*.py"):
+    shutil.copy2(p, dst / p.name)
+''',
+    meson.current_source_dir() / 'src' / 'gh_makerelease',
+    meson.current_build_dir() / 'gh_makerelease',
+    check: true,
+)
 
-bash_files = [
-    'gh-makerelease.bash',
-    'gh-refresh-contributors.bash',
-]
+install_subdir(
+    'src/gh_makerelease',
+    install_dir: bindir,
+    exclude_directories: ['__pycache__'],
+)
 
-foreach file : bash_files
-    name = fs.stem(file)
+foreach name : apps.keys()
     install_data(
-        file,
+        name + '.bash',
         install_dir: datadir / 'bash-completion' / 'completions',
         rename: name,
     )
@@ -118,7 +143,7 @@ install_data(
     install_dir: pkgdocdir,
 )
 
-foreach puff : ['gh-makerelease', 'gh-refresh-contributors']
+foreach puff : apps.keys()
     custom_target(
         puff + '-man',
         input: 'docs' / (puff + '.adoc'),
@@ -150,4 +175,12 @@ run_target(
             rm -fr "$tmpdir"
         ''',
     ],
+)
+
+test(
+    'unit',
+    py,
+    args: ['-m', 'pytest', '-q', meson.current_source_dir() / 'tests'],
+    workdir: meson.current_source_dir(),
+    env: {'PYTHONPATH': meson.current_source_dir() / 'src'},
 )

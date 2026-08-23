@@ -1,0 +1,69 @@
+# Copyright (C) 2026 Lenik <gh-utils-lenik@bodz.net>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+"""Building context shared by gh-makerelease steps."""
+
+from __future__ import annotations
+
+import os
+import subprocess
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from gh_utils_lib import quit
+
+
+@dataclass
+class Options:
+    force: bool = False
+    local: bool = False
+    upload: bool = False
+    docker: bool = False
+    dput_host: str = ""
+    base_image: str = "b4f-debian:trixie"
+    docker_server: str = ""
+    no_install: bool = False
+    dpkg_buildopts: list[str] = field(default_factory=list)
+
+
+@dataclass
+class Context:
+    projectdir: Path
+    project_type: str = ""
+    version: str = ""
+    pkgname: str = ""
+    tag: str = ""
+    builddir: Path | None = None
+    tarball: str = ""
+    notes: str = ""
+    changes_file: str = ""
+    deb_files: list[str] = field(default_factory=list)
+    attachments: list[str] = field(default_factory=list)
+    opts: Options = field(default_factory=Options)
+
+
+def ctx_reset_artifacts(ctx: Context) -> None:
+    ctx.deb_files = []
+    ctx.attachments = []
+    ctx.tarball = ""
+    ctx.notes = ""
+    ctx.changes_file = ""
+
+
+def ctx_init(opts: Options | None = None) -> Context:
+    """Resolve repo root and clear artifact slots. Type/version filled later."""
+    try:
+        top = subprocess.check_output(
+            ["git", "rev-parse", "--show-toplevel"],
+            text=True,
+        ).strip()
+    except subprocess.CalledProcessError:
+        quit("Not inside a git repository.")
+    projectdir = Path(top)
+    try:
+        os.chdir(projectdir)
+    except OSError:
+        quit(f"Could not cd to repo projectdir {projectdir}.")
+    ctx = Context(projectdir=projectdir, opts=opts or Options())
+    ctx_reset_artifacts(ctx)
+    return ctx

@@ -18,9 +18,11 @@ BuildArch:      noarch
 BuildRequires:  meson
 BuildRequires:  ninja-build
 BuildRequires:  asciidoctor
+BuildRequires:  python3
+BuildRequires:  gettext
+Requires:       python3
 Requires:       git
 Requires:       gh
-Requires:       bash-shlib
 
 %description
 This package provides:
@@ -34,7 +36,7 @@ This package provides:
   exists) dist/RPM artifacts.
 
 Requires a GitHub CLI (gh) authenticated session and a git repo with
-remote "origin" pointing to the GitHub repository.
+remote "origin" pointing to the GitHub repository. Implemented in Python 3.
 
 %prep
 %setup -q -n %{name}-%{srcversion}
@@ -55,15 +57,18 @@ meson install -C build --destdir=%{buildroot}
 
 %files
 %{_bindir}/gh-makerelease
-%{_libdir}/%{name}/gh-makerelease/
-%{_datadir}/bash-completion/completions/gh-makerelease
-%{_mandir}/man1/gh-makerelease.1*
 %{_bindir}/gh-refresh-contributors
+%{_bindir}/gh_utils_lib.py
+%{_bindir}/gh_utils_version.py
+%{_bindir}/gh_makerelease/
+%{_datadir}/bash-completion/completions/gh-makerelease
 %{_datadir}/bash-completion/completions/gh-refresh-contributors
+%{_mandir}/man1/gh-makerelease.1*
 %{_mandir}/man1/gh-refresh-contributors.1*
+%{_datadir}/locale/*/LC_MESSAGES/gh-utils-lenik.mo
 %{_datadir}/doc/%{name}/
 
 %changelog
-* Thu Aug 20 2026 Lenik <gh-utils-lenik@bodz.net>
-- Align spec with debian/control (Meson, AGPL-3.0-or-later).
-- Version comes from the packaging CLI, the same method meson.build uses.
+* Sun Aug 23 2026 Lenik <gh-utils-lenik@bodz.net>
+- 2.0.0: rewrite tools in Python 3; modular gh_makerelease package.
+- Drop bash-shlib dependency; add gettext translations and unit tests.
