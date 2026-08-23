@@ -42,6 +42,13 @@ def _build_parser() -> argparse.ArgumentParser:
         add_help=False,
     )
     p.add_argument(
+        "-C",
+        "--chdir",
+        metavar="DIR",
+        default="",
+        help=_("Change to DIR before detecting project"),
+    )
+    p.add_argument(
         "-b",
         "--build-binary",
         action="store_true",
@@ -204,6 +211,7 @@ def parse_options(argv: list[str] | None = None) -> Options:
         no_publish=bool(ns.no_publish),
         no_rpm=bool(ns.no_rpm),
         no_deb=bool(ns.no_deb),
+        chdir=ns.chdir or "",
         dpkg_buildopts=[],
     )
     if ns.build_binary:

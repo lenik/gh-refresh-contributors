@@ -46,6 +46,7 @@ gh-makerelease [OPTIONS]
 
 | Option | Description |
 |--------|-------------|
+| `-C`, `--chdir DIR` | Change to DIR before detecting project (monorepo subdirs) |
 | `-b`, `--build-binary` | Debian binary-only build (no `.dsc`; default is full source+binary) |
 | `-n`, `--no-pre-clean` | Reuse Debian build cache |
 | `-u`, `--upload` | Reuse existing artifacts; build only if missing |

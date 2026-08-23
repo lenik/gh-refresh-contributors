@@ -36,6 +36,9 @@ If a file is missing or empty, that registry is skipped with a log message.
 
 == OPTIONS
 
+*-C*, *--chdir* _DIR_::
+  Change to _DIR_ before detecting the project type and version. Use for monorepo subdirectories (e.g. _zfr/_ inside _zephyr_). Default is the current working directory (not necessarily the git repository root).
+
 *-b*, *--build-binary*::
   Debian binary-only build (*-b*); no _.dsc_. Default is a full source+binary build so the _.dsc_ is attached to the release.
 *-n*, *--no-pre-clean*::

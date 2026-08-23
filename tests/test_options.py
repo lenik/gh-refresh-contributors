@@ -62,3 +62,15 @@ def test_upload_reuse_not_no_dput(monkeypatch: pytest.MonkeyPatch) -> None:
     opts = parse_options(["-u"])
     assert opts.upload is True
     assert opts.no_upload is False
+
+
+def test_parse_chdir(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(
+        _cli,
+        "load_default_options",
+        lambda: [],
+    )
+    opts = parse_options(["-C", "/tmp/myproject"])
+    assert opts.chdir == "/tmp/myproject"
+    opts = parse_options(["--chdir", "/var/foo"])
+    assert opts.chdir == "/var/foo"

@@ -1,3 +1,11 @@
+gh-utils-lenik (2.1.1) unstable; urgency=medium
+
+  * gh-makerelease: add -C/--chdir DIR to run from a monorepo subdirectory
+    (e.g. zephyr/zfr) instead of always using the git repository root.
+  * Fix project detection when debian/ lives under a subdir of the repo.
+
+ -- Lenik (谢继雷) <lenik@bodz.net>  Sun, 23 Aug 2026 20:55:00 +0800
+
 gh-utils-lenik (2.1.0) unstable; urgency=medium
 
   * gh-makerelease: add skip-step flags for partial releases:

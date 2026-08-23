@@ -29,6 +29,7 @@ class Options:
     no_publish: bool = False
     no_rpm: bool = False
     no_deb: bool = False
+    chdir: str = ""
     dpkg_buildopts: list[str] = field(default_factory=list)
 
 
@@ -57,19 +58,28 @@ def ctx_reset_artifacts(ctx: Context) -> None:
 
 
 def ctx_init(opts: Options | None = None) -> Context:
-    """Resolve repo root and clear artifact slots. Type/version filled later."""
+    """Resolve project directory and clear artifact slots. Type/version filled later."""
+    opts = opts or Options()
+    if opts.chdir:
+        projectdir = Path(opts.chdir).expanduser().resolve()
+    else:
+        projectdir = Path.cwd().resolve()
+
+    if not projectdir.is_dir():
+        quit(f"Not a directory: {projectdir}")
+
     try:
-        top = subprocess.check_output(
-            ["git", "rev-parse", "--show-toplevel"],
+        subprocess.check_output(
+            ["git", "-C", str(projectdir), "rev-parse", "--git-dir"],
             text=True,
-        ).strip()
+        )
     except subprocess.CalledProcessError:
-        quit("Not inside a git repository.")
-    projectdir = Path(top)
+        quit(f"Not inside a git repository: {projectdir}")
+
     try:
         os.chdir(projectdir)
     except OSError:
-        quit(f"Could not cd to repo projectdir {projectdir}.")
-    ctx = Context(projectdir=projectdir, opts=opts or Options())
+        quit(f"Could not cd to project directory {projectdir}.")
+    ctx = Context(projectdir=projectdir, opts=opts)
     ctx_reset_artifacts(ctx)
     return ctx
