@@ -5,6 +5,8 @@ gh-utils-lenik (2.1.3) unstable; urgency=medium
   * Add L1 whole-document man translations under docs/<locale>/ for
     gh-makerelease and gh-refresh-contributors; install to share/man/<locale>/man1.
   * Fix meson.build duplicate gh-*-man targets left by zfr ize (build failure).
+  * rpm/Makefile: use `zfr dist --rpm` (was broken ze+phyr obfuscation on clean tree).
+  * rpm spec: package translated man pages under share/man/*/man1/.
 
  -- Lenik (谢继雷) <lenik@bodz.net>  Sun, 23 Aug 2026 21:35:00 +0800
 
