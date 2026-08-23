@@ -1,0 +1,59 @@
+= gh-makerelease(1)
+{project-author} <{project-email}>
+v{project-version}, {project-year}
+:doctype: manpage
+:manmanual: Benutzerbefehle
+:mansource: gh-makerelease
+:man-linkstyle: blue R <>
+:nofooter:
+
+== NAME
+
+gh-makerelease - GitHub-Release mit automatisch erkanntem Projekttyp erstellen
+
+== ÜBERSICHT
+
+*gh-makerelease* [_OPTIONS_]
+
+== BESCHREIBUNG
+
+*gh-makerelease* detects _debian_, _vsix_, or _nodejs_ projects, builds packages, tags _vVERSION_, and creates a GitHub release. Requires authenticated *gh*(1).
+
+Pipeline: detect → prereqs → git tag → build → VSIX publish / deb upload → GitHub release.
+
+For _debian_ projects: *debuild*(1) or *dpkg-buildpackage*(1); optional *make -C rpm rpm srpm*. One source tarball on the release (Debian upstream when present). Attachments: _.deb_, _.dsc_, _.rpm_, _.src.rpm_.
+
+== OPTIONEN
+
+*-C*, *--chdir* _DIR_:: change directory before detection (monorepos).
+*-T*, *--no-tag*:: skip git tag.
+*-U*, *--no-upload*:: skip dput pool upload.
+*-R*, *--no-release*:: skip GitHub release.
+*-P*, *--no-publish*:: skip VSIX marketplace publish.
+*-Y*, *--no-rpm*:: skip RPM build.
+*-D*, *--no-deb*:: skip Debian debuild.
+*-l*, *--local*:: build only, no tag/push/release.
+*-I*, *--no-install*:: skip *sudo dpkg -i*.
+*-u*, *--upload*:: reuse existing artifacts.
+*--unsigned*:: unsigned Debian build.
+*-p*, *--dput-host* _HOST_:: dput upload host.
+*-f*, *--force*:: replace existing tag/release.
+*-v*, *--verbose*:: verbose logging.
+*-q*, *--quiet*:: less output.
+*-h*, *--help*:: show help.
+
+== RÜCKGABEWERT
+
+0 on success; non-zero on error.
+
+== SIEHE AUCH
+
+*build4*(1), *debuild*(1), *dput*(1), *gh*(1), *git*(1)
+
+== AUTOR
+
+Lenik <gh-utils-lenik@bodz.net>
+
+== LIZENZ
+
+AGPL-3.0-or-later

@@ -1,0 +1,44 @@
+= gh-refresh-contributors(1)
+{project-author} <{project-email}>
+v{project-version}, {project-year}
+:doctype: manpage
+:manmanual: 用户命令
+:mansource: gh-refresh-contributors
+:man-linkstyle: blue R <>
+:nofooter:
+
+== 名称
+
+gh-refresh-contributors - 通过临时重命名默认分支，强制 GitHub 刷新贡献者列表
+
+== 概要
+
+*gh-refresh-contributors* [_OPTIONS_]
+
+== 描述
+
+*gh-refresh-contributors* temporarily renames the default branch and renames it back so GitHub refreshes the contributors list. Requires *gh*(1) authenticated for the _origin_ remote.
+
+== 选项
+
+*-b*, *--branch* _NAME_:: default branch (auto-detect _main_/_master_).
+*-t*, *--tmp-branch* _NAME_:: temporary branch (default: _temp-refresh-branch_).
+*-v*, *--verbose*:: verbose logging.
+*-q*, *--quiet*:: less output.
+*-h*, *--help*:: show help.
+
+== 退出状态
+
+0 on success; non-zero on error.
+
+== 参见
+
+*gh*(1), *git*(1)
+
+== 作者
+
+Lenik <gh-refresh-contributors@bodz.net>
+
+== 许可证
+
+GPL-2.0-or-later

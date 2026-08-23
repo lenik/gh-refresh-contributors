@@ -1,0 +1,44 @@
+= gh-refresh-contributors(1)
+{project-author} <{project-email}>
+v{project-version}, {project-year}
+:doctype: manpage
+:manmanual: Benutzerbefehle
+:mansource: gh-refresh-contributors
+:man-linkstyle: blue R <>
+:nofooter:
+
+== NAME
+
+gh-refresh-contributors - GitHub-Mitwirkendenliste durch temporäres Umbenennen des Standardzweigs aktualisieren
+
+== ÜBERSICHT
+
+*gh-refresh-contributors* [_OPTIONS_]
+
+== BESCHREIBUNG
+
+*gh-refresh-contributors* temporarily renames the default branch and renames it back so GitHub refreshes the contributors list. Requires *gh*(1) authenticated for the _origin_ remote.
+
+== OPTIONEN
+
+*-b*, *--branch* _NAME_:: default branch (auto-detect _main_/_master_).
+*-t*, *--tmp-branch* _NAME_:: temporary branch (default: _temp-refresh-branch_).
+*-v*, *--verbose*:: verbose logging.
+*-q*, *--quiet*:: less output.
+*-h*, *--help*:: show help.
+
+== RÜCKGABEWERT
+
+0 on success; non-zero on error.
+
+== SIEHE AUCH
+
+*gh*(1), *git*(1)
+
+== AUTOR
+
+Lenik <gh-refresh-contributors@bodz.net>
+
+== LIZENZ
+
+GPL-2.0-or-later
