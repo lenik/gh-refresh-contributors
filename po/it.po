@@ -1,0 +1,98 @@
+# Italian translations for gh-utils-lenik package.
+# Copyright (C) 2026 THE gh-utils-lenik'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the gh-utils-lenik package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: gh-utils-lenik 2.1.3\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-23 21:30+0800\n"
+"PO-Revision-Date: 2026-08-23 21:30+0800\n"
+"Last-Translator: Lenik <gh-utils-lenik@bodz.net>\n"
+"Language-Team: Italian\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Create a GitHub release with auto-detected project type"
+msgstr "Crea una release GitHub in base al tipo di progetto rilevato"
+
+msgid "Change to DIR before detecting project"
+msgstr "Passa a DIR prima di rilevare il progetto"
+
+msgid "Debian binary-only build (no .dsc)"
+msgstr "Build Debian solo binario (senza .dsc)"
+
+msgid "Reuse build cache"
+msgstr "Riutilizza cache di build"
+
+msgid "Reuse existing artifacts; build only if missing"
+msgstr "Riutilizza artefatti esistenti; compila solo se mancanti"
+
+msgid "Build unsigned packages"
+msgstr "Compila pacchetti non firmati"
+
+msgid "dput upload host for .changes (debian)"
+msgstr "Host dput per .changes (debian)"
+
+msgid "Build debian package with build4 (Docker)"
+msgstr "Compila pacchetto debian con build4 (Docker)"
+
+msgid "build4 target image (default: b4f-debian:trixie)"
+msgstr "Immagine target build4 (predefinito: b4f-debian:trixie)"
+
+msgid "Run build4 over SSH on SERVER (implies -d)"
+msgstr "Esegui build4 via SSH su SERVER (implica -d)"
+
+msgid "Build in local, no tag/push/release"
+msgstr "Solo build locale, senza tag/push/release"
+
+msgid "Replace existing release and tag if present"
+msgstr "Sostituisci release e tag esistenti"
+
+msgid "Skip sudo dpkg -i (still find debs/changes)"
+msgstr "Salta sudo dpkg -i (cerca comunque deb/changes)"
+
+msgid "Skip git tag create/push"
+msgstr "Salta creazione/push tag git"
+
+msgid "Skip dput upload to deb pool (-u reuses build artifacts)"
+msgstr "Salta upload dput al pool deb (-u riutilizza artefatti)"
+
+msgid "Skip GitHub release"
+msgstr "Salta release GitHub"
+
+msgid "Skip VSIX marketplace publish"
+msgstr "Salta pubblicazione marketplace VSIX"
+
+msgid "Skip RPM build (rpm/Makefile)"
+msgstr "Salta build RPM (rpm/Makefile)"
+
+msgid "Skip Debian debuild"
+msgstr "Salta debuild Debian"
+
+msgid "Verbose logging"
+msgstr "Log dettagliato"
+
+msgid "Less output"
+msgstr "Meno output"
+
+msgid "Show help"
+msgstr "Mostra aiuto"
+
+#: src/gh_refresh_contributors.py:250
+msgid ""
+"Force GitHub to refresh the contributors list by temporarily renaming the "
+"default branch"
+msgstr ""
+"Forza GitHub ad aggiornare l'elenco contributori rinominando temporaneamente il branch predefinito"
+
+#: src/gh_refresh_contributors.py:260
+msgid "Branch to use (default: main or master)"
+msgstr "Branch da usare (predefinito: main o master)"
+
+#: src/gh_refresh_contributors.py:267
+msgid "Temporary branch name (default: temp-refresh-branch)"
+msgstr "Nome branch temporaneo (predefinito: temp-refresh-branch)"
