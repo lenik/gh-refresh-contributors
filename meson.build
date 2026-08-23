@@ -35,7 +35,7 @@ libdir = prefix / get_option('libdir')
 datadir = prefix / get_option('datadir')
 mandir = prefix / get_option('mandir')
 pkgdocdir = datadir / 'doc' / meson.project_name()
-pkglibdir = libdir / meson.project_name() / 'gh-makerelease'
+pkglibdir = prefix / 'lib' / meson.project_name() / 'gh-makerelease'
 modulesrcdir = meson.current_source_dir() / 'src' / 'gh-makerelease'
 
 datetime = run_command(
