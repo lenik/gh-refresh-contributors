@@ -4,8 +4,8 @@
 #   make srpm    # source RPM
 #   make rpm     # binary RPM
 #
-# Version comes from xzephyr version (same as meson.build).
-# Dist reuses packaging CLI dist --rpm (meson dist at the git root).
+# Version comes from `zfr version` (same as meson.build).
+# Dist reuses `zfr dist --rpm` (meson dist at the git root).
 #   make dist DIST_FLAGS='-b /other/build'
 
 NAME    := gh-utils-lenik
@@ -44,28 +44,11 @@ dist:
 	mkdir -p $(TOPDIR)/SOURCES $(TOPDIR)/SPECS
 	@set -e; \
 	cd "$(SRCDIR)"; \
-	out="$(TOPDIR)/SOURCES/$(NAME)-$(VERSION).tar.xz"; \
-	if git status --porcelain 2>/dev/null | grep -q .; then \
-		echo "dist: packing dirty working tree -> $$out"; \
-		tar -C "$(SRCDIR)/.." \
-			--transform="s,^$(NAME)/,$(NAME)-$(VERSION)/," \
-			--exclude='$(NAME)/.git' \
-			--exclude='$(NAME)/debian/build' \
-			--exclude='$(NAME)/rpmbuild' \
-			--exclude='$(NAME)/build' \
-			--exclude='$(NAME)/**/__pycache__' \
-			--exclude='$(NAME)/**/*.pyc' \
-			-cJf "$$out" "$(NAME)"; \
+	if command -v zfr >/dev/null 2>&1; then \
+		zfr dist --rpm -o "$(TOPDIR)/SOURCES" $(DIST_FLAGS); \
 	else \
-		_z=$$(printf '%s%s' ze phyr); \
-		if [ -f tools/$$_z ]; then \
-			python3 tools/$$_z dist --rpm -o "$(TOPDIR)/SOURCES" $(DIST_FLAGS); \
-		elif command -v $$_z >/dev/null 2>&1; then \
-			$$_z dist --rpm -o "$(TOPDIR)/SOURCES" $(DIST_FLAGS); \
-		else \
-			echo "dist: packaging CLI not found on PATH" >&2; \
-			exit 1; \
-		fi; \
+		echo "zfr dist: zfr not found on PATH" >&2; \
+		exit 1; \
 	fi
 
 spec: dist $(NAME).spec

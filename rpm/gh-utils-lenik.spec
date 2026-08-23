@@ -65,6 +65,8 @@ meson install -C build --destdir=%{buildroot}
 %{_datadir}/bash-completion/completions/gh-refresh-contributors
 %{_mandir}/man1/gh-makerelease.1*
 %{_mandir}/man1/gh-refresh-contributors.1*
+%{_mandir}/*/man1/gh-makerelease.1*
+%{_mandir}/*/man1/gh-refresh-contributors.1*
 %{_datadir}/locale/*/LC_MESSAGES/gh-utils-lenik.mo
 %{_datadir}/doc/%{name}/
 
