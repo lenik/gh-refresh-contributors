@@ -55,6 +55,7 @@ meson install -C build --destdir=%{buildroot}
 
 %files
 %{_bindir}/gh-makerelease
+%{_libdir}/%{name}/gh-makerelease/
 %{_datadir}/bash-completion/completions/gh-makerelease
 %{_mandir}/man1/gh-makerelease.1*
 %{_bindir}/gh-refresh-contributors

@@ -1,3 +1,18 @@
+gh-utils-lenik (1.8.0) unstable; urgency=medium
+
+  * gh-makerelease: split into modular step sources under src/gh-makerelease/.
+  * Add shared building context (ctx_*) for detect/build/tag/upload/release.
+  * Install modules to /usr/lib/gh-utils-lenik/gh-makerelease/.
+
+ -- Lenik (谢继雷) <lenik@bodz.net>  Sun, 23 Aug 2026 11:20:00 +0800
+
+gh-utils-lenik (1.7.1) unstable; urgency=medium
+
+  * gh-makerelease: add -p/--dput-host for dput upload host (no hardcoded bodz).
+  * gh-makerelease: load defaults from ~/.config/gh-makerelease.options.
+
+ -- Lenik (谢继雷) <lenik@bodz.net>  Sat, 22 Aug 2026 18:10:00 +0800
+
 gh-utils-lenik (1.7.0) unstable; urgency=medium
 
   * Refactor to Meson + AsciiDoc man pages (Meson bash app layout).

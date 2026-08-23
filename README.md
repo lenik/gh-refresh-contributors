@@ -36,6 +36,19 @@ gh-refresh-contributors [OPTIONS]
 
 Detects debian (if `debian/control` exists), vsix (if `package.json` contains `vsce package` script), or nodejs (if `package.json` exists) projects. When `rpm/Makefile` is present, also builds a source tarball and RPM packages (`make -C rpm rpm srpm`) and attaches them to the GitHub release.
 
+Step modules live in `src/gh-makerelease/` (installed under `/usr/lib/*/gh-utils-lenik/gh-makerelease/`) and share a building context (`ctx_*`) for project path, type, version, tag, build dir, and artifacts.
+
+| Module | Responsibility |
+|--------|----------------|
+| `context.bash` | Shared `ctx_*` building context |
+| `detect.bash` / `prereqs.bash` | Project type, version, tool checks |
+| `git-tag.bash` | Tag prepare / create / push |
+| `build-debian.bash` / `build-docker.bash` / `build-rpm.bash` / `build-nodejs.bash` | Package builds |
+| `artifacts.bash` | Find version-scoped outputs |
+| `deb-upload.bash` | Local `dpkg -i` + `dput` |
+| `vsix-publish.bash` | Marketplace / Open VSX publish |
+| `gh-release.bash` | GitHub release create |
+
 ```bash
 gh-makerelease [OPTIONS]
 ```
@@ -46,8 +59,9 @@ gh-makerelease [OPTIONS]
 | `-n`, `--no-pre-clean` | Reuse Debian build cache |
 | `-u`, `--upload` | Reuse existing artifacts; build only if missing |
 | `--unsigned` | Build unsigned Debian packages |
+| `-p`, `--dput-host HOST` | `dput` upload host for `.changes` (or set in `~/.config/gh-makerelease.options`) |
 | `-d`, `--docker` | Build debian package with `build4` (default image `b4f-debian:trixie`) |
-| `-B`, `--base-image IMAGE` | `build4 -t` image (`b4f-<distro>:<dist>` = distro with CDN mirrors) |
+| `-B`, `--base-image IMAGE` | `build4` target image (`b4f-<distro>:<dist>` = distro with CDN mirrors) |
 | `-s`, `--docker-server SERVER` | Run `build4` over SSH on SERVER (implies `-d`) |
 | `-l`, `--local` | Build only; no tag/push/marketplace/release |
 | `-f`, `--force` | Replace existing release and tag if present |
@@ -69,6 +83,8 @@ gh-makerelease [OPTIONS]
 - **vsix/nodejs**: Git log message from most recent commit
 
 Run from the repo root.
+
+Default options may be placed in `~/.config/gh-makerelease.options` (one flag per line; `#` comments allowed). Example: `-p s1` sets the default dput host. Command-line options override the file.
 
 ## Install
 

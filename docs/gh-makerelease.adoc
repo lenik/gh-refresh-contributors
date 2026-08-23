@@ -19,6 +19,8 @@ gh-makerelease - create a GitHub release with auto-detected project type
 
 *gh-makerelease* detects the project type at the repository root (_debian_, _vsix_, or _nodejs_), builds artifacts, tags _vVERSION_, and creates a GitHub release with a source tarball and build outputs. Requires *gh*(1) authenticated for GitHub.
 
+Implementation is modular: a thin CLI loads step modules from the package library directory. Modules share a building context (_ctx_projectdir_, _ctx_project_type_, _ctx_version_, _ctx_pkgname_, _ctx_tag_, _ctx_builddir_, artifact lists, and related fields). The pipeline is detect → prereqs → git tag → build → VSIX publish / deb upload → GitHub release.
+
 For _debian_ projects it runs *debuild*(1) or *dpkg-buildpackage*(1). If _rpm/Makefile_ exists, it also runs *make -C rpm rpm srpm* (source tarball under _rpmbuild/SOURCES_, binary and source RPMs under _rpmbuild/RPMS_ and _rpmbuild/SRPMS_) and attaches those files to the release. Without _rpm/Makefile_ the source tarball is *git archive*. For _vsix_ and _nodejs_ it runs *pnpm package*. Release notes come from _debian/changelog_ (debian) or the latest commit message (vsix/nodejs).
 
 === VSIX extensions
@@ -42,6 +44,8 @@ If a file is missing or empty, that registry is skipped with a log message.
   Reuse existing version-scoped build artifacts when present; only rebuild if they are missing. Still installs, uploads, and creates the GitHub release.
 *--unsigned*::
   Build unsigned Debian packages (*-us -uc*).
+*-p*, *--dput-host* _HOST_::
+  Upload the _.changes_ file with *dput*(1) to _HOST_ after a Debian build. Required for dput unless set in _~/.config/gh-makerelease.options_ (or _\$XDG_CONFIG_HOME/gh-makerelease.options_). One option per line; lines starting with _#_ are ignored. Command-line options override the config file.
 *-d*, *--docker*::
   Build the Debian package with *build4*(1) inside Docker. Default target image is _b4f-debian:trixie_ (_b4f-<distro>:<dist>_ is _<distro>:<dist>_ with CDN mirrors). Only for debian projects.
 *-B*, *--base-image* _IMAGE_::
@@ -54,6 +58,10 @@ If a file is missing or empty, that registry is skipped with a log message.
   If the release or tag already exists, delete it and recreate. Use with care.
 
 If a version tag already exists locally or on origin but points at *HEAD*, it is reused without *-f*. A tag on a different commit still requires *-f*. An existing GitHub release still requires *-f*.
+
+=== Debian upload (*dput*)
+
+After installing built _.deb_ packages locally, *gh-makerelease* runs *dput -f* _HOST_ on the version-matched _.changes_ file when *-p* / *--dput-host* is set (from the command line or config file). *dput* verifies the OpenPGP signature on the _.changes_ and _.dsc_ files before upload. A message such as _Error checking signature from … SignatureVerifyError: 0_ means verification failed; upload may still proceed with *-f*. Common causes: the build was unsigned (*--unsigned* / *debuild -us -uc*), *debuild* could not sign (no maintainer key or agent), or the signing key is missing or untrusted in your keyring.
 
 *-v*, *--verbose*::
   Enable verbose logging to stderr.
@@ -68,7 +76,7 @@ If a version tag already exists locally or on origin but points at *HEAD*, it is
 
 == SEE ALSO
 
-*build4*(1), *debuild*(1), *gh*(1), *git*(1), *ovsx*(1), *vsce*(1), *debian/changelog*(5)
+*build4*(1), *debuild*(1), *dput*(1), *gh*(1), *git*(1), *ovsx*(1), *vsce*(1), *debian/changelog*(5)
 
 == AUTHOR
 

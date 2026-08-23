@@ -31,9 +31,12 @@ fs = import('fs')
 
 prefix = get_option('prefix')
 bindir = prefix / get_option('bindir')
+libdir = prefix / get_option('libdir')
 datadir = prefix / get_option('datadir')
 mandir = prefix / get_option('mandir')
 pkgdocdir = datadir / 'doc' / meson.project_name()
+pkglibdir = libdir / meson.project_name() / 'gh-makerelease'
+modulesrcdir = meson.current_source_dir() / 'src' / 'gh-makerelease'
 
 datetime = run_command(
     'sh',
@@ -55,6 +58,8 @@ script_cfg.set('PACKAGE', meson.project_name())
 script_cfg.set('VERSION', meson.project_version())
 script_cfg.set('DATE', datetime[0])
 script_cfg.set('TIME', datetime[1])
+script_cfg.set('pkglibdir', pkglibdir)
+script_cfg.set('modulesrcdir', modulesrcdir)
 
 app_scripts = [
     'src/gh-makerelease.in',
@@ -70,6 +75,25 @@ foreach script : app_scripts
     )
     install_data(configured, install_dir: bindir, install_mode: 'rwxr-xr-x')
 endforeach
+
+gmr_modules = [
+    'src/gh-makerelease/context.bash',
+    'src/gh-makerelease/util.bash',
+    'src/gh-makerelease/detect.bash',
+    'src/gh-makerelease/prereqs.bash',
+    'src/gh-makerelease/artifacts.bash',
+    'src/gh-makerelease/git-tag.bash',
+    'src/gh-makerelease/build-docker.bash',
+    'src/gh-makerelease/build-debian.bash',
+    'src/gh-makerelease/build-rpm.bash',
+    'src/gh-makerelease/build-nodejs.bash',
+    'src/gh-makerelease/build.bash',
+    'src/gh-makerelease/deb-upload.bash',
+    'src/gh-makerelease/vsix-publish.bash',
+    'src/gh-makerelease/gh-release.bash',
+]
+
+install_data(gmr_modules, install_dir: pkglibdir)
 
 bash_files = [
     'gh-makerelease.bash',
