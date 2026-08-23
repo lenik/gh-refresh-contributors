@@ -20,7 +20,11 @@ msgstr ""
 msgid "Create a GitHub release with auto-detected project type"
 msgstr ""
 
-#: src/gh_makerelease.py:48
+#: src/gh_makerelease.py:49
+msgid "Change to DIR before detecting project"
+msgstr ""
+
+#: src/gh_makerelease.py:55
 msgid "Debian binary-only build (no .dsc)"
 msgstr ""
 
