@@ -71,7 +71,9 @@ def get_release_notes(
 
 
 def step_gh_release(ctx: Context) -> None:
-    if ctx.opts.local:
+    if ctx.opts.local or ctx.opts.no_release:
+        if ctx.opts.no_release and not ctx.opts.local:
+            log1("Skipping GitHub release (--no-release)")
         return
 
     step_collect_artifacts(ctx)

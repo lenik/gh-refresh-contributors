@@ -23,6 +23,12 @@ class Options:
     base_image: str = "b4f-debian:trixie"
     docker_server: str = ""
     no_install: bool = False
+    no_tag: bool = False
+    no_upload: bool = False
+    no_release: bool = False
+    no_publish: bool = False
+    no_rpm: bool = False
+    no_deb: bool = False
     dpkg_buildopts: list[str] = field(default_factory=list)
 
 

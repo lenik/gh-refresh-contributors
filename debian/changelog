@@ -1,3 +1,12 @@
+gh-utils-lenik (2.1.0) unstable; urgency=medium
+
+  * gh-makerelease: add skip-step flags for partial releases:
+    -T/--no-tag, -U/--no-upload (dput pool), -R/--no-release,
+    -P/--no-publish (VSIX), -Y/--no-rpm, -D/--no-deb.
+  * Complete gettext translations for all LINGUAS.
+
+ -- Lenik (谢继雷) <lenik@bodz.net>  Sun, 23 Aug 2026 16:10:00 +0800
+
 gh-utils-lenik (2.0.0) unstable; urgency=medium
 
   * Major rewrite: port gh-makerelease and gh-refresh-contributors to Python 3.

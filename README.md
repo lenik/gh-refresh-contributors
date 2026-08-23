@@ -57,6 +57,12 @@ gh-makerelease [OPTIONS]
 | `-l`, `--local` | Build only; no tag/push/marketplace/release |
 | `-f`, `--force` | Replace existing release and tag if present |
 | `-I`, `--no-install` | Skip `sudo dpkg -i` (still locate `.deb` / `.changes`) |
+| `-T`, `--no-tag` | Skip git tag create/push |
+| `-U`, `--no-upload` | Skip `dput` upload to deb pool (not the same as `-u` reuse) |
+| `-R`, `--no-release` | Skip GitHub release |
+| `-P`, `--no-publish` | Skip VSIX marketplace publish |
+| `-Y`, `--no-rpm` | Skip RPM build when `rpm/Makefile` exists |
+| `-D`, `--no-deb` | Skip Debian debuild |
 | `-v`, `--verbose` | Verbose logging |
 | `-q`, `--quiet` | Less output |
 | `-h`, `--help` | Show help |

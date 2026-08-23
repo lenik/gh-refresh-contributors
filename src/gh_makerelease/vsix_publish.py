@@ -64,6 +64,8 @@ def publish_vsix_marketplaces(
 def step_vsix_publish(ctx: Context) -> None:
     if ctx.project_type != "vsix":
         return
-    if ctx.opts.local:
+    if ctx.opts.local or ctx.opts.no_publish:
+        if ctx.opts.no_publish and not ctx.opts.local:
+            log1("Skipping VSIX publish (--no-publish)")
         return
     publish_vsix_marketplaces(ctx.projectdir, ctx.pkgname, ctx.version)

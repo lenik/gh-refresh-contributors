@@ -33,7 +33,9 @@ def step_deb_upload(ctx: Context) -> None:
         quit("No .changes file found.")
     log1(f"Changes file: {ctx.changes_file}")
 
-    if opts.local:
+    if opts.local or opts.no_upload:
+        if opts.no_upload and not opts.local:
+            log1("Skipping dput (--no-upload)")
         return
 
     if opts.dput_host:

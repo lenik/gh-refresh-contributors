@@ -58,8 +58,20 @@ If a file is missing or empty, that registry is skipped with a log message.
   If the release or tag already exists, delete it and recreate. Use with care.
 *-I*, *--no-install*::
   Skip *sudo dpkg -i* after a Debian build (artifacts are still located). Useful for CI or when root is unavailable; combine with *-l* for a local build-only dry run.
+*-T*, *--no-tag*::
+  Skip creating and pushing the git release tag.
+*-U*, *--no-upload*::
+  Skip *dput* upload of the _.changes_ file to the Debian pool (distinct from *-u*/*--upload*, which reuses existing build artifacts).
+*-R*, *--no-release*::
+  Skip creating the GitHub release (artifacts may still be built and uploaded elsewhere).
+*-P*, *--no-publish*::
+  Skip publishing the VSIX to Visual Studio Marketplace and Open VSX.
+*-Y*, *--no-rpm*::
+  Skip *make -C rpm rpm srpm* when _rpm/Makefile_ is present.
+*-D*, *--no-deb*::
+  Skip Debian *debuild*/*dpkg-buildpackage* (RPM and other steps may still run).
 
-If a version tag already exists locally or on origin but points at *HEAD*, it is reused without *-f*. A tag on a different commit still requires *-f*. An existing GitHub release still requires *-f*.
+If a version tag already exists locally or on origin but points at *HEAD*, it is reused without *-f*. A tag on a different commit still requires *-f*. An existing GitHub release still requires *-f* (unless *-R*/*--no-release*).
 
 === Debian upload (*dput*)
 

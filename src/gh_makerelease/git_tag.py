@@ -71,9 +71,9 @@ def _remote_tag_exists(tag: str) -> bool:
 
 
 def step_git_tag_prepare(ctx: Context) -> None:
-    """Ensure tag/release can be created (or force-deleted). No-op when --local."""
+    """Ensure tag/release can be created (or force-replaced). No-op when --local/--no-tag."""
     opts = ctx.opts
-    if opts.local:
+    if opts.local or opts.no_tag:
         return
 
     if not opts.force:
@@ -93,22 +93,24 @@ def step_git_tag_prepare(ctx: Context) -> None:
                     f"Tag {ctx.tag} already exists on origin (not on HEAD). "
                     "Use -f to replace."
                 )
-        view = subprocess.run(
-            ["gh", "release", "view", ctx.tag],
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-            check=False,
-        )
-        if view.returncode == 0:
-            quit(f"Release {ctx.tag} already exists. Use -f to replace.")
+        if not opts.no_release:
+            view = subprocess.run(
+                ["gh", "release", "view", ctx.tag],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                check=False,
+            )
+            if view.returncode == 0:
+                quit(f"Release {ctx.tag} already exists. Use -f to replace.")
     else:
         log1("Force: deleting existing release and tag if present")
-        subprocess.run(
-            ["gh", "release", "delete", ctx.tag, "--cleanup-tag", "-y"],
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-            check=False,
-        )
+        if not opts.no_release:
+            subprocess.run(
+                ["gh", "release", "delete", ctx.tag, "--cleanup-tag", "-y"],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                check=False,
+            )
         subprocess.run(
             ["git", "tag", "-d", ctx.tag],
             stdout=subprocess.DEVNULL,
@@ -118,9 +120,9 @@ def step_git_tag_prepare(ctx: Context) -> None:
 
 
 def step_git_tag_push(ctx: Context) -> None:
-    """Create local tag and push to origin. No-op when --local."""
+    """Create local tag and push to origin. No-op when --local/--no-tag."""
     opts = ctx.opts
-    if opts.local:
+    if opts.local or opts.no_tag:
         return
 
     if not _local_tag_exists(ctx.tag):

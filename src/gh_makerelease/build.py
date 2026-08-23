@@ -24,6 +24,9 @@ def build_project(
 ) -> None:
     projectdir = Path(projectdir)
     if project_type == "debian":
+        if opts.no_deb:
+            log1("Skipping debian build (--no-deb)")
+            return
         log1("Building debian package")
         build_debian_package(projectdir, opts)
     elif project_type in ("vsix", "nodejs"):
@@ -51,7 +54,10 @@ def step_build(ctx: Context) -> None:
             build_project(ctx.project_type, ctx.projectdir, opts)
         except subprocess.CalledProcessError:
             quit("Build failed.")
-        try:
-            build_dist_rpm(ctx.projectdir)
-        except subprocess.CalledProcessError:
-            quit("RPM/dist build failed.")
+        if ctx.opts.no_rpm:
+            log1("Skipping RPM build (--no-rpm)")
+        else:
+            try:
+                build_dist_rpm(ctx.projectdir)
+            except subprocess.CalledProcessError:
+                quit("RPM/dist build failed.")

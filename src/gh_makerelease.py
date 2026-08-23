@@ -110,6 +110,42 @@ def _build_parser() -> argparse.ArgumentParser:
         help=_("Skip sudo dpkg -i (still find debs/changes)"),
     )
     p.add_argument(
+        "-T",
+        "--no-tag",
+        action="store_true",
+        help=_("Skip git tag create/push"),
+    )
+    p.add_argument(
+        "-U",
+        "--no-upload",
+        action="store_true",
+        help=_("Skip dput upload to deb pool (-u reuses build artifacts)"),
+    )
+    p.add_argument(
+        "-R",
+        "--no-release",
+        action="store_true",
+        help=_("Skip GitHub release"),
+    )
+    p.add_argument(
+        "-P",
+        "--no-publish",
+        action="store_true",
+        help=_("Skip VSIX marketplace publish"),
+    )
+    p.add_argument(
+        "-Y",
+        "--no-rpm",
+        action="store_true",
+        help=_("Skip RPM build (rpm/Makefile)"),
+    )
+    p.add_argument(
+        "-D",
+        "--no-deb",
+        action="store_true",
+        help=_("Skip Debian debuild"),
+    )
+    p.add_argument(
         "-v",
         "--verbose",
         action="count",
@@ -162,6 +198,12 @@ def parse_options(argv: list[str] | None = None) -> Options:
         base_image=ns.base_image or "b4f-debian:trixie",
         docker_server=ns.docker_server or "",
         no_install=bool(ns.no_install),
+        no_tag=bool(ns.no_tag),
+        no_upload=bool(ns.no_upload),
+        no_release=bool(ns.no_release),
+        no_publish=bool(ns.no_publish),
+        no_rpm=bool(ns.no_rpm),
+        no_deb=bool(ns.no_deb),
         dpkg_buildopts=[],
     )
     if ns.build_binary:
