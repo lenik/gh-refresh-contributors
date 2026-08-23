@@ -139,20 +139,39 @@ def find_dist_tarball(
     return None
 
 
+def find_debian_source_tarball(
+    project_dir: Path | str,
+    output_dir: Path | str,
+    version: str,
+) -> str:
+    """Debian upstream/native source archive for the release tarball slot."""
+    project_dir = Path(project_dir)
+    output_dir = Path(output_dir)
+    suffixes = [
+        f"_{version}.tar.xz",
+        f"_{version}.tar.gz",
+        f"_{version}.orig.tar.xz",
+        f"_{version}.orig.tar.gz",
+    ]
+    for pkg in _control_packages(project_dir / "debian" / "control", "Source"):
+        for suf in suffixes:
+            f = output_dir / f"{pkg}{suf}"
+            if f.is_file():
+                return str(f)
+    return ""
+
+
 def find_dsc_files(
     project_dir: Path | str,
     output_dir: Path | str,
     version: str,
 ) -> list[str]:
+    """Debian .dsc and debian.tar.* (not upstream source tarballs)."""
     project_dir = Path(project_dir)
     output_dir = Path(output_dir)
     found: list[str] = []
     suffixes = [
         f"_{version}.dsc",
-        f"_{version}.tar.xz",
-        f"_{version}.tar.gz",
-        f"_{version}.orig.tar.xz",
-        f"_{version}.orig.tar.gz",
         f"_{version}.debian.tar.xz",
         f"_{version}.debian.tar.gz",
     ]
@@ -162,6 +181,10 @@ def find_dsc_files(
             if f.is_file():
                 found.append(str(f))
     return found
+
+
+def _has_src_rpm(rpm_artifacts: list[str]) -> bool:
+    return any("/SRPMS/" in p for p in rpm_artifacts)
 
 
 def have_build_artifacts(
@@ -194,6 +217,12 @@ def step_collect_artifacts(ctx: Context) -> None:
     """Collect release attachments into ctx.attachments / deb_files / tarball."""
     ctx_reset_artifacts(ctx)
 
+    rpm_artifacts: list[str] = []
+    if has_rpm_makefile(ctx.projectdir):
+        rpm_artifacts = find_rpm_artifacts(
+            ctx.projectdir, ctx.pkgname, ctx.version
+        )
+
     if ctx.project_type == "debian":
         assert ctx.builddir is not None
         ctx.deb_files = find_deb_files(ctx.projectdir, ctx.builddir, ctx.version)
@@ -207,27 +236,37 @@ def step_collect_artifacts(ctx: Context) -> None:
             ctx.project_type, ctx.projectdir, ctx.version, ctx.pkgname
         )
     )
-    ctx.attachments.extend(
-        find_rpm_artifacts(ctx.projectdir, ctx.pkgname, ctx.version)
-    )
+    ctx.attachments.extend(rpm_artifacts)
 
-    tarball = find_dist_tarball(ctx.projectdir, ctx.pkgname, ctx.version)
-    if tarball:
-        ctx.tarball = tarball
-        log1(f"Using dist tarball {ctx.tarball}")
-    else:
+    tarball = ""
+    if ctx.project_type == "debian" and ctx.builddir is not None:
+        tarball = find_debian_source_tarball(
+            ctx.projectdir, ctx.builddir, ctx.version
+        )
+
+    if not tarball and rpm_artifacts and not _has_src_rpm(rpm_artifacts):
+        found = find_dist_tarball(ctx.projectdir, ctx.pkgname, ctx.version)
+        if found:
+            tarball = found
+            log1(f"Using RPM dist tarball {tarball}")
+
+    if not tarball:
         log1("Creating source tarball preserving original sources")
-        ctx.tarball = f"{ctx.pkgname}-{ctx.version}.tar.gz"
+        tarball = f"{ctx.pkgname}-{ctx.version}.tar.gz"
         run(
             "git",
             "archive",
             "--format=tar.gz",
             f"--prefix={ctx.pkgname}-{ctx.version}/",
             "-o",
-            ctx.tarball,
+            tarball,
             "HEAD",
         )
 
+    ctx.tarball = tarball
+    ctx.attachments = [a for a in ctx.attachments if a != ctx.tarball]
+
     if not ctx.attachments and not ctx.tarball:
         quit("No build artifacts produced.")
-    log1(f"Attachments: {ctx.tarball} {' '.join(ctx.attachments)}")
+    log1(f"Release source tarball: {ctx.tarball}")
+    log1(f"Attachments: {' '.join(ctx.attachments)}")

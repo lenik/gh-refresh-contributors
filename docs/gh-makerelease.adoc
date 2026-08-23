@@ -21,7 +21,7 @@ gh-makerelease - create a GitHub release with auto-detected project type
 
 The tool is implemented in Python 3 as package _gh_makerelease_, with a shared building context (_Context_ / _Options_). The pipeline is detect → prereqs → git tag → build → VSIX publish / deb upload → GitHub release.
 
-For _debian_ projects it runs *debuild*(1) or *dpkg-buildpackage*(1). If _rpm/Makefile_ exists, it also runs *make -C rpm rpm srpm* (source tarball under _rpmbuild/SOURCES_, binary and source RPMs under _rpmbuild/RPMS_ and _rpmbuild/SRPMS_) and attaches those files to the release. Without _rpm/Makefile_ the source tarball is *git archive*. For _vsix_ and _nodejs_ it runs *pnpm package*. Release notes come from _debian/changelog_ (debian) or the latest commit message (vsix/nodejs).
+For _debian_ projects it runs *debuild*(1) or *dpkg-buildpackage*(1). If _rpm/Makefile_ exists, it also runs *make -C rpm rpm srpm* (binary RPM under _rpmbuild/RPMS_, source RPM under _rpmbuild/SRPMS_). The GitHub release gets one source tarball: the Debian upstream archive when present, otherwise *git archive* (RPM _SOURCES_ tarballs are omitted when an _.src.rpm_ is built). Attachments include _.deb_, _.dsc_, RPM packages, and _.src.rpm_ as applicable. For _vsix_ and _nodejs_ it runs *pnpm package*. Release notes come from _debian/changelog_ (debian) or the latest commit message (vsix/nodejs).
 
 === VSIX extensions
 

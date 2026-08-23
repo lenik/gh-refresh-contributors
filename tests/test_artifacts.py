@@ -8,15 +8,20 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
+import pytest
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from gh_makerelease.artifacts import (  # noqa: E402
     find_attachments,
     find_changes_file,
     find_deb_files,
+    find_debian_source_tarball,
     find_dsc_files,
     have_build_artifacts,
+    step_collect_artifacts,
 )
+from gh_makerelease.context import Context, Options  # noqa: E402
 
 
 def test_find_deb_files(tmp_path: Path) -> None:
@@ -62,9 +67,66 @@ def test_find_dsc_files(tmp_path: Path) -> None:
     )
     (out / "mypkg_1.0.0.dsc").write_text("dsc\n", encoding="utf-8")
     (out / "mypkg_1.0.0.tar.xz").write_bytes(b"xz")
+    (out / "mypkg_1.0.0.debian.tar.xz").write_bytes(b"dxz")
     found = [Path(p).name for p in find_dsc_files(project, out, "1.0.0")]
     assert "mypkg_1.0.0.dsc" in found
-    assert "mypkg_1.0.0.tar.xz" in found
+    assert "mypkg_1.0.0.debian.tar.xz" in found
+    assert "mypkg_1.0.0.tar.xz" not in found
+
+
+def test_find_debian_source_tarball(tmp_path: Path) -> None:
+    project = tmp_path / "proj"
+    out = tmp_path
+    (project / "debian").mkdir(parents=True)
+    (project / "debian" / "control").write_text(
+        "Source: mypkg\n", encoding="utf-8"
+    )
+    upstream = out / "mypkg_1.0.0.tar.xz"
+    upstream.write_bytes(b"xz")
+    assert find_debian_source_tarball(project, out, "1.0.0") == str(upstream)
+
+
+def test_step_collect_single_source_tarball_debian_and_rpm(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    project = tmp_path / "proj"
+    out = tmp_path
+    (project / "debian").mkdir(parents=True)
+    (project / "rpm").mkdir(parents=True)
+    (project / "rpm" / "Makefile").write_text("all:\n", encoding="utf-8")
+    (project / "debian" / "control").write_text(
+        "Source: mypkg\n\nPackage: mypkg\n", encoding="utf-8"
+    )
+    (out / "mypkg_1.0_amd64.deb").write_bytes(b"deb")
+    (out / "mypkg_1.0.dsc").write_text("dsc\n", encoding="utf-8")
+    deb_tar = out / "mypkg_1.0.tar.xz"
+    deb_tar.write_bytes(b"deb-tar")
+    rpm_tar = project / "rpmbuild" / "SOURCES" / "mypkg-1.0.tar.xz"
+    rpm_tar.parent.mkdir(parents=True)
+    rpm_tar.write_bytes(b"rpm-tar")
+    src_rpm = project / "rpmbuild" / "SRPMS" / "mypkg-1.0-1.src.rpm"
+    src_rpm.parent.mkdir(parents=True)
+    src_rpm.write_bytes(b"srcrpm")
+    bin_rpm = project / "rpmbuild" / "RPMS" / "noarch" / "mypkg-1.0-1.noarch.rpm"
+    bin_rpm.parent.mkdir(parents=True)
+    bin_rpm.write_bytes(b"rpm")
+
+    ctx = Context(projectdir=project, opts=Options())
+    ctx.project_type = "debian"
+    ctx.version = "1.0"
+    ctx.pkgname = "mypkg"
+    ctx.builddir = out
+
+    step_collect_artifacts(ctx)
+
+    assert ctx.tarball == str(deb_tar)
+    names = [Path(p).name for p in ctx.attachments]
+    assert "mypkg_1.0_amd64.deb" in names
+    assert "mypkg_1.0.dsc" in names
+    assert "mypkg-1.0-1.noarch.rpm" in names
+    assert "mypkg-1.0-1.src.rpm" in names
+    assert "mypkg_1.0.tar.xz" not in names
+    assert "mypkg-1.0.tar.xz" not in names
 
 
 def test_find_attachments_vsix(tmp_path: Path) -> None:
