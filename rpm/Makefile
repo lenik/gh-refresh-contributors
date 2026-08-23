@@ -13,16 +13,19 @@ SRCDIR  := $(abspath ..)
 TOPDIR  ?= $(abspath $(SRCDIR)/rpmbuild)
 DIST_FLAGS ?=
 
-# Prefer VERSION file for release bumps; else xzephyr / git describe.
-VERSION := $(shell head -n1 "$(SRCDIR)/VERSION" 2>/dev/null)
+# Version via `zfr version` (git describe / changelog / VERSION / 0.0.0).
+VERSION := $(shell cd "$(SRCDIR)" && { zfr version 2>/dev/null || true; })
 ifeq ($(strip $(VERSION)),)
-VERSION := $(shell cd "$(SRCDIR)" && { _z=$$(printf '%s%s' ze phyr); $$_z version 2>/dev/null || true; })
+VERSION := $(shell head -n1 "$(SRCDIR)/VERSION" 2>/dev/null)
 endif
 VERSION := $(patsubst v%,%,$(strip $(VERSION)))
 ifeq ($(strip $(VERSION)),)
 VERSION := 0.0.0
 endif
+RPM_VERSION := $(shell cd "$(SRCDIR)" && { zfr version -r 2>/dev/null || true; })
+ifeq ($(strip $(RPM_VERSION)),)
 RPM_VERSION := $(subst -,_,$(VERSION))
+endif
 
 # Debian rpmbuild cannot satisfy RPM BuildRequires from dpkg packages.
 RPMBUILD_FLAGS :=

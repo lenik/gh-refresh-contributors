@@ -3,10 +3,8 @@ project(
     version: run_command(
         'sh',
         '-c', '''
-        # xzephyr version (packaging CLI on PATH)
         v=$(
-            _z=$(printf '%s%s' ze phyr)
-            command -v "$_z" >/dev/null 2>&1 && "$_z" version 2>/dev/null || true
+            command -v zfr >/dev/null 2>&1 && zfr version 2>/dev/null || true
         )
         if [ -z "$v" ] && [ -f VERSION ]; then
             v=$(head -n1 VERSION | tr -d '\r')
@@ -164,6 +162,37 @@ foreach puff : apps.keys()
     )
 endforeach
 
+man_i18n_langs = [
+    'de', 'es', 'fr', 'it', 'ja', 'ko', 'pl', 'ru', 'zh_CN', 'zh_TW',
+]
+foreach puff : apps.keys()
+    foreach lang : man_i18n_langs
+        man_i18n = custom_target(
+            puff + '-man-' + lang,
+            input: 'docs' / lang / (puff + '.adoc'),
+            output: puff + '.' + lang + '.1',
+            command: [
+                asciidoctor,
+                '-b', 'manpage',
+                '-a', 'project-version=' + meson.project_version(),
+                '-a', 'project-year=@0@'.format(project_year),
+                '-a', 'project-author=' + project_author,
+                '-a', 'project-email=' + project_email,
+                '-o', '@OUTPUT@',
+                '@INPUT@',
+            ],
+            build_by_default: true,
+        )
+        meson.add_install_script(
+            'sh',
+            '-c',
+            'install -D -m644 "$0" "${MESON_INSTALL_DESTDIR_PREFIX}/$1"',
+            man_i18n,
+            get_option('mandir') / lang / 'man1' / (puff + '.1'),
+        )
+    endforeach
+endforeach
+
 run_target(
     'look',
     command: [
@@ -183,4 +212,42 @@ test(
     args: ['-m', 'pytest', '-q', meson.current_source_dir() / 'tests'],
     workdir: meson.current_source_dir(),
     env: {'PYTHONPATH': meson.current_source_dir() / 'src'},
+)
+
+custom_target(
+    'gh-refresh-contributors-man',
+    input: 'docs/gh-refresh-contributors.adoc',
+    output: 'gh-refresh-contributors.1',
+    command: [
+        asciidoctor,
+        '-b', 'manpage',
+        '-a', 'project-version=' + meson.project_version(),
+        '-a', 'project-year=@0@'.format(project_year),
+        '-a', 'project-author=' + project_author,
+        '-a', 'project-email=' + project_email,
+        '-o', '@OUTPUT@',
+        '@INPUT@',
+    ],
+    build_by_default: true,
+    install: true,
+    install_dir: mandir / 'man1',
+)
+
+custom_target(
+    'gh-makerelease-man',
+    input: 'docs/gh-makerelease.adoc',
+    output: 'gh-makerelease.1',
+    command: [
+        asciidoctor,
+        '-b', 'manpage',
+        '-a', 'project-version=' + meson.project_version(),
+        '-a', 'project-year=@0@'.format(project_year),
+        '-a', 'project-author=' + project_author,
+        '-a', 'project-email=' + project_email,
+        '-o', '@OUTPUT@',
+        '@INPUT@',
+    ],
+    build_by_default: true,
+    install: true,
+    install_dir: mandir / 'man1',
 )
