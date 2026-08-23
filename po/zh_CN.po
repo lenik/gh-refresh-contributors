@@ -1,21 +1,20 @@
-# Chinese translations for gh-utils-lenik package
-# gh-utils-lenik �������ļ������ķ���.
+# Chinese (Simplified) translations for gh-utils-lenik package.
 # Copyright (C) 2026 THE gh-utils-lenik'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the gh-utils-lenik package.
-# Automatically generated, 2026.
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: gh-utils-lenik 2.0.0\n"
+"Project-Id-Version: gh-utils-lenik 2.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-23 12:06+0800\n"
-"PO-Revision-Date: 2026-08-23 12:10+0800\n"
+"POT-Creation-Date: 2026-08-23 16:10+0800\n"
+"PO-Revision-Date: 2026-08-23 16:10+0800\n"
 "Last-Translator: Lenik <gh-utils-lenik@bodz.net>\n"
 "Language-Team: Chinese (Simplified)\n"
 "Language: zh_CN\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 
 #: src/gh_makerelease.py:40
 msgid "Create a GitHub release with auto-detected project type"
@@ -47,11 +46,11 @@ msgstr "使用 build4（Docker）构建 debian 包"
 
 #: src/gh_makerelease.py:85
 msgid "build4 target image (default: b4f-debian:trixie)"
-msgstr ""
+msgstr "build4 目标镜像（默认：b4f-debian:trixie）"
 
 #: src/gh_makerelease.py:92
 msgid "Run build4 over SSH on SERVER (implies -d)"
-msgstr ""
+msgstr "在 SERVER 上通过 SSH 运行 build4（隐含 -d）"
 
 #: src/gh_makerelease.py:98
 msgid "Build in local, no tag/push/release"
@@ -65,26 +64,52 @@ msgstr "若已存在则替换发布与标签"
 msgid "Skip sudo dpkg -i (still find debs/changes)"
 msgstr "跳过 sudo dpkg -i（仍查找 deb/changes）"
 
-#: src/gh_makerelease.py:117 src/gh_refresh_contributors.py:274
+#: src/gh_makerelease.py:116
+msgid "Skip git tag create/push"
+msgstr "跳过 git 标签创建/推送"
+
+#: src/gh_makerelease.py:122
+msgid "Skip dput upload to deb pool (-u reuses build artifacts)"
+msgstr "跳过 dput 上传到 deb 仓库（-u 表示复用已有构建产物）"
+
+#: src/gh_makerelease.py:128
+msgid "Skip GitHub release"
+msgstr "跳过 GitHub 发布"
+
+#: src/gh_makerelease.py:134
+msgid "Skip VSIX marketplace publish"
+msgstr "跳过 VSIX 市场上架"
+
+#: src/gh_makerelease.py:140
+msgid "Skip RPM build (rpm/Makefile)"
+msgstr "跳过 RPM 构建（rpm/Makefile）"
+
+#: src/gh_makerelease.py:146
+msgid "Skip Debian debuild"
+msgstr "跳过 Debian debuild"
+
+#: src/gh_makerelease.py:153 src/gh_refresh_contributors.py:274
 msgid "Verbose logging"
 msgstr "详细日志"
 
-#: src/gh_makerelease.py:124 src/gh_refresh_contributors.py:281
+#: src/gh_makerelease.py:160 src/gh_refresh_contributors.py:281
 msgid "Less output"
 msgstr "减少输出"
 
-#: src/gh_makerelease.py:130 src/gh_refresh_contributors.py:283
+#: src/gh_makerelease.py:166 src/gh_refresh_contributors.py:283
 msgid "Show help"
 msgstr "显示帮助"
 
 #: src/gh_refresh_contributors.py:250
-msgid "Force GitHub to refresh the contributors list by temporarily renaming the default branch"
-msgstr ""
+msgid ""
+"Force GitHub to refresh the contributors list by temporarily renaming the "
+"default branch"
+msgstr "通过临时重命名默认分支，强制 GitHub 刷新贡献者列表"
 
 #: src/gh_refresh_contributors.py:260
 msgid "Branch to use (default: main or master)"
-msgstr ""
+msgstr "使用的分支（默认：main 或 master）"
 
 #: src/gh_refresh_contributors.py:267
 msgid "Temporary branch name (default: temp-refresh-branch)"
-msgstr ""
+msgstr "临时分支名（默认：temp-refresh-branch）"

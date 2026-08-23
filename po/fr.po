@@ -1,92 +1,117 @@
 # French translations for gh-utils-lenik package.
 # Copyright (C) 2026 THE gh-utils-lenik'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the gh-utils-lenik package.
-# Automatically generated, 2026.
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: gh-utils-lenik 2.0.0\n"
+"Project-Id-Version: gh-utils-lenik 2.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-23 12:06+0800\n"
-"PO-Revision-Date: 2026-08-23 12:06+0800\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"POT-Creation-Date: 2026-08-23 16:10+0800\n"
+"PO-Revision-Date: 2026-08-23 16:10+0800\n"
+"Last-Translator: Lenik <gh-utils-lenik@bodz.net>\n"
+"Language-Team: French\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=ASCII\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 #: src/gh_makerelease.py:40
 msgid "Create a GitHub release with auto-detected project type"
-msgstr ""
+msgstr "Créer une publication GitHub selon le type de projet détecté"
 
 #: src/gh_makerelease.py:48
 msgid "Debian binary-only build (no .dsc)"
-msgstr ""
+msgstr "Construction Debian binaire uniquement (sans .dsc)"
 
 #: src/gh_makerelease.py:54
 msgid "Reuse build cache"
-msgstr ""
+msgstr "Réutiliser le cache de construction"
 
 #: src/gh_makerelease.py:60
 msgid "Reuse existing artifacts; build only if missing"
-msgstr ""
+msgstr "Réutiliser les artefacts existants ; construire seulement si absent"
 
 #: src/gh_makerelease.py:65
 msgid "Build unsigned packages"
-msgstr ""
+msgstr "Construire des paquets non signés"
 
 #: src/gh_makerelease.py:72
 msgid "dput upload host for .changes (debian)"
-msgstr ""
+msgstr "Hôte dput pour .changes (debian)"
 
 #: src/gh_makerelease.py:78
 msgid "Build debian package with build4 (Docker)"
-msgstr ""
+msgstr "Construire le paquet debian avec build4 (Docker)"
 
 #: src/gh_makerelease.py:85
 msgid "build4 target image (default: b4f-debian:trixie)"
-msgstr ""
+msgstr "Image cible build4 (par défaut : b4f-debian:trixie)"
 
 #: src/gh_makerelease.py:92
 msgid "Run build4 over SSH on SERVER (implies -d)"
-msgstr ""
+msgstr "Exécuter build4 sur SERVER via SSH (implique -d)"
 
 #: src/gh_makerelease.py:98
 msgid "Build in local, no tag/push/release"
-msgstr ""
+msgstr "Construction locale uniquement, sans tag/push/publication"
 
 #: src/gh_makerelease.py:104
 msgid "Replace existing release and tag if present"
-msgstr ""
+msgstr "Remplacer la publication et le tag existants le cas échéant"
 
 #: src/gh_makerelease.py:110
 msgid "Skip sudo dpkg -i (still find debs/changes)"
-msgstr ""
+msgstr "Ignorer sudo dpkg -i (recherche quand même deb/changes)"
 
-#: src/gh_makerelease.py:117 src/gh_refresh_contributors.py:274
+#: src/gh_makerelease.py:116
+msgid "Skip git tag create/push"
+msgstr "Ignorer la création/poussée du tag git"
+
+#: src/gh_makerelease.py:122
+msgid "Skip dput upload to deb pool (-u reuses build artifacts)"
+msgstr "Ignorer l'envoi dput vers le pool deb (-u réutilise les artefacts)"
+
+#: src/gh_makerelease.py:128
+msgid "Skip GitHub release"
+msgstr "Ignorer la publication GitHub"
+
+#: src/gh_makerelease.py:134
+msgid "Skip VSIX marketplace publish"
+msgstr "Ignorer la publication sur le marketplace VSIX"
+
+#: src/gh_makerelease.py:140
+msgid "Skip RPM build (rpm/Makefile)"
+msgstr "Ignorer la construction RPM (rpm/Makefile)"
+
+#: src/gh_makerelease.py:146
+msgid "Skip Debian debuild"
+msgstr "Ignorer debuild Debian"
+
+#: src/gh_makerelease.py:153 src/gh_refresh_contributors.py:274
 msgid "Verbose logging"
-msgstr ""
+msgstr "Journalisation détaillée"
 
-#: src/gh_makerelease.py:124 src/gh_refresh_contributors.py:281
+#: src/gh_makerelease.py:160 src/gh_refresh_contributors.py:281
 msgid "Less output"
-msgstr ""
+msgstr "Moins de sortie"
 
-#: src/gh_makerelease.py:130 src/gh_refresh_contributors.py:283
+#: src/gh_makerelease.py:166 src/gh_refresh_contributors.py:283
 msgid "Show help"
-msgstr ""
+msgstr "Afficher l'aide"
 
 #: src/gh_refresh_contributors.py:250
 msgid ""
 "Force GitHub to refresh the contributors list by temporarily renaming the "
 "default branch"
 msgstr ""
+"Forcer GitHub à actualiser la liste des contributeurs en renommant "
+"temporairement la branche par défaut"
 
 #: src/gh_refresh_contributors.py:260
 msgid "Branch to use (default: main or master)"
-msgstr ""
+msgstr "Branche à utiliser (par défaut : main ou master)"
 
 #: src/gh_refresh_contributors.py:267
 msgid "Temporary branch name (default: temp-refresh-branch)"
-msgstr ""
+msgstr "Nom de branche temporaire (par défaut : temp-refresh-branch)"

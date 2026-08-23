@@ -1,92 +1,115 @@
-# Chinese translations for gh-utils-lenik package
-# gh-utils-lenik �M�󪺥��餤��½Ķ.
+# Chinese (Traditional) translations for gh-utils-lenik package.
 # Copyright (C) 2026 THE gh-utils-lenik'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the gh-utils-lenik package.
-# Automatically generated, 2026.
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: gh-utils-lenik 2.0.0\n"
+"Project-Id-Version: gh-utils-lenik 2.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-23 12:06+0800\n"
-"PO-Revision-Date: 2026-08-23 12:06+0800\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"POT-Creation-Date: 2026-08-23 16:10+0800\n"
+"PO-Revision-Date: 2026-08-23 16:10+0800\n"
+"Last-Translator: Lenik <gh-utils-lenik@bodz.net>\n"
+"Language-Team: Chinese (Traditional)\n"
 "Language: zh_TW\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=BIG5\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 
 #: src/gh_makerelease.py:40
 msgid "Create a GitHub release with auto-detected project type"
-msgstr ""
+msgstr "依自動偵測的專案類型建立 GitHub 發佈"
 
 #: src/gh_makerelease.py:48
 msgid "Debian binary-only build (no .dsc)"
-msgstr ""
+msgstr "僅建置 Debian 二進位套件（無 .dsc）"
 
 #: src/gh_makerelease.py:54
 msgid "Reuse build cache"
-msgstr ""
+msgstr "重用建置快取"
 
 #: src/gh_makerelease.py:60
 msgid "Reuse existing artifacts; build only if missing"
-msgstr ""
+msgstr "重用既有產物；僅在缺少時才建置"
 
 #: src/gh_makerelease.py:65
 msgid "Build unsigned packages"
-msgstr ""
+msgstr "建置未簽章的套件"
 
 #: src/gh_makerelease.py:72
 msgid "dput upload host for .changes (debian)"
-msgstr ""
+msgstr "dput 上傳 .changes 的主機（debian）"
 
 #: src/gh_makerelease.py:78
 msgid "Build debian package with build4 (Docker)"
-msgstr ""
+msgstr "使用 build4（Docker）建置 debian 套件"
 
 #: src/gh_makerelease.py:85
 msgid "build4 target image (default: b4f-debian:trixie)"
-msgstr ""
+msgstr "build4 目標映像（預設：b4f-debian:trixie）"
 
 #: src/gh_makerelease.py:92
 msgid "Run build4 over SSH on SERVER (implies -d)"
-msgstr ""
+msgstr "在 SERVER 上透過 SSH 執行 build4（隱含 -d）"
 
 #: src/gh_makerelease.py:98
 msgid "Build in local, no tag/push/release"
-msgstr ""
+msgstr "僅本機建置，不建立標籤/推送/發佈"
 
 #: src/gh_makerelease.py:104
 msgid "Replace existing release and tag if present"
-msgstr ""
+msgstr "若已存在則替換發佈與標籤"
 
 #: src/gh_makerelease.py:110
 msgid "Skip sudo dpkg -i (still find debs/changes)"
-msgstr ""
+msgstr "略過 sudo dpkg -i（仍會尋找 deb/changes）"
 
-#: src/gh_makerelease.py:117 src/gh_refresh_contributors.py:274
+#: src/gh_makerelease.py:116
+msgid "Skip git tag create/push"
+msgstr "略過 git 標籤建立/推送"
+
+#: src/gh_makerelease.py:122
+msgid "Skip dput upload to deb pool (-u reuses build artifacts)"
+msgstr "略過 dput 上傳至 deb 套件庫（-u 表示重用既有建置產物）"
+
+#: src/gh_makerelease.py:128
+msgid "Skip GitHub release"
+msgstr "略過 GitHub 發佈"
+
+#: src/gh_makerelease.py:134
+msgid "Skip VSIX marketplace publish"
+msgstr "略過 VSIX 市集上架"
+
+#: src/gh_makerelease.py:140
+msgid "Skip RPM build (rpm/Makefile)"
+msgstr "略過 RPM 建置（rpm/Makefile）"
+
+#: src/gh_makerelease.py:146
+msgid "Skip Debian debuild"
+msgstr "略過 Debian debuild"
+
+#: src/gh_makerelease.py:153 src/gh_refresh_contributors.py:274
 msgid "Verbose logging"
-msgstr ""
+msgstr "詳細記錄"
 
-#: src/gh_makerelease.py:124 src/gh_refresh_contributors.py:281
+#: src/gh_makerelease.py:160 src/gh_refresh_contributors.py:281
 msgid "Less output"
-msgstr ""
+msgstr "減少輸出"
 
-#: src/gh_makerelease.py:130 src/gh_refresh_contributors.py:283
+#: src/gh_makerelease.py:166 src/gh_refresh_contributors.py:283
 msgid "Show help"
-msgstr ""
+msgstr "顯示說明"
 
 #: src/gh_refresh_contributors.py:250
 msgid ""
 "Force GitHub to refresh the contributors list by temporarily renaming the "
 "default branch"
-msgstr ""
+msgstr "透過暫時重新命名預設分支，強制 GitHub 重新整理貢獻者清單"
 
 #: src/gh_refresh_contributors.py:260
 msgid "Branch to use (default: main or master)"
-msgstr ""
+msgstr "使用的分支（預設：main 或 master）"
 
 #: src/gh_refresh_contributors.py:267
 msgid "Temporary branch name (default: temp-refresh-branch)"
-msgstr ""
+msgstr "暫時分支名稱（預設：temp-refresh-branch）"
