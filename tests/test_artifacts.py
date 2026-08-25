@@ -101,15 +101,19 @@ def test_step_collect_single_source_tarball_debian_and_rpm(
     (out / "mypkg_1.0.dsc").write_text("dsc\n", encoding="utf-8")
     deb_tar = out / "mypkg_1.0.tar.xz"
     deb_tar.write_bytes(b"deb-tar")
-    rpm_tar = project / "rpmbuild" / "SOURCES" / "mypkg-1.0.tar.xz"
+    topdir = tmp_path / "rpmbuild-home"
+    rpm_tar = topdir / "SOURCES" / "mypkg-1.0.tar.xz"
     rpm_tar.parent.mkdir(parents=True)
     rpm_tar.write_bytes(b"rpm-tar")
-    src_rpm = project / "rpmbuild" / "SRPMS" / "mypkg-1.0-1.src.rpm"
+    src_rpm = topdir / "SRPMS" / "mypkg-1.0-1.src.rpm"
     src_rpm.parent.mkdir(parents=True)
     src_rpm.write_bytes(b"srcrpm")
-    bin_rpm = project / "rpmbuild" / "RPMS" / "noarch" / "mypkg-1.0-1.noarch.rpm"
+    bin_rpm = topdir / "RPMS" / "noarch" / "mypkg-1.0-1.noarch.rpm"
     bin_rpm.parent.mkdir(parents=True)
     bin_rpm.write_bytes(b"rpm")
+    monkeypatch.setattr(
+        "gh_makerelease.artifacts.rpm_topdir", lambda: topdir
+    )
 
     ctx = Context(projectdir=project, opts=Options())
     ctx.project_type = "debian"

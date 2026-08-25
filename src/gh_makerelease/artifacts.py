@@ -5,12 +5,32 @@
 
 from __future__ import annotations
 
+import shutil
+import subprocess
 from pathlib import Path
 
 from gh_utils_lib import log1, quit, run
 
 from .context import Context, ctx_reset_artifacts
 from .detect import has_rpm_makefile
+
+
+def rpm_topdir() -> Path:
+    """RPM ``%_topdir``: ``$HOME/rpmbuild`` by default (``~/.rpmmacros`` may override)."""
+    if shutil.which("rpm"):
+        try:
+            proc = subprocess.run(
+                ["rpm", "--eval", "%{_topdir}"],
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            val = proc.stdout.strip()
+            if val and not val.startswith("%"):
+                return Path(val).expanduser()
+        except (OSError, subprocess.CalledProcessError):
+            pass
+    return Path.home() / "rpmbuild"
 
 
 def find_attachments(
@@ -101,24 +121,33 @@ def find_rpm_artifacts(
     version: str,
 ) -> list[str]:
     projectdir = Path(projectdir)
-    topdir = projectdir / "rpmbuild"
-    if not topdir.is_dir():
-        return []
     found: list[str] = []
-    rpms = topdir / "RPMS"
-    if rpms.is_dir():
-        for arch_dir in rpms.iterdir():
-            if not arch_dir.is_dir():
-                continue
-            for f in arch_dir.glob(f"{pkg}-{version}-*.rpm"):
+    for topdir in (rpm_topdir(), projectdir / "rpmbuild"):
+        if not topdir.is_dir():
+            continue
+        rpms = topdir / "RPMS"
+        if rpms.is_dir():
+            for arch_dir in rpms.iterdir():
+                if not arch_dir.is_dir():
+                    continue
+                for f in arch_dir.glob(f"{pkg}-{version}-*.rpm"):
+                    if f.is_file():
+                        found.append(str(f))
+        srpm = topdir / "SRPMS"
+        if srpm.is_dir():
+            for f in srpm.glob(f"{pkg}-{version}-*.rpm"):
                 if f.is_file():
                     found.append(str(f))
-    srpm = topdir / "SRPMS"
-    if srpm.is_dir():
-        for f in srpm.glob(f"{pkg}-{version}-*.rpm"):
-            if f.is_file():
-                found.append(str(f))
-    return found
+    # Prefer %_topdir hits; drop duplicates by basename keeping first.
+    seen: set[str] = set()
+    uniq: list[str] = []
+    for p in found:
+        name = Path(p).name
+        if name in seen:
+            continue
+        seen.add(name)
+        uniq.append(p)
+    return uniq
 
 
 def find_dist_tarball(
@@ -127,7 +156,13 @@ def find_dist_tarball(
     version: str,
 ) -> str | None:
     projectdir = Path(projectdir)
+    sources = rpm_topdir() / "SOURCES"
     candidates = [
+        sources / f"{pkg}-{version}.tar.xz",
+        sources / f"{pkg}-{version}.tar.gz",
+        sources / f"{pkg}_{version}.orig.tar.xz",
+        sources / f"{pkg}_{version}.orig.tar.gz",
+        # Legacy project-local tree (pre-%_topdir unification)
         projectdir / "rpmbuild" / "SOURCES" / f"{pkg}-{version}.tar.xz",
         projectdir / "rpmbuild" / "SOURCES" / f"{pkg}-{version}.tar.gz",
         projectdir / "rpmbuild" / "SOURCES" / f"{pkg}_{version}.orig.tar.xz",

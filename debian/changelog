@@ -1,3 +1,11 @@
+gh-utils-lenik (2.3.0) unstable; urgency=medium
+
+  * gh-makerelease: find RPM/SRPM/dist under %_topdir ($HOME/rpmbuild by
+    default; ~/.rpmmacros), matching zephyr rpm/Makefile unification.
+  * rpm/Makefile: TOPDIR from rpm --eval '%{_topdir}'; package-scoped clean.
+
+ -- Lenik (谢继雷) <lenik@bodz.net>  Tue, 25 Aug 2026 22:39:36 +0800
+
 gh-utils-lenik (2.2.0) unstable; urgency=medium
 
   * gh-makerelease: on RPM failure, hint unpackaged .mo/locale mans and
