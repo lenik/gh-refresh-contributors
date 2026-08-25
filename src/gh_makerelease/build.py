@@ -60,4 +60,8 @@ def step_build(ctx: Context) -> None:
             try:
                 build_dist_rpm(ctx.projectdir)
             except subprocess.CalledProcessError:
-                quit("RPM/dist build failed.")
+                quit(
+                    "RPM/dist build failed. If rpmbuild reported unpackaged "
+                    "files (.mo or locale man pages), add matching globs to "
+                    "rpm/*.spec %files (or run `zfr ize` / `zfr lint`)."
+                )
