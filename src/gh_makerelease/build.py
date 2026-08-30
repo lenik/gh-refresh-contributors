@@ -1,7 +1,7 @@
 # Copyright (C) 2026 Lenik <gh-utils-lenik@bodz.net>
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-"""Orchestrate project build (debian / vsix / nodejs) and optional RPM."""
+"""Orchestrate project build (debian / vsix / nodejs) and optional packaging."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ from gh_utils_lib import log1, quit
 from .artifacts import have_build_artifacts
 from .build_debian import build_debian_package
 from .build_nodejs import build_nodejs_package
-from .build_rpm import build_dist_rpm
+from .build_packaging import build_all_packaging
 from .context import Context, Options
 
 
@@ -54,14 +54,11 @@ def step_build(ctx: Context) -> None:
             build_project(ctx.project_type, ctx.projectdir, opts)
         except subprocess.CalledProcessError:
             quit("Build failed.")
-        if ctx.opts.no_rpm:
-            log1("Skipping RPM build (--no-rpm)")
-        else:
-            try:
-                build_dist_rpm(ctx.projectdir)
-            except subprocess.CalledProcessError:
-                quit(
-                    "RPM/dist build failed. If rpmbuild reported unpackaged "
-                    "files (.mo or locale man pages), add matching globs to "
-                    "rpm/*.spec %files (or run `zfr ize` / `zfr lint`)."
-                )
+        try:
+            build_all_packaging(ctx.projectdir, skip_rpm=ctx.opts.no_rpm)
+        except subprocess.CalledProcessError:
+            quit(
+                "Packaging build failed. If rpmbuild reported unpackaged "
+                "files (.mo or locale man pages), add matching globs to "
+                "packaging/rpm/*.spec %files (or run `zfr ize` / `zfr lint`)."
+            )

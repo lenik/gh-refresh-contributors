@@ -85,7 +85,17 @@ def make_build_dir(project_type: str, projectdir: Path | str) -> Path:
 
 
 def has_rpm_makefile(projectdir: Path | str) -> bool:
-    return (Path(projectdir) / "rpm" / "Makefile").is_file()
+    return resolve_rpm_dir(projectdir) is not None
+
+
+def resolve_rpm_dir(projectdir: Path | str) -> Path | None:
+    """Return ``packaging/rpm`` or legacy ``rpm`` if a Makefile is present."""
+    projectdir = Path(projectdir)
+    for rel in ("packaging/rpm", "rpm"):
+        d = projectdir / rel
+        if (d / "Makefile").is_file():
+            return d
+    return None
 
 
 def step_detect(ctx: Context) -> None:

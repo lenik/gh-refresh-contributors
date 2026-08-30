@@ -67,7 +67,7 @@ msgstr "Omitir publicación de GitHub"
 msgid "Skip VSIX marketplace publish"
 msgstr "Omitir publicación en marketplace VSIX"
 
-msgid "Skip RPM build (rpm/Makefile)"
+msgid "Skip RPM build (packaging/rpm)"
 msgstr "Omitir compilación RPM (rpm/Makefile)"
 
 msgid "Skip Debian debuild"

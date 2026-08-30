@@ -1,4 +1,4 @@
-# Version is injected by rpm/Makefile (VERSION / RPM_VERSION globals).
+# Version is injected by packaging/rpm/Makefile (VERSION / RPM_VERSION globals).
 # RPM Version cannot contain '-'; hyphens are mapped to '_'.
 # srcversion is the unsanitized Meson/git version and names the tarball.
 %{!?version:%global version 0.0.0}
@@ -32,8 +32,8 @@ This package provides:
   triggers GitHub to refresh the repository contributors list on the web
   interface.
 * gh-makerelease: creates a GitHub release from the version in debian/changelog,
-  including a source tarball, Debian packages, and (when rpm/Makefile
-  exists) dist/RPM artifacts.
+  including a source tarball, Debian packages, and (when packaging/
+  recipes exist) RPM and other platform artifacts.
 
 Requires a GitHub CLI (gh) authenticated session and a git repo with
 remote "origin" pointing to the GitHub repository. Implemented in Python 3.

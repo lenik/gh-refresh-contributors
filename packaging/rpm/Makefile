@@ -1,6 +1,6 @@
 # Convenience targets for local RPM builds.
 #
-# Usage (from rpm/):
+# Usage (from packaging/rpm/):
 #   make srpm    # source RPM
 #   make rpm     # binary RPM
 #
@@ -9,7 +9,7 @@
 #   make dist DIST_FLAGS='-b /other/build'
 
 NAME    := gh-utils-lenik
-SRCDIR  := $(abspath ..)
+SRCDIR  := $(abspath ../..)
 # RPM %_topdir: $HOME/rpmbuild by default (override in ~/.rpmmacros).
 # Override per build: make TOPDIR=/other/rpmbuild
 TOPDIR  ?= $(shell rpm --eval '%{_topdir}' 2>/dev/null)

@@ -144,7 +144,7 @@ def _build_parser() -> argparse.ArgumentParser:
         "-Y",
         "--no-rpm",
         action="store_true",
-        help=_("Skip RPM build (rpm/Makefile)"),
+        help=_("Skip RPM build (packaging/rpm)"),
     )
     p.add_argument(
         "-D",

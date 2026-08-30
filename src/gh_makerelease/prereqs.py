@@ -11,6 +11,8 @@ from pathlib import Path
 
 from gh_utils_lib import log1, quit
 
+from .build_host import can_build_local, find_build_host_file
+from .build_packaging import list_available_targets
 from .context import Context
 from .detect import has_rpm_makefile
 
@@ -31,20 +33,25 @@ def check_prereqs(projectdir: Path | str, project_type: str) -> None:
             n_tool += 1
         if n_tool == 0:
             quit("debuild or dpkg-buildpackage not found.")
-        if has_rpm_makefile(projectdir):
-            if shutil.which("make"):
-                log1("  ✅ make available (rpm/)")
-            else:
-                quit("make not found (required for rpm/Makefile).")
-            if shutil.which("rpmbuild"):
-                log1("  ✅ rpmbuild available")
-            else:
-                quit("rpmbuild not found (required for rpm/Makefile).")
     elif project_type in ("vsix", "nodejs"):
         if shutil.which("pnpm"):
             log1("  ✅ pnpm available")
         else:
             quit("pnpm not found.")
+
+    if has_rpm_makefile(projectdir) or list_available_targets(projectdir):
+        if shutil.which("make"):
+            log1("  ✅ make available (packaging/)")
+        else:
+            quit("make not found (required for packaging/).")
+
+    if has_rpm_makefile(projectdir):
+        if can_build_local("rpm"):
+            log1("  ✅ rpmbuild available")
+        elif find_build_host_file(projectdir, "rpm") is not None:
+            log1("  ✅ rpm .build-host available (remote)")
+        else:
+            log1("  ⚠ rpmbuild/.build-host missing — RPM packaging will be skipped")
 
     if shutil.which("gh"):
         log1("  ✅ gh CLI available")

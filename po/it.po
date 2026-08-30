@@ -67,7 +67,7 @@ msgstr "Salta release GitHub"
 msgid "Skip VSIX marketplace publish"
 msgstr "Salta pubblicazione marketplace VSIX"
 
-msgid "Skip RPM build (rpm/Makefile)"
+msgid "Skip RPM build (packaging/rpm)"
 msgstr "Salta build RPM (rpm/Makefile)"
 
 msgid "Skip Debian debuild"

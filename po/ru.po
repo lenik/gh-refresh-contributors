@@ -67,7 +67,7 @@ msgstr "Пропустить релиз GitHub"
 msgid "Skip VSIX marketplace publish"
 msgstr "Пропустить публикацию VSIX в marketplace"
 
-msgid "Skip RPM build (rpm/Makefile)"
+msgid "Skip RPM build (packaging/rpm)"
 msgstr "Пропустить сборку RPM (rpm/Makefile)"
 
 msgid "Skip Debian debuild"

@@ -36,7 +36,7 @@ gh-refresh-contributors [OPTIONS]
 
 ### gh-makerelease
 
-Detects debian (if `debian/control` exists), vsix (if `package.json` `scripts.package` contains `vsce package`), or nodejs (if `package.json` exists). When `rpm/Makefile` is present, also builds a source tarball and RPM packages and attaches them to the GitHub release.
+Detects debian (if `debian/control` exists), vsix (if `package.json` `scripts.package` contains `vsce package`), or nodejs (if `package.json` exists). When `packaging/` recipes exist (RPM, win32, macos, arch, freebsd), builds them locally if tools match the host, or remotely via `.config/zephyr/<packaging>.build-host`, and attaches artifacts to the GitHub release.
 
 Implemented as a Python package (`gh_makerelease/`) with a shared building context (`Context` / `Options`). Pipeline: detect → prereqs → git tag → build → vsix publish → deb upload → GitHub release.
 
@@ -62,7 +62,7 @@ gh-makerelease [OPTIONS]
 | `-U`, `--no-upload` | Skip `dput` upload to deb pool (not the same as `-u` reuse) |
 | `-R`, `--no-release` | Skip GitHub release |
 | `-P`, `--no-publish` | Skip VSIX marketplace publish |
-| `-Y`, `--no-rpm` | Skip RPM build when `rpm/Makefile` exists |
+| `-Y`, `--no-rpm` | Skip RPM build when `packaging/rpm` exists |
 | `-D`, `--no-deb` | Skip Debian debuild |
 | `-v`, `--verbose` | Verbose logging |
 | `-q`, `--quiet` | Less output |

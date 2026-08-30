@@ -85,7 +85,7 @@ msgid "Skip VSIX marketplace publish"
 msgstr "跳过 VSIX 市场上架"
 
 #: src/gh_makerelease.py:140
-msgid "Skip RPM build (rpm/Makefile)"
+msgid "Skip RPM build (packaging/rpm)"
 msgstr "跳过 RPM 构建（rpm/Makefile）"
 
 #: src/gh_makerelease.py:146

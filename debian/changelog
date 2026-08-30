@@ -1,3 +1,22 @@
+gh-utils-lenik (2.4.0) unstable; urgency=medium
+
+  * Move rpm/ to packaging/rpm/ (Makefile SRCDIR, spec, docs, control).
+  * gh-makerelease packaging orchestration:
+    - build_packaging.py: when packaging/ recipes exist (rpm, win32 mingw/
+      innosetup/wix, macos, arch, freebsd), build locally if host tools match,
+      else remotely via .config/zephyr/<packaging>.build-host.
+    - build_host.py: parse hop chains, rsync project to remote, SSH build
+      (bash or powershell/cmd for Inno/WiX), copy out/ (and rpmbuild) back,
+      clean remote tree unless preserved / build_dir set.
+    - Attach packaging/*/out artifacts to the GitHub release; RPM still from
+      project rpmbuild / %_topdir. -Y/--no-rpm skips RPM only.
+  * Prereqs: make required for packaging/; rpmbuild optional if .build-host
+    present (otherwise RPM step is skipped with a warning).
+  * Tests for build-host parse, packaging/rpm discovery; README and man page
+    updated.
+
+ -- Lenik (谢继雷) <lenik@bodz.net>  Sun, 30 Aug 2026 18:25:00 +0800
+
 gh-utils-lenik (2.3.0) unstable; urgency=medium
 
   * gh-makerelease: find RPM/SRPM/dist under %_topdir ($HOME/rpmbuild by

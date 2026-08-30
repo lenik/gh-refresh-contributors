@@ -19,8 +19,8 @@ Description: GitHub CLI helper tools
     triggers GitHub to refresh the repository contributors list on the web
     interface.
   * gh-makerelease: creates a GitHub release from the version in debian/changelog,
-    including a source tarball, Debian packages, and (when rpm/Makefile
-    exists) dist/RPM artifacts.
+    including a source tarball, Debian packages, and (when packaging/
+    recipes exist) RPM and other platform artifacts.
  .
  Requires a GitHub CLI (gh) authenticated session and a git repo with
  remote "origin" pointing to the GitHub repository.

@@ -15,6 +15,30 @@ from .context import Context, ctx_reset_artifacts
 from .detect import has_rpm_makefile
 
 
+_PACKAGING_OUT_DIRS = (
+    "packaging/win32/mingw/out",
+    "packaging/win32/innosetup/out",
+    "packaging/win32/wix/out",
+    "packaging/macos/out",
+    "packaging/arch/out",
+    "packaging/freebsd/out",
+)
+
+
+def find_packaging_out_artifacts(projectdir: Path | str) -> list[str]:
+    """Collect files under packaging/*/out produced by optional packaging builds."""
+    projectdir = Path(projectdir)
+    found: list[str] = []
+    for rel in _PACKAGING_OUT_DIRS:
+        out = projectdir / rel
+        if not out.is_dir():
+            continue
+        for f in sorted(out.rglob("*")):
+            if f.is_file() and not f.name.startswith("."):
+                found.append(str(f))
+    return found
+
+
 def rpm_topdir() -> Path:
     """RPM ``%_topdir``: ``$HOME/rpmbuild`` by default (``~/.rpmmacros`` may override)."""
     if shutil.which("rpm"):
@@ -272,6 +296,7 @@ def step_collect_artifacts(ctx: Context) -> None:
         )
     )
     ctx.attachments.extend(rpm_artifacts)
+    ctx.attachments.extend(find_packaging_out_artifacts(ctx.projectdir))
 
     tarball = ""
     if ctx.project_type == "debian" and ctx.builddir is not None:

@@ -92,8 +92,8 @@ def test_step_collect_single_source_tarball_debian_and_rpm(
     project = tmp_path / "proj"
     out = tmp_path
     (project / "debian").mkdir(parents=True)
-    (project / "rpm").mkdir(parents=True)
-    (project / "rpm" / "Makefile").write_text("all:\n", encoding="utf-8")
+    (project / "packaging" / "rpm").mkdir(parents=True)
+    (project / "packaging" / "rpm" / "Makefile").write_text("all:\n", encoding="utf-8")
     (project / "debian" / "control").write_text(
         "Source: mypkg\n\nPackage: mypkg\n", encoding="utf-8"
     )
