@@ -8,6 +8,8 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
+import pytest
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from gh_makerelease.build_host import (  # noqa: E402
@@ -16,6 +18,7 @@ from gh_makerelease.build_host import (  # noqa: E402
     parse_build_host_text,
 )
 from gh_makerelease.build_packaging import (  # noqa: E402
+    _merge_rpmbuild_into_topdir,
     list_available_targets,
     packaging_dir,
 )
@@ -81,3 +84,28 @@ def test_list_available_targets(tmp_path: Path) -> None:
 def test_can_build_local_rpm_matches_rpmbuild() -> None:
     # Smoke: returns bool without raising.
     assert isinstance(can_build_local("rpm"), bool)
+
+
+def test_merge_rpmbuild_into_topdir_skips_existing(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    top = tmp_path / "home-rpmbuild"
+    src = tmp_path / "packaging-rpm-out"
+    (top / "RPMS" / "noarch").mkdir(parents=True)
+    (src / "RPMS" / "noarch").mkdir(parents=True)
+    (top / "RPMS" / "noarch" / "keep-1.rpm").write_bytes(b"old-keep")
+    (top / "RPMS" / "noarch" / "same-1.rpm").write_bytes(b"old-same")
+    (src / "RPMS" / "noarch" / "same-1.rpm").write_bytes(b"new-same")
+    (src / "RPMS" / "noarch" / "fresh-1.rpm").write_bytes(b"new-fresh")
+    (src / "SRPMS").mkdir(parents=True)
+    (src / "SRPMS" / "fresh-1.src.rpm").write_bytes(b"srpm")
+
+    monkeypatch.setattr(
+        "gh_makerelease.artifacts.rpm_topdir", lambda: top
+    )
+    _merge_rpmbuild_into_topdir(src)
+
+    assert (top / "RPMS" / "noarch" / "keep-1.rpm").read_bytes() == b"old-keep"
+    assert (top / "RPMS" / "noarch" / "same-1.rpm").read_bytes() == b"old-same"
+    assert (top / "RPMS" / "noarch" / "fresh-1.rpm").read_bytes() == b"new-fresh"
+    assert (top / "SRPMS" / "fresh-1.src.rpm").read_bytes() == b"srpm"

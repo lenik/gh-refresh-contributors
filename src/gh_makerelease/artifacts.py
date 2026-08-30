@@ -12,7 +12,7 @@ from pathlib import Path
 from gh_utils_lib import log1, quit, run
 
 from .context import Context, ctx_reset_artifacts
-from .detect import has_rpm_makefile
+from .detect import has_rpm_makefile, resolve_rpm_dir
 
 
 _PACKAGING_OUT_DIRS = (
@@ -139,6 +139,22 @@ def find_changes_file(
     return ""
 
 
+def _rpm_artifact_topdirs(projectdir: Path) -> list[Path]:
+    """Directories that may hold RPMS/SRPMS/SOURCES (read-only discovery).
+
+    Local builds land under ``%_topdir`` ($HOME/rpmbuild). Remote builds fetch
+    into ``packaging/rpm/out`` (or legacy ``rpm/out``) and may add new files
+    into ``%_topdir`` without overwriting or deleting existing ones.
+    """
+    dirs: list[Path] = [rpm_topdir()]
+    rpm_dir = resolve_rpm_dir(projectdir)
+    if rpm_dir is not None:
+        dirs.append(rpm_dir / "out")
+    # Legacy leftover; discovery only (ZL030 when present).
+    dirs.append(projectdir / "rpmbuild")
+    return dirs
+
+
 def find_rpm_artifacts(
     projectdir: Path | str,
     pkg: str,
@@ -146,7 +162,7 @@ def find_rpm_artifacts(
 ) -> list[str]:
     projectdir = Path(projectdir)
     found: list[str] = []
-    for topdir in (rpm_topdir(), projectdir / "rpmbuild"):
+    for topdir in _rpm_artifact_topdirs(projectdir):
         if not topdir.is_dir():
             continue
         rpms = topdir / "RPMS"
@@ -180,21 +196,18 @@ def find_dist_tarball(
     version: str,
 ) -> str | None:
     projectdir = Path(projectdir)
-    sources = rpm_topdir() / "SOURCES"
-    candidates = [
-        sources / f"{pkg}-{version}.tar.xz",
-        sources / f"{pkg}-{version}.tar.gz",
-        sources / f"{pkg}_{version}.orig.tar.xz",
-        sources / f"{pkg}_{version}.orig.tar.gz",
-        # Legacy project-local tree (pre-%_topdir unification)
-        projectdir / "rpmbuild" / "SOURCES" / f"{pkg}-{version}.tar.xz",
-        projectdir / "rpmbuild" / "SOURCES" / f"{pkg}-{version}.tar.gz",
-        projectdir / "rpmbuild" / "SOURCES" / f"{pkg}_{version}.orig.tar.xz",
-        projectdir / "rpmbuild" / "SOURCES" / f"{pkg}_{version}.orig.tar.gz",
-    ]
-    for f in candidates:
-        if f.is_file():
-            return str(f)
+    names = (
+        f"{pkg}-{version}.tar.xz",
+        f"{pkg}-{version}.tar.gz",
+        f"{pkg}_{version}.orig.tar.xz",
+        f"{pkg}_{version}.orig.tar.gz",
+    )
+    for topdir in _rpm_artifact_topdirs(projectdir):
+        sources = topdir / "SOURCES"
+        for name in names:
+            f = sources / name
+            if f.is_file():
+                return str(f)
     return None
 
 

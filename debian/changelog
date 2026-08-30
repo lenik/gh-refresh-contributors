@@ -1,3 +1,15 @@
+gh-utils-lenik (2.4.2) unstable; urgency=medium
+
+  * gh-makerelease remote RPM: TOPDIR=packaging/rpm/out (not project
+    rpmbuild/); fetch out/, then additive merge into %_topdir
+    ($HOME/rpmbuild): copy only missing files, never overwrite or delete.
+  * Artifact discovery also looks under packaging/rpm/out (and legacy
+    rpm/out); rsync excludes those out trees.
+  * When .build-host preserved is false, remove only the remote build_dir.
+  * Ignore packaging/rpm/out/; unit test for non-overwrite merge.
+
+ -- Lenik (谢继雷) <lenik@bodz.net>  Sun, 30 Aug 2026 19:10:00 +0800
+
 gh-utils-lenik (2.4.1) unstable; urgency=medium
 
   * gh-makerelease: use %_topdir for local RPM builds; do not create

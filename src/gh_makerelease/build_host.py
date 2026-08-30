@@ -18,7 +18,8 @@ Layout (blank-line separated stanzas; ``#`` comments)::
 
 Multiple hosts are ProxyJump hops. Only the **last** host's ``build_dir`` /
 ``shell`` / ``preserved`` apply to the build. Unspecified ``build_dir`` uses a
-remote temporary directory (cleaned unless ``preserved: true``). A set
+remote temporary directory. When ``preserved`` is false, **only** that remote
+``build_dir`` is removed (never delete under ``$HOME/rpmbuild``). A set
 ``build_dir`` implies preserved by default.
 """
 
@@ -72,6 +73,8 @@ _RSYNC_EXCLUDES = (
     "packaging/macos/out",
     "packaging/freebsd/out",
     "packaging/arch/out",
+    "packaging/rpm/out",
+    "rpm/out",
 )
 
 
@@ -339,6 +342,8 @@ _OUT_RELS = (
     "packaging/macos/out",
     "packaging/freebsd/out",
     "packaging/arch/out",
+    "packaging/rpm/out",
+    "rpm/out",
 )
 
 
