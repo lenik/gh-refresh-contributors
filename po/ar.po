@@ -1,0 +1,117 @@
+# Arabic translations for gh-utils-lenik package.
+# Copyright (C) 2026 THE gh-utils-lenik'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the gh-utils-lenik package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: gh-utils-lenik 2.4.3\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-30 19:30+0800\n"
+"PO-Revision-Date: 2026-08-30 19:30+0800\n"
+"Last-Translator: Lenik <gh-utils-lenik@bodz.net>\n"
+"Language-Team: Arabic\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#: src/gh_makerelease.py:40
+msgid "Create a GitHub release with auto-detected project type"
+msgstr "إنشاء إصدار GitHub حسب نوع المشروع المكتشف تلقائيًا"
+
+#: src/gh_makerelease.py:49
+msgid "Change to DIR before detecting project"
+msgstr "الانتقال إلى DIR قبل اكتشاف المشروع"
+
+#: src/gh_makerelease.py:55
+msgid "Debian binary-only build (no .dsc)"
+msgstr "بناء حزمة Debian ثنائية فقط (بدون .dsc)"
+
+#: src/gh_makerelease.py:61
+msgid "Reuse build cache"
+msgstr "إعادة استخدام ذاكرة البناء المؤقتة"
+
+#: src/gh_makerelease.py:67
+msgid "Reuse existing artifacts; build only if missing"
+msgstr "إعادة استخدام المخرجات الموجودة؛ البناء فقط عند غيابها"
+
+#: src/gh_makerelease.py:72
+msgid "Build unsigned packages"
+msgstr "بناء حزم غير موقّعة"
+
+#: src/gh_makerelease.py:79
+msgid "dput upload host for .changes (debian)"
+msgstr "مضيف dput لرفع .changes (debian)"
+
+#: src/gh_makerelease.py:85
+msgid "Build debian package with build4 (Docker)"
+msgstr "بناء حزمة debian باستخدام build4 (Docker)"
+
+#: src/gh_makerelease.py:92
+msgid "build4 target image (default: b4f-debian:trixie)"
+msgstr "صورة هدف build4 (الافتراضي: b4f-debian:trixie)"
+
+#: src/gh_makerelease.py:99
+msgid "Run build4 over SSH on SERVER (implies -d)"
+msgstr "تشغيل build4 عبر SSH على SERVER (يتضمن -d)"
+
+#: src/gh_makerelease.py:105
+msgid "Build in local, no tag/push/release"
+msgstr "بناء محلي فقط، بدون وسم/دفع/إصدار"
+
+#: src/gh_makerelease.py:111
+msgid "Replace existing release and tag if present"
+msgstr "استبدال الإصدار والوسم الموجودين إن وُجدا"
+
+#: src/gh_makerelease.py:117
+msgid "Skip sudo dpkg -i (still find debs/changes)"
+msgstr "تخطي sudo dpkg -i (مع البحث عن deb/changes)"
+
+#: src/gh_makerelease.py:123
+msgid "Skip git tag create/push"
+msgstr "تخطي إنشاء/دفع وسم git"
+
+#: src/gh_makerelease.py:129
+msgid "Skip dput upload to deb pool (-u reuses build artifacts)"
+msgstr "تخطي رفع dput إلى مجمع deb (-u يعيد استخدام المخرجات)"
+
+#: src/gh_makerelease.py:135
+msgid "Skip GitHub release"
+msgstr "تخطي إصدار GitHub"
+
+#: src/gh_makerelease.py:141
+msgid "Skip VSIX marketplace publish"
+msgstr "تخطي نشر سوق VSIX"
+
+#: src/gh_makerelease.py:147
+msgid "Skip RPM build (packaging/rpm)"
+msgstr "تخطي بناء RPM (packaging/rpm)"
+
+#: src/gh_makerelease.py:153
+msgid "Skip Debian debuild"
+msgstr "تخطي debuild لـ Debian"
+
+#: src/gh_makerelease.py:160 src/gh_refresh_contributors.py:274
+msgid "Verbose logging"
+msgstr "تسجيل مفصّل"
+
+#: src/gh_makerelease.py:167 src/gh_refresh_contributors.py:281
+msgid "Less output"
+msgstr "إخراج أقل"
+
+#: src/gh_makerelease.py:173 src/gh_refresh_contributors.py:283
+msgid "Show help"
+msgstr "عرض المساعدة"
+
+#: src/gh_refresh_contributors.py:250
+msgid "Force GitHub to refresh the contributors list by temporarily renaming the default branch"
+msgstr "إجبار GitHub على تحديث قائمة المساهمين بإعادة تسمية الفرع الافتراضي مؤقتًا"
+
+#: src/gh_refresh_contributors.py:260
+msgid "Branch to use (default: main or master)"
+msgstr "الفرع المستخدم (الافتراضي: main أو master)"
+
+#: src/gh_refresh_contributors.py:267
+msgid "Temporary branch name (default: temp-refresh-branch)"
+msgstr "اسم الفرع المؤقت (الافتراضي: temp-refresh-branch)"

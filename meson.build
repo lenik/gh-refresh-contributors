@@ -163,7 +163,7 @@ foreach puff : apps.keys()
 endforeach
 
 man_i18n_langs = [
-    'de', 'es', 'fr', 'it', 'ja', 'ko', 'pl', 'ru', 'zh_CN', 'zh_TW',
+    'ar', 'de', 'es', 'fr', 'it', 'ja', 'ko', 'pl', 'ru', 'zh_CN', 'zh_TW',
 ]
 foreach puff : apps.keys()
     foreach lang : man_i18n_langs

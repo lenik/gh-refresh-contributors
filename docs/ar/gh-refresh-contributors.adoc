@@ -1,0 +1,44 @@
+= gh-refresh-contributors(1)
+{project-author} <{project-email}>
+v{project-version}, {project-year}
+:doctype: manpage
+:manmanual: أوامر المستخدم
+:mansource: gh-refresh-contributors
+:man-linkstyle: blue R <>
+:nofooter:
+
+== الاسم
+
+gh-refresh-contributors - إجبار GitHub على تحديث قائمة المساهمين بإعادة تسمية الفرع الافتراضي مؤقتًا
+
+== الملخص
+
+*gh-refresh-contributors* [_OPTIONS_]
+
+== الوصف
+
+*gh-refresh-contributors* temporarily renames the default branch and renames it back so GitHub refreshes the contributors list. Requires *gh*(1) authenticated for the _origin_ remote.
+
+== الخيارات
+
+*-b*, *--branch* _NAME_:: default branch (auto-detect _main_/_master_).
+*-t*, *--tmp-branch* _NAME_:: temporary branch (default: _temp-refresh-branch_).
+*-v*, *--verbose*:: verbose logging.
+*-q*, *--quiet*:: less output.
+*-h*, *--help*:: show help.
+
+== حالة الخروج
+
+0 on success; non-zero on error.
+
+== انظر أيضًا
+
+*gh*(1), *git*(1)
+
+== المؤلف
+
+Lenik <gh-refresh-contributors@bodz.net>
+
+== الترخيص
+
+GPL-2.0-or-later

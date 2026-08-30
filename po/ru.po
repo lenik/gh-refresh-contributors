@@ -83,11 +83,8 @@ msgid "Show help"
 msgstr "Показать справку"
 
 #: src/gh_refresh_contributors.py:250
-msgid ""
-"Force GitHub to refresh the contributors list by temporarily renaming the "
-"default branch"
-msgstr ""
-"Принудительно обновить список участников GitHub, временно переименовав ветку по умолчанию"
+msgid "Force GitHub to refresh the contributors list by temporarily renaming the default branch"
+msgstr "Принудительно обновить список участников GitHub, временно переименовав ветку по умолчанию"
 
 #: src/gh_refresh_contributors.py:260
 msgid "Branch to use (default: main or master)"

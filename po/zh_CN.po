@@ -20,10 +20,10 @@ msgstr ""
 msgid "Create a GitHub release with auto-detected project type"
 msgstr "根据自动检测的项目类型创建 GitHub 发布"
 
-
 #: src/gh_makerelease.py:49
 msgid "Change to DIR before detecting project"
 msgstr "在检测项目前切换到 DIR"
+
 #: src/gh_makerelease.py:48
 msgid "Debian binary-only build (no .dsc)"
 msgstr "仅构建 Debian 二进制包（无 .dsc）"
@@ -105,9 +105,7 @@ msgid "Show help"
 msgstr "显示帮助"
 
 #: src/gh_refresh_contributors.py:250
-msgid ""
-"Force GitHub to refresh the contributors list by temporarily renaming the "
-"default branch"
+msgid "Force GitHub to refresh the contributors list by temporarily renaming the default branch"
 msgstr "通过临时重命名默认分支，强制 GitHub 刷新贡献者列表"
 
 #: src/gh_refresh_contributors.py:260

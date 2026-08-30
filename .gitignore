@@ -51,6 +51,7 @@ debian/files
 debian/gh-utils-lenik/
 debian/gh-refresh-contributors/
 dist/
+i18n-derive.stamp
 meson-info/
 meson-logs/
 meson-private/
