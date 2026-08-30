@@ -1,3 +1,11 @@
+gh-utils-lenik (2.4.1) unstable; urgency=medium
+
+  * gh-makerelease: use %_topdir for local RPM builds; do not create
+    project-local rpmbuild/ (ZL030). After remote RPM fetch, merge into
+    %_topdir and remove leftover rpmbuild/.
+
+ -- Lenik (谢继雷) <lenik@bodz.net>  Sun, 30 Aug 2026 18:55:51 +0800
+
 gh-utils-lenik (2.4.0) unstable; urgency=medium
 
   * Move rpm/ to packaging/rpm/ (Makefile SRCDIR, spec, docs, control).

@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import os
 import shlex
+import shutil
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -107,18 +108,9 @@ def _local_make(projectdir: Path, target: PackagingTarget, pkgdir: Path) -> None
     os.environ["ZEPHYR_SRCDIR"] = str(projectdir)
     try:
         goals = list(target.make_goals)
-        if target.kind == "rpm":
-            topdir = projectdir / "rpmbuild"
-            topdir.mkdir(parents=True, exist_ok=True)
-            run(
-                "make",
-                "-C",
-                str(pkgdir),
-                f"TOPDIR={topdir}",
-                *goals,
-            )
-        else:
-            run("make", "-C", str(pkgdir), *goals)
+        # RPM uses %_topdir ($HOME/rpmbuild); do not create project-local
+        # rpmbuild/ (lint ZL030 / test_lint_zfr_cli_is_clean).
+        run("make", "-C", str(pkgdir), *goals)
     finally:
         if prev_force is None:
             os.environ.pop("ZEPHYR_FORCE_LOCAL", None)
@@ -130,11 +122,37 @@ def _local_make(projectdir: Path, target: PackagingTarget, pkgdir: Path) -> None
             os.environ["ZEPHYR_SRCDIR"] = prev_src
 
 
+def _merge_rpmbuild_into_topdir(projectdir: Path) -> None:
+    """Move project-local rpmbuild/{RPMS,SRPMS,SOURCES} into %_topdir, then remove it."""
+    from .artifacts import rpm_topdir
+
+    local = projectdir / "rpmbuild"
+    if not local.is_dir():
+        return
+    top = rpm_topdir()
+    for sub in ("RPMS", "SRPMS", "SOURCES", "SPECS"):
+        src = local / sub
+        if not src.exists():
+            continue
+        dest = top / sub
+        dest.mkdir(parents=True, exist_ok=True)
+        if src.is_dir():
+            for item in src.iterdir():
+                target = dest / item.name
+                if item.is_dir():
+                    shutil.copytree(item, target, dirs_exist_ok=True)
+                else:
+                    shutil.copy2(item, target)
+        else:
+            shutil.copy2(src, dest)
+    shutil.rmtree(local, ignore_errors=True)
+
 
 def _remote_make(projectdir: Path, target: PackagingTarget, pkgdir: Path) -> None:
     rel = pkgdir.relative_to(projectdir).as_posix()
     if target.kind == "rpm":
-        # Shell fragment so TOPDIR expands under the remote project root.
+        # Build under a remote project-local TOPDIR, fetch, then merge into %_topdir
+        # so the source tree never keeps rpmbuild/ (ZL030).
         goals = " ".join(target.make_goals)
         cmd = [
             f'!make -C {shlex.quote(rel)} TOPDIR="$ZEPHYR_SRCDIR/rpmbuild" {goals}'
@@ -145,6 +163,7 @@ def _remote_make(projectdir: Path, target: PackagingTarget, pkgdir: Path) -> Non
             local_cmd=cmd,
             out_rels=("rpmbuild/RPMS", "rpmbuild/SRPMS", "rpmbuild/SOURCES"),
         )
+        _merge_rpmbuild_into_topdir(projectdir)
         return
 
     cmd = ["make", "-C", rel, *target.make_goals]
