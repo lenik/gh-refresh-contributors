@@ -1,3 +1,17 @@
+gh-utils-lenik (2.4.4) unstable; urgency=medium
+
+  * zfr lint L1: add Arabic (ar) gettext catalog and whole-document man
+    pages under docs/ar/; install via meson man_i18n_langs.
+  * po/meson.build: derive child locales with `zfr i18n -b` from the
+    source root (domain gh-utils-lenik); ignore i18n-derive.stamp.
+  * Unwrap gettext catalogs (--no-wrap) for ZL082.
+  * packaging/: add arch/freebsd/macos/win32 recipes and lib/common.mk
+    (zfr template coverage); rpm Makefile prefers tools/zfr when present.
+  * debian/rules: override_dh_autoreconf (Meson-only).
+  * meson.build: drop duplicate gh-*-man targets reintroduced by zfr ize.
+
+ -- Lenik (谢继雷) <lenik@bodz.net>  Sun, 30 Aug 2026 22:10:00 +0800
+
 gh-utils-lenik (2.4.3) unstable; urgency=medium
 
   * gh-makerelease: retry dput up to 3 times with 1s delay on failure
