@@ -78,7 +78,7 @@ If a version tag already exists locally or on origin but points at *HEAD*, it is
 
 === Debian upload (*dput*)
 
-After installing built _.deb_ packages locally, *gh-makerelease* runs *dput -f* _HOST_ on the version-matched _.changes_ file when *-p* / *--dput-host* is set (from the command line or config file). *dput* verifies the OpenPGP signature on the _.changes_ and _.dsc_ files before upload. A message such as _Error checking signature from … SignatureVerifyError: 0_ means verification failed; upload may still proceed with *-f*. Common causes: the build was unsigned (*--unsigned* / *debuild -us -uc*), *debuild* could not sign (no maintainer key or agent), or the signing key is missing or untrusted in your keyring.
+After installing built _.deb_ packages locally, *gh-makerelease* runs *dput -f* _HOST_ on the version-matched _.changes_ file when *-p* / *--dput-host* is set (from the command line or config file). On failure it retries up to 3 times with a 1s delay (covers transient *post_upload_command* SSH drops). *dput* verifies the OpenPGP signature on the _.changes_ and _.dsc_ files before upload. A message such as _Error checking signature from … SignatureVerifyError: 0_ means verification failed; upload may still proceed with *-f*. Common causes: the build was unsigned (*--unsigned* / *debuild -us -uc*), *debuild* could not sign (no maintainer key or agent), or the signing key is missing or untrusted in your keyring.
 
 *-v*, *--verbose*::
   Enable verbose logging to stderr.
