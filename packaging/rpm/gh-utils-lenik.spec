@@ -1,5 +1,5 @@
-# Version is injected by packaging/rpm/Makefile (VERSION / RPM_VERSION globals).
-# RPM Version cannot contain '-'; hyphens are mapped to '_'.
+# Version is injected by packaging/rpm/Makefile via `zfr version`.
+# RPM Version cannot contain '-'; use `zfr version -r` (hyphens → '_').
 # srcversion is the unsanitized Meson/git version and names the tarball.
 %{!?version:%global version 0.0.0}
 %{!?srcversion:%global srcversion %{version}}
@@ -14,29 +14,32 @@ URL:            https://github.com/lenik/gh-utils-lenik
 Packager:       Lenik <gh-utils-lenik@bodz.net>
 Source0:        %{name}-%{srcversion}.tar.xz
 
+%global debug_package %{nil}
 BuildArch:      noarch
 BuildRequires:  meson
 BuildRequires:  ninja-build
-BuildRequires:  asciidoctor
 BuildRequires:  python3
 BuildRequires:  gettext
+BuildRequires:  asciidoctor
 Requires:       python3
 Requires:       git
 Requires:       gh
 
 %description
 This package provides:
-
+.
 * gh-refresh-contributors: temporarily renames the repository default branch
-  (e.g. main or master) to a temporary name and renames it back, which
-  triggers GitHub to refresh the repository contributors list on the web
-  interface.
+(e.g. main or master) to a temporary name and renames it back, which
+triggers GitHub to refresh the repository contributors list on the web
+interface.
 * gh-makerelease: creates a GitHub release from the version in debian/changelog,
-  including a source tarball, Debian packages, and (when packaging/
-  recipes exist) RPM and other platform artifacts.
-
+including a source tarball, Debian packages, and (when packaging/
+recipes exist) RPM and other platform artifacts.
+.
 Requires a GitHub CLI (gh) authenticated session and a git repo with
-remote "origin" pointing to the GitHub repository. Implemented in Python 3.
+remote "origin" pointing to the GitHub repository.
+.
+Implemented in Python 3 (Meson build).
 
 %prep
 %setup -q -n %{name}-%{srcversion}
@@ -71,6 +74,8 @@ meson install -C build --destdir=%{buildroot}
 %{_datadir}/doc/%{name}/
 
 %changelog
+* Sun Aug 30 2026 Lenik <gh-utils-lenik@bodz.net>
+- 2.4.4: L1 Arabic i18n; packaging/ platform recipes; Meson i18n-derive.
 * Sun Aug 23 2026 Lenik <gh-utils-lenik@bodz.net>
 - 2.0.0: rewrite tools in Python 3; modular gh_makerelease package.
 - Drop bash-shlib dependency; add gettext translations and unit tests.

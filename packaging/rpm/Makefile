@@ -5,7 +5,8 @@
 #   make rpm     # binary RPM
 #
 # Version comes from `zfr version` (same as meson.build).
-# Dist reuses `zfr dist --rpm` (meson dist at the git root).
+# Dist reuses `zfr dist --rpm` (meson dist at the git root, else a
+# project-only tarball for nested language templates). Extra flags:
 #   make dist DIST_FLAGS='-b /other/build'
 
 NAME    := gh-utils-lenik
@@ -19,6 +20,7 @@ endif
 DIST_FLAGS ?=
 
 # Version via `zfr version` (git describe / changelog / VERSION / 0.0.0).
+# zfr is expected on PATH; fall back to VERSION then 0.0.0.
 VERSION := $(shell cd "$(SRCDIR)" && { zfr version 2>/dev/null || true; })
 ifeq ($(strip $(VERSION)),)
 VERSION := $(shell head -n1 "$(SRCDIR)/VERSION" 2>/dev/null)
@@ -45,17 +47,21 @@ all: rpm
 version:
 	@echo $(VERSION)
 
+# Prefer source-tree tools/zfr (meta-repo bootstrap); else zfr on PATH.
 dist:
 	mkdir -p $(TOPDIR)/SOURCES $(TOPDIR)/SPECS
 	@set -e; \
 	cd "$(SRCDIR)"; \
-	if command -v zfr >/dev/null 2>&1; then \
+	if [ -f tools/zfr ]; then \
+		python3 tools/zfr dist --rpm -o "$(TOPDIR)/SOURCES" $(DIST_FLAGS); \
+	elif command -v zfr >/dev/null 2>&1; then \
 		zfr dist --rpm -o "$(TOPDIR)/SOURCES" $(DIST_FLAGS); \
 	else \
 		echo "zfr dist: zfr not found on PATH" >&2; \
 		exit 1; \
 	fi
 
+# Freeze versions into the spec so SRPM rebuilds do not fall back to 0.0.0.
 spec: dist $(NAME).spec
 	mkdir -p $(TOPDIR)/SPECS
 	{ \

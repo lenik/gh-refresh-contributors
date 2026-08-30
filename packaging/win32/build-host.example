@@ -1,0 +1,26 @@
+# Example remote build hosts for packaging/win32 (copy, do not commit secrets).
+#
+# Lookup:
+#   <project>/.config/gh-utils-lenik/mingw.build-host
+#   <project>/.config/gh-utils-lenik/innosetup.build-host
+#   <project>/.config/gh-utils-lenik/wix.build-host
+#   <project>/.config/gh-utils-lenik/win32.build-host
+#   $HOME/.config/gh-utils-lenik/<same>
+#
+# Multiple stanzas (blank-line separated) are ssh ProxyJump hops.
+# Only the last host's build_dir / shell is used for the build.
+# innosetup / wix default shell=powershell when omitted.
+
+# name: bastion
+# host: jump.example.com:22
+# user: ops
+# identity: ~/.ssh/id_ed25519
+
+# name: winbuild
+# host: 10.0.0.8
+# user: builder
+# shell: powershell
+# # shell: cmd
+# identity: ~/.ssh/winbuild
+# build_dir: C:/build/gh-utils-lenik
+# preserved: true
