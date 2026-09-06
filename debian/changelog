@@ -1,3 +1,13 @@
+gh-utils-lenik (2.4.6) unstable; urgency=medium
+
+  * gh-makerelease: step_build calls zfr-build then zfr-package when available
+    on PATH (compile + deb/rpm/installer packaging + optional dput).
+  * Legacy debian/nodejs + packaging/ builders remain as fallback when zfr is
+    not installed.
+  * step_deb_upload: install + locate artifacts; dput delegated to zfr-package -u.
+
+ -- Lenik (谢继雷) <lenik@bodz.net>  Sun, 06 Sep 2026 19:37:21 +0800
+
 gh-utils-lenik (2.4.5) unstable; urgency=medium
 
   * gh-makerelease: -l/--local now implies -U/--no-upload and -P/--no-publish
