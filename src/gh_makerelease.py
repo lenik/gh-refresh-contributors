@@ -102,7 +102,13 @@ def _build_parser() -> argparse.ArgumentParser:
         "-l",
         "--local",
         action="store_true",
-        help=_("Build in local, no tag/push/release"),
+        help=_("Build in local, no tag/push/release (implies -U -P)"),
+    )
+    p.add_argument(
+        "-t",
+        "--test",
+        action="store_true",
+        help=_("Alias for -l -I (local build, skip install)"),
     )
     p.add_argument(
         "-f",
@@ -196,15 +202,16 @@ def parse_options(argv: list[str] | None = None) -> Options:
     for _ in range(ns.verbose):
         verbose()
 
+    local = bool(ns.local) or bool(ns.test)
     opts = Options(
         force=bool(ns.force),
-        local=bool(ns.local),
+        local=local,
         upload=bool(ns.upload),
         docker=bool(ns.docker) or bool(ns.docker_server),
         dput_host=ns.dput_host or "",
         base_image=ns.base_image or "b4f-debian:trixie",
         docker_server=ns.docker_server or "",
-        no_install=bool(ns.no_install),
+        no_install=bool(ns.no_install) or bool(ns.test),
         no_tag=bool(ns.no_tag),
         no_upload=bool(ns.no_upload),
         no_release=bool(ns.no_release),
@@ -214,6 +221,10 @@ def parse_options(argv: list[str] | None = None) -> Options:
         chdir=ns.chdir or "",
         dpkg_buildopts=[],
     )
+    # -l/--local (and -t/--test) imply -U/--no-upload and -P/--no-publish.
+    if opts.local:
+        opts.no_upload = True
+        opts.no_publish = True
     if ns.build_binary:
         opts.dpkg_buildopts.append("-b")
     if ns.unsigned:

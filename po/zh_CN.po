@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gh-utils-lenik 2.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-23 16:10+0800\n"
+"POT-Creation-Date: 2026-09-06 17:11+0800\n"
 "PO-Revision-Date: 2026-08-23 16:10+0800\n"
 "Last-Translator: Lenik <gh-utils-lenik@bodz.net>\n"
 "Language-Team: Chinese (Simplified)\n"
@@ -24,83 +24,88 @@ msgstr "根据自动检测的项目类型创建 GitHub 发布"
 msgid "Change to DIR before detecting project"
 msgstr "在检测项目前切换到 DIR"
 
-#: src/gh_makerelease.py:48
+#: src/gh_makerelease.py:55
 msgid "Debian binary-only build (no .dsc)"
 msgstr "仅构建 Debian 二进制包（无 .dsc）"
 
-#: src/gh_makerelease.py:54
+#: src/gh_makerelease.py:61
 msgid "Reuse build cache"
 msgstr "复用构建缓存"
 
-#: src/gh_makerelease.py:60
+#: src/gh_makerelease.py:67
 msgid "Reuse existing artifacts; build only if missing"
 msgstr "复用已有产物；仅在缺失时构建"
 
-#: src/gh_makerelease.py:65
+#: src/gh_makerelease.py:72
 msgid "Build unsigned packages"
 msgstr "构建未签名的包"
 
-#: src/gh_makerelease.py:72
+#: src/gh_makerelease.py:79
 msgid "dput upload host for .changes (debian)"
 msgstr "dput 上传 .changes 的主机（debian）"
 
-#: src/gh_makerelease.py:78
+#: src/gh_makerelease.py:85
 msgid "Build debian package with build4 (Docker)"
 msgstr "使用 build4（Docker）构建 debian 包"
 
-#: src/gh_makerelease.py:85
+#: src/gh_makerelease.py:92
 msgid "build4 target image (default: b4f-debian:trixie)"
 msgstr "build4 目标镜像（默认：b4f-debian:trixie）"
 
-#: src/gh_makerelease.py:92
+#: src/gh_makerelease.py:99
 msgid "Run build4 over SSH on SERVER (implies -d)"
 msgstr "在 SERVER 上通过 SSH 运行 build4（隐含 -d）"
 
-#: src/gh_makerelease.py:98
-msgid "Build in local, no tag/push/release"
-msgstr "仅本地构建，不打标签/推送/发布"
+#: src/gh_makerelease.py:105
+#, fuzzy
+msgid "Build in local, no tag/push/release (implies -U -P)"
+msgstr "仅本地构建，不打标签/推送/发布（隐含 -U -P）"
 
-#: src/gh_makerelease.py:104
+#: src/gh_makerelease.py:111
+msgid "Alias for -l -I (local build, skip install)"
+msgstr "-l -I 的别名（本地构建并跳过安装）"
+
+#: src/gh_makerelease.py:117
 msgid "Replace existing release and tag if present"
 msgstr "若已存在则替换发布与标签"
 
-#: src/gh_makerelease.py:110
+#: src/gh_makerelease.py:123
 msgid "Skip sudo dpkg -i (still find debs/changes)"
 msgstr "跳过 sudo dpkg -i（仍查找 deb/changes）"
 
-#: src/gh_makerelease.py:116
+#: src/gh_makerelease.py:129
 msgid "Skip git tag create/push"
 msgstr "跳过 git 标签创建/推送"
 
-#: src/gh_makerelease.py:122
+#: src/gh_makerelease.py:135
 msgid "Skip dput upload to deb pool (-u reuses build artifacts)"
 msgstr "跳过 dput 上传到 deb 仓库（-u 表示复用已有构建产物）"
 
-#: src/gh_makerelease.py:128
+#: src/gh_makerelease.py:141
 msgid "Skip GitHub release"
 msgstr "跳过 GitHub 发布"
 
-#: src/gh_makerelease.py:134
+#: src/gh_makerelease.py:147
 msgid "Skip VSIX marketplace publish"
 msgstr "跳过 VSIX 市场上架"
 
-#: src/gh_makerelease.py:140
+#: src/gh_makerelease.py:153
 msgid "Skip RPM build (packaging/rpm)"
 msgstr "跳过 RPM 构建（rpm/Makefile）"
 
-#: src/gh_makerelease.py:146
+#: src/gh_makerelease.py:159
 msgid "Skip Debian debuild"
 msgstr "跳过 Debian debuild"
 
-#: src/gh_makerelease.py:153 src/gh_refresh_contributors.py:274
+#: src/gh_makerelease.py:166 src/gh_refresh_contributors.py:274
 msgid "Verbose logging"
 msgstr "详细日志"
 
-#: src/gh_makerelease.py:160 src/gh_refresh_contributors.py:281
+#: src/gh_makerelease.py:173 src/gh_refresh_contributors.py:281
 msgid "Less output"
 msgstr "减少输出"
 
-#: src/gh_makerelease.py:166 src/gh_refresh_contributors.py:283
+#: src/gh_makerelease.py:179 src/gh_refresh_contributors.py:283
 msgid "Show help"
 msgstr "显示帮助"
 

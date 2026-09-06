@@ -28,7 +28,7 @@ sudo dpkg -i ../gh-utils-lenik_*.deb
 
 ```bash
 gh-refresh-contributors -v
-gh-makerelease -l -I --unsigned
+gh-makerelease --test --unsigned
 gh-makerelease -d -B b4f-debian:trixie -s s1
 ```
 

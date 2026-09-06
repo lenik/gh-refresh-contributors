@@ -57,18 +57,21 @@ If a file is missing or empty, that registry is skipped with a log message.
   Run *build4* on _SERVER_ over SSH (implies *-d*). Sources are rsync'd to a temp dir on the server; built _.deb_/_.dsc_ artifacts are rsync'd back.
 *-l*, *--local*::
   Build only; do not tag, push, publish to marketplaces, or create a GitHub release.
+  Implies *-U* (*--no-upload*) and *-P* (*--no-publish*).
+*-t*, *--test*::
+  Alias for *-l* *-I*: local build without installing packages (*sudo dpkg -i*).
 *-f*, *--force*::
   If the release or tag already exists, delete it and recreate. Use with care.
 *-I*, *--no-install*::
-  Skip *sudo dpkg -i* after a Debian build (artifacts are still located). Useful for CI or when root is unavailable; combine with *-l* for a local build-only dry run.
+  Skip *sudo dpkg -i* after a Debian build (artifacts are still located). Useful for CI or when root is unavailable; combine with *-l* for a local build-only dry run (or use *-t*/*--test*).
 *-T*, *--no-tag*::
   Skip creating and pushing the git release tag.
 *-U*, *--no-upload*::
-  Skip *dput* upload of the _.changes_ file to the Debian pool (distinct from *-u*/*--upload*, which reuses existing build artifacts).
+  Skip *dput* upload of the _.changes_ file to the Debian pool (distinct from *-u*/*--upload*, which reuses existing build artifacts). Implied by *-l*/*--local*.
 *-R*, *--no-release*::
   Skip creating the GitHub release (artifacts may still be built and uploaded elsewhere).
 *-P*, *--no-publish*::
-  Skip publishing the VSIX to Visual Studio Marketplace and Open VSX.
+  Skip publishing the VSIX to Visual Studio Marketplace and Open VSX. Implied by *-l*/*--local*.
 *-Y*, *--no-rpm*::
   Skip RPM build when _packaging/rpm_ (or legacy _rpm/_) is present; other packaging targets may still run.
 *-D*, *--no-deb*::

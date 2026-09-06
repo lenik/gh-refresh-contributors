@@ -74,3 +74,28 @@ def test_parse_chdir(monkeypatch: pytest.MonkeyPatch) -> None:
     assert opts.chdir == "/tmp/myproject"
     opts = parse_options(["--chdir", "/var/foo"])
     assert opts.chdir == "/var/foo"
+
+
+def test_local_implies_no_upload_no_publish(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(_cli, "load_default_options", lambda: [])
+    opts = parse_options(["-l"])
+    assert opts.local is True
+    assert opts.no_install is False
+    assert opts.no_upload is True
+    assert opts.no_publish is True
+
+
+def test_test_alias_is_local_plus_no_install(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(_cli, "load_default_options", lambda: [])
+    opts = parse_options(["-t"])
+    assert opts.local is True
+    assert opts.no_install is True
+    assert opts.no_upload is True
+    assert opts.no_publish is True
+    opts = parse_options(["--test"])
+    assert opts.local is True
+    assert opts.no_install is True

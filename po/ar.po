@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gh-utils-lenik 2.4.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-30 19:30+0800\n"
+"POT-Creation-Date: 2026-09-06 17:11+0800\n"
 "PO-Revision-Date: 2026-08-30 19:30+0800\n"
 "Last-Translator: Lenik <gh-utils-lenik@bodz.net>\n"
 "Language-Team: Arabic\n"
@@ -57,50 +57,55 @@ msgid "Run build4 over SSH on SERVER (implies -d)"
 msgstr "تشغيل build4 عبر SSH على SERVER (يتضمن -d)"
 
 #: src/gh_makerelease.py:105
-msgid "Build in local, no tag/push/release"
+#, fuzzy
+msgid "Build in local, no tag/push/release (implies -U -P)"
 msgstr "بناء محلي فقط، بدون وسم/دفع/إصدار"
 
 #: src/gh_makerelease.py:111
+msgid "Alias for -l -I (local build, skip install)"
+msgstr ""
+
+#: src/gh_makerelease.py:117
 msgid "Replace existing release and tag if present"
 msgstr "استبدال الإصدار والوسم الموجودين إن وُجدا"
 
-#: src/gh_makerelease.py:117
+#: src/gh_makerelease.py:123
 msgid "Skip sudo dpkg -i (still find debs/changes)"
 msgstr "تخطي sudo dpkg -i (مع البحث عن deb/changes)"
 
-#: src/gh_makerelease.py:123
+#: src/gh_makerelease.py:129
 msgid "Skip git tag create/push"
 msgstr "تخطي إنشاء/دفع وسم git"
 
-#: src/gh_makerelease.py:129
+#: src/gh_makerelease.py:135
 msgid "Skip dput upload to deb pool (-u reuses build artifacts)"
 msgstr "تخطي رفع dput إلى مجمع deb (-u يعيد استخدام المخرجات)"
 
-#: src/gh_makerelease.py:135
+#: src/gh_makerelease.py:141
 msgid "Skip GitHub release"
 msgstr "تخطي إصدار GitHub"
 
-#: src/gh_makerelease.py:141
+#: src/gh_makerelease.py:147
 msgid "Skip VSIX marketplace publish"
 msgstr "تخطي نشر سوق VSIX"
 
-#: src/gh_makerelease.py:147
+#: src/gh_makerelease.py:153
 msgid "Skip RPM build (packaging/rpm)"
 msgstr "تخطي بناء RPM (packaging/rpm)"
 
-#: src/gh_makerelease.py:153
+#: src/gh_makerelease.py:159
 msgid "Skip Debian debuild"
 msgstr "تخطي debuild لـ Debian"
 
-#: src/gh_makerelease.py:160 src/gh_refresh_contributors.py:274
+#: src/gh_makerelease.py:166 src/gh_refresh_contributors.py:274
 msgid "Verbose logging"
 msgstr "تسجيل مفصّل"
 
-#: src/gh_makerelease.py:167 src/gh_refresh_contributors.py:281
+#: src/gh_makerelease.py:173 src/gh_refresh_contributors.py:281
 msgid "Less output"
 msgstr "إخراج أقل"
 
-#: src/gh_makerelease.py:173 src/gh_refresh_contributors.py:283
+#: src/gh_makerelease.py:179 src/gh_refresh_contributors.py:283
 msgid "Show help"
 msgstr "عرض المساعدة"
 

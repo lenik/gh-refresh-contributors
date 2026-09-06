@@ -1,3 +1,14 @@
+gh-utils-lenik (2.4.5) unstable; urgency=medium
+
+  * gh-makerelease: -l/--local now implies -U/--no-upload and -P/--no-publish
+    (flags set in Options, matching existing skip behavior).
+  * gh-makerelease: add -t/--test as alias for -l -I (local build, skip
+    sudo dpkg -i).
+  * Docs, bash completion, and option-parse tests updated for the new
+    implications and --test alias.
+
+ -- Lenik (谢继雷) <lenik@bodz.net>  Sun, 06 Sep 2026 17:12:56 +0800
+
 gh-utils-lenik (2.4.4) unstable; urgency=medium
 
   * zfr lint L1: add Arabic (ar) gettext catalog and whole-document man

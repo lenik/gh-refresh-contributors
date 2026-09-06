@@ -32,7 +32,8 @@ For _debian_ projects: *debuild*(1) or *dpkg-buildpackage*(1); optional *make -C
 *-P*, *--no-publish*:: skip VSIX marketplace publish.
 *-Y*, *--no-rpm*:: skip RPM build.
 *-D*, *--no-deb*:: skip Debian debuild.
-*-l*, *--local*:: build only, no tag/push/release.
+*-l*, *--local*:: build only, no tag/push/release (implies *-U* *-P*).
+*-t*, *--test*:: alias for *-l* *-I* (local build, skip install).
 *-I*, *--no-install*:: skip *sudo dpkg -i*.
 *-u*, *--upload*:: reuse existing artifacts.
 *--unsigned*:: unsigned Debian build.

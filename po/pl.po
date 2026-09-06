@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gh-utils-lenik 2.1.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-23 21:30+0800\n"
+"POT-Creation-Date: 2026-09-06 17:11+0800\n"
 "PO-Revision-Date: 2026-08-23 21:30+0800\n"
 "Last-Translator: Lenik <gh-utils-lenik@bodz.net>\n"
 "Language-Team: Polish\n"
@@ -16,69 +16,96 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+#: src/gh_makerelease.py:40
 msgid "Create a GitHub release with auto-detected project type"
 msgstr "Utwórz wydanie GitHub według wykrytego typu projektu"
 
+#: src/gh_makerelease.py:49
 msgid "Change to DIR before detecting project"
 msgstr "Przejdź do DIR przed wykryciem projektu"
 
+#: src/gh_makerelease.py:55
 msgid "Debian binary-only build (no .dsc)"
 msgstr "Budowa Debian tylko binarna (bez .dsc)"
 
+#: src/gh_makerelease.py:61
 msgid "Reuse build cache"
 msgstr "Użyj ponownie pamięci podręcznej budowania"
 
+#: src/gh_makerelease.py:67
 msgid "Reuse existing artifacts; build only if missing"
 msgstr "Użyj ponownie artefaktów; buduj tylko gdy brakuje"
 
+#: src/gh_makerelease.py:72
 msgid "Build unsigned packages"
 msgstr "Buduj pakiety bez podpisu"
 
+#: src/gh_makerelease.py:79
 msgid "dput upload host for .changes (debian)"
 msgstr "Host dput dla .changes (debian)"
 
+#: src/gh_makerelease.py:85
 msgid "Build debian package with build4 (Docker)"
 msgstr "Buduj pakiet debian przez build4 (Docker)"
 
+#: src/gh_makerelease.py:92
 msgid "build4 target image (default: b4f-debian:trixie)"
 msgstr "Obraz docelowy build4 (domyślnie: b4f-debian:trixie)"
 
+#: src/gh_makerelease.py:99
 msgid "Run build4 over SSH on SERVER (implies -d)"
 msgstr "Uruchom build4 przez SSH na SERVER (implikuje -d)"
 
-msgid "Build in local, no tag/push/release"
+#: src/gh_makerelease.py:105
+#, fuzzy
+msgid "Build in local, no tag/push/release (implies -U -P)"
 msgstr "Tylko lokalna budowa, bez tagu/push/wydania"
 
+#: src/gh_makerelease.py:111
+msgid "Alias for -l -I (local build, skip install)"
+msgstr ""
+
+#: src/gh_makerelease.py:117
 msgid "Replace existing release and tag if present"
 msgstr "Zastąp istniejące wydanie i tag"
 
+#: src/gh_makerelease.py:123
 msgid "Skip sudo dpkg -i (still find debs/changes)"
 msgstr "Pomiń sudo dpkg -i (nadal szuka deb/changes)"
 
+#: src/gh_makerelease.py:129
 msgid "Skip git tag create/push"
 msgstr "Pomiń tworzenie/wysyłanie tagu git"
 
+#: src/gh_makerelease.py:135
 msgid "Skip dput upload to deb pool (-u reuses build artifacts)"
 msgstr "Pomiń wysyłkę dput do puli deb (-u używa artefaktów)"
 
+#: src/gh_makerelease.py:141
 msgid "Skip GitHub release"
 msgstr "Pomiń wydanie GitHub"
 
+#: src/gh_makerelease.py:147
 msgid "Skip VSIX marketplace publish"
 msgstr "Pomiń publikację VSIX w marketplace"
 
+#: src/gh_makerelease.py:153
 msgid "Skip RPM build (packaging/rpm)"
 msgstr "Pomiń budowę RPM (rpm/Makefile)"
 
+#: src/gh_makerelease.py:159
 msgid "Skip Debian debuild"
 msgstr "Pomiń debuild Debian"
 
+#: src/gh_makerelease.py:166 src/gh_refresh_contributors.py:274
 msgid "Verbose logging"
 msgstr "Szczegółowe logowanie"
 
+#: src/gh_makerelease.py:173 src/gh_refresh_contributors.py:281
 msgid "Less output"
 msgstr "Mniej wyjścia"
 
+#: src/gh_makerelease.py:179 src/gh_refresh_contributors.py:283
 msgid "Show help"
 msgstr "Pokaż pomoc"
 

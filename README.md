@@ -55,13 +55,14 @@ gh-makerelease [OPTIONS]
 | `-d`, `--docker` | Build debian package with `build4` (default image `b4f-debian:trixie`) |
 | `-B`, `--base-image IMAGE` | `build4` target image |
 | `-s`, `--docker-server SERVER` | Run `build4` over SSH on SERVER (implies `-d`) |
-| `-l`, `--local` | Build only; no tag/push/marketplace/release |
+| `-l`, `--local` | Build only; no tag/push/marketplace/release (implies `-U` `-P`) |
+| `-t`, `--test` | Alias for `-l` `-I` (local build, skip install) |
 | `-f`, `--force` | Replace existing release and tag if present |
 | `-I`, `--no-install` | Skip `sudo dpkg -i` (still locate `.deb` / `.changes`) |
 | `-T`, `--no-tag` | Skip git tag create/push |
-| `-U`, `--no-upload` | Skip `dput` upload to deb pool (not the same as `-u` reuse) |
+| `-U`, `--no-upload` | Skip `dput` upload to deb pool (not the same as `-u` reuse; implied by `-l`) |
 | `-R`, `--no-release` | Skip GitHub release |
-| `-P`, `--no-publish` | Skip VSIX marketplace publish |
+| `-P`, `--no-publish` | Skip VSIX marketplace publish (implied by `-l`) |
 | `-Y`, `--no-rpm` | Skip RPM build when `packaging/rpm` exists |
 | `-D`, `--no-deb` | Skip Debian debuild |
 | `-v`, `--verbose` | Verbose logging |

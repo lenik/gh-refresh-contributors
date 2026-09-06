@@ -7,7 +7,7 @@ _gh_makerelease() {
     _init_completion -s || return
 
     if [[ "$cur" == -* ]]; then
-        COMPREPLY=($(compgen -W '-C --chdir -b --build-binary -n --no-pre-clean -u --upload --unsigned -p --dput-host -d --docker -B --base-image -s --docker-server -l --local -f --force -I --no-install -T --no-tag -U --no-upload -R --no-release -P --no-publish -Y --no-rpm -D --no-deb -v --verbose -q --quiet -h --help --version' -- "$cur"))
+        COMPREPLY=($(compgen -W '-C --chdir -b --build-binary -n --no-pre-clean -u --upload --unsigned -p --dput-host -d --docker -B --base-image -s --docker-server -l --local -t --test -f --force -I --no-install -T --no-tag -U --no-upload -R --no-release -P --no-publish -Y --no-rpm -D --no-deb -v --verbose -q --quiet -h --help --version' -- "$cur"))
         return
     fi
 
