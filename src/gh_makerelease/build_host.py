@@ -3,6 +3,9 @@
 
 """Parse ``.config/zephyr/<packaging>.build-host`` and run remote builds over SSH.
 
+Canonical implementation: ``zfr_lib.packaging_host.remote_build`` (used by
+``zfr package``). This module remains for the legacy fallback path only.
+
 Layout (blank-line separated stanzas; ``#`` comments)::
 
     name: bastion

@@ -1,10 +1,10 @@
 # Copyright (C) 2026 Lenik <gh-utils-lenik@bodz.net>
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-"""Orchestrate project build/package via ``zfr-build`` and ``zfr-package``.
+"""Orchestrate project build/package by calling ``zfr-build`` / ``zfr-package``.
 
-Falls back to the legacy in-tree debian/nodejs + packaging/ builders when
-``zfr-build`` / ``zfr-package`` are not yet installed on PATH.
+Build and packaging logic lives in zephyr (zfr); this stage only invokes those
+CLIs. Falls back to the legacy in-tree builders only when zfr is not on PATH.
 """
 
 from __future__ import annotations

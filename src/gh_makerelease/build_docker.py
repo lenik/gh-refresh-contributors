@@ -1,7 +1,10 @@
 # Copyright (C) 2026 Lenik <gh-utils-lenik@bodz.net>
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-"""Debian package build via build4 (local Docker or remote SSH)."""
+"""Debian package build via build4 (legacy fallback when zfr-package is missing).
+
+Canonical implementation: ``zfr_lib.pkg_docker`` / ``zfr package -d``.
+"""
 
 from __future__ import annotations
 
