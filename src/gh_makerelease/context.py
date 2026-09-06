@@ -31,6 +31,7 @@ class Options:
     no_deb: bool = False
     chdir: str = ""
     dpkg_buildopts: list[str] = field(default_factory=list)
+    jobs: int = 0
 
 
 @dataclass

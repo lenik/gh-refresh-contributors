@@ -1,3 +1,17 @@
+gh-utils-lenik (2.4.7) unstable; urgency=medium
+
+  * gh-makerelease: add -j/--job N (default: CPU cores when unset) and pass
+    it to zfr-build / zfr-package during step_build.
+
+ -- Lenik (谢继雷) <lenik@bodz.net>  Sun, 06 Sep 2026 20:00:00 +0800
+
+gh-utils-lenik (2.4.7) unstable; urgency=medium
+
+  * gh-makerelease: add -j/--job N (default: CPU cores) and forward it to
+    zfr-build / zfr-package when orchestrating the build stage.
+
+ -- Lenik (谢继雷) <lenik@bodz.net>  Sun, 06 Sep 2026 20:00:00 +0800
+
 gh-utils-lenik (2.4.6) unstable; urgency=medium
 
   * gh-makerelease: step_build calls zfr-build then zfr-package when available

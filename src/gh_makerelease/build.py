@@ -35,6 +35,13 @@ def _run_tool(cmd: list[str]) -> None:
     subprocess.run(cmd, check=True)
 
 
+def _default_jobs() -> int:
+    import os
+
+    n = os.cpu_count()
+    return max(1, int(n or 1))
+
+
 def _compose_build_argv(opts: Options) -> list[str] | None:
     exe = _find_tool("zfr-build")
     if exe is None:
@@ -46,6 +53,8 @@ def _compose_build_argv(opts: Options) -> list[str] | None:
         cmd = [exe]
     if opts.chdir:
         cmd += ["-C", opts.chdir]
+    jobs = opts.jobs if opts.jobs and opts.jobs > 0 else _default_jobs()
+    cmd += ["-j", str(jobs)]
     return cmd
 
 
@@ -60,6 +69,8 @@ def _compose_package_argv(opts: Options) -> list[str] | None:
         cmd = [exe]
     if opts.chdir:
         cmd += ["-C", opts.chdir]
+    jobs = opts.jobs if opts.jobs and opts.jobs > 0 else _default_jobs()
+    cmd += ["-j", str(jobs)]
 
     if opts.local or opts.no_upload:
         cmd.append("-U")
@@ -129,7 +140,11 @@ def step_build(ctx: Context) -> None:
         except subprocess.CalledProcessError:
             quit("Build failed.")
         try:
-            build_all_packaging(ctx.projectdir, skip_rpm=ctx.opts.no_rpm)
+            build_all_packaging(
+                ctx.projectdir,
+                skip_rpm=ctx.opts.no_rpm,
+                jobs=ctx.opts.jobs,
+            )
         except subprocess.CalledProcessError:
             quit(
                 "Packaging build failed. If rpmbuild reported unpackaged "

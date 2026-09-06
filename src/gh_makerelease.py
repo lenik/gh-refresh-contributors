@@ -42,6 +42,14 @@ def _build_parser() -> argparse.ArgumentParser:
         add_help=False,
     )
     p.add_argument(
+        "-j",
+        "--job",
+        metavar="N",
+        type=int,
+        default=0,
+        help=_("Parallel jobs for zfr-build/zfr-package (default: CPU cores)"),
+    )
+    p.add_argument(
         "-C",
         "--chdir",
         metavar="DIR",
@@ -220,6 +228,7 @@ def parse_options(argv: list[str] | None = None) -> Options:
         no_deb=bool(ns.no_deb),
         chdir=ns.chdir or "",
         dpkg_buildopts=[],
+        jobs=int(ns.job or 0),
     )
     # -l/--local (and -t/--test) imply -U/--no-upload and -P/--no-publish.
     if opts.local:

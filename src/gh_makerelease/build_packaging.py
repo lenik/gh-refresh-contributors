@@ -104,11 +104,14 @@ def can_build_target(projectdir: Path, target: PackagingTarget) -> tuple[bool, s
     return False, "skip"
 
 
-def _local_make(projectdir: Path, target: PackagingTarget, pkgdir: Path) -> None:
+def _local_make(projectdir: Path, target: PackagingTarget, pkgdir: Path, *, jobs: int = 0) -> None:
     prev_force = os.environ.get("ZEPHYR_FORCE_LOCAL")
     prev_src = os.environ.get("ZEPHYR_SRCDIR")
+    prev_makeflags = os.environ.get("MAKEFLAGS")
     os.environ["ZEPHYR_FORCE_LOCAL"] = "1"
     os.environ["ZEPHYR_SRCDIR"] = str(projectdir)
+    if jobs and jobs > 0:
+        os.environ["MAKEFLAGS"] = f"-j{jobs}"
     try:
         # Local RPM uses Makefile default TOPDIR (%_topdir / $HOME/rpmbuild).
         run("make", "-C", str(pkgdir), *target.make_goals)
@@ -121,6 +124,10 @@ def _local_make(projectdir: Path, target: PackagingTarget, pkgdir: Path) -> None
             os.environ.pop("ZEPHYR_SRCDIR", None)
         else:
             os.environ["ZEPHYR_SRCDIR"] = prev_src
+        if prev_makeflags is None:
+            os.environ.pop("MAKEFLAGS", None)
+        else:
+            os.environ["MAKEFLAGS"] = prev_makeflags
 
 
 def _merge_rpmbuild_into_topdir(src: Path) -> None:
@@ -192,7 +199,12 @@ def _remote_make(projectdir: Path, target: PackagingTarget, pkgdir: Path) -> Non
     )
 
 
-def build_packaging_target(projectdir: Path | str, target: PackagingTarget) -> bool:
+def build_packaging_target(
+    projectdir: Path | str,
+    target: PackagingTarget,
+    *,
+    jobs: int = 0,
+) -> bool:
     """Build one packaging target. Return True if built, False if skipped."""
     projectdir = Path(projectdir)
     pkgdir = packaging_dir(projectdir, target)
@@ -207,17 +219,22 @@ def build_packaging_target(projectdir: Path | str, target: PackagingTarget) -> b
         return False
     if mode == "local":
         log1(f"Building packaging/{target.kind} (local)")
-        _local_make(projectdir, target, pkgdir)
+        _local_make(projectdir, target, pkgdir, jobs=jobs)
     else:
         log1(f"Building packaging/{target.kind} (remote .build-host)")
         _remote_make(projectdir, target, pkgdir)
     return True
 
 
-def build_all_packaging(projectdir: Path | str, *, skip_rpm: bool = False) -> None:
+def build_all_packaging(
+    projectdir: Path | str,
+    *,
+    skip_rpm: bool = False,
+    jobs: int = 0,
+) -> None:
     projectdir = Path(projectdir)
     for target in list_available_targets(projectdir):
         if skip_rpm and target.kind == "rpm":
             log1("Skipping RPM build (--no-rpm)")
             continue
-        build_packaging_target(projectdir, target)
+        build_packaging_target(projectdir, target, jobs=jobs)
