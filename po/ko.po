@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gh-utils-lenik 2.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-06 17:11+0800\n"
+"POT-Creation-Date: 2026-09-06 22:01+0800\n"
 "PO-Revision-Date: 2026-08-23 16:10+0800\n"
 "Last-Translator: Lenik <gh-utils-lenik@bodz.net>\n"
 "Language-Team: Korean\n"
@@ -15,99 +15,6 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-
-#: src/gh_makerelease.py:40
-msgid "Create a GitHub release with auto-detected project type"
-msgstr "자동 감지된 프로젝트 유형으로 GitHub 릴리스 생성"
-
-#: src/gh_makerelease.py:49
-msgid "Change to DIR before detecting project"
-msgstr "프로젝트 감지 전 DIR로 이동"
-
-#: src/gh_makerelease.py:55
-msgid "Debian binary-only build (no .dsc)"
-msgstr "Debian 바이너리만 빌드(.dsc 없음)"
-
-#: src/gh_makerelease.py:61
-msgid "Reuse build cache"
-msgstr "빌드 캐시 재사용"
-
-#: src/gh_makerelease.py:67
-msgid "Reuse existing artifacts; build only if missing"
-msgstr "기존 산출물 재사용(없을 때만 빌드)"
-
-#: src/gh_makerelease.py:72
-msgid "Build unsigned packages"
-msgstr "서명되지 않은 패키지 빌드"
-
-#: src/gh_makerelease.py:79
-msgid "dput upload host for .changes (debian)"
-msgstr ".changes dput 업로드 호스트(debian)"
-
-#: src/gh_makerelease.py:85
-msgid "Build debian package with build4 (Docker)"
-msgstr "build4(Docker)로 debian 패키지 빌드"
-
-#: src/gh_makerelease.py:92
-msgid "build4 target image (default: b4f-debian:trixie)"
-msgstr "build4 대상 이미지(기본: b4f-debian:trixie)"
-
-#: src/gh_makerelease.py:99
-msgid "Run build4 over SSH on SERVER (implies -d)"
-msgstr "SERVER에서 SSH로 build4 실행(-d 포함)"
-
-#: src/gh_makerelease.py:105
-#, fuzzy
-msgid "Build in local, no tag/push/release (implies -U -P)"
-msgstr "로컬만 빌드(태그/푸시/릴리스 없음)"
-
-#: src/gh_makerelease.py:111
-msgid "Alias for -l -I (local build, skip install)"
-msgstr ""
-
-#: src/gh_makerelease.py:117
-msgid "Replace existing release and tag if present"
-msgstr "기존 릴리스와 태그가 있으면 교체"
-
-#: src/gh_makerelease.py:123
-msgid "Skip sudo dpkg -i (still find debs/changes)"
-msgstr "sudo dpkg -i 건너뛰기(deb/changes는 찾음)"
-
-#: src/gh_makerelease.py:129
-msgid "Skip git tag create/push"
-msgstr "git 태그 생성/푸시 건너뛰기"
-
-#: src/gh_makerelease.py:135
-msgid "Skip dput upload to deb pool (-u reuses build artifacts)"
-msgstr "deb 풀 dput 업로드 건너뛰기(-u는 기존 빌드 산출물 재사용)"
-
-#: src/gh_makerelease.py:141
-msgid "Skip GitHub release"
-msgstr "GitHub 릴리스 건너뛰기"
-
-#: src/gh_makerelease.py:147
-msgid "Skip VSIX marketplace publish"
-msgstr "VSIX 마켓플레이스 게시 건너뛰기"
-
-#: src/gh_makerelease.py:153
-msgid "Skip RPM build (packaging/rpm)"
-msgstr "RPM 빌드 건너뛰기(rpm/Makefile)"
-
-#: src/gh_makerelease.py:159
-msgid "Skip Debian debuild"
-msgstr "Debian debuild 건너뛰기"
-
-#: src/gh_makerelease.py:166 src/gh_refresh_contributors.py:274
-msgid "Verbose logging"
-msgstr "자세한 로그"
-
-#: src/gh_makerelease.py:173 src/gh_refresh_contributors.py:281
-msgid "Less output"
-msgstr "출력 줄이기"
-
-#: src/gh_makerelease.py:179 src/gh_refresh_contributors.py:283
-msgid "Show help"
-msgstr "도움말 표시"
 
 #: src/gh_refresh_contributors.py:250
 msgid "Force GitHub to refresh the contributors list by temporarily renaming the default branch"
@@ -120,3 +27,73 @@ msgstr "사용할 브랜치(기본: main 또는 master)"
 #: src/gh_refresh_contributors.py:267
 msgid "Temporary branch name (default: temp-refresh-branch)"
 msgstr "임시 브랜치 이름(기본: temp-refresh-branch)"
+
+#: src/gh_refresh_contributors.py:274
+msgid "Verbose logging"
+msgstr "자세한 로그"
+
+#: src/gh_refresh_contributors.py:281
+msgid "Less output"
+msgstr "출력 줄이기"
+
+#: src/gh_refresh_contributors.py:283
+msgid "Show help"
+msgstr "도움말 표시"
+
+#~ msgid "Create a GitHub release with auto-detected project type"
+#~ msgstr "자동 감지된 프로젝트 유형으로 GitHub 릴리스 생성"
+
+#~ msgid "Change to DIR before detecting project"
+#~ msgstr "프로젝트 감지 전 DIR로 이동"
+
+#~ msgid "Debian binary-only build (no .dsc)"
+#~ msgstr "Debian 바이너리만 빌드(.dsc 없음)"
+
+#~ msgid "Reuse build cache"
+#~ msgstr "빌드 캐시 재사용"
+
+#~ msgid "Reuse existing artifacts; build only if missing"
+#~ msgstr "기존 산출물 재사용(없을 때만 빌드)"
+
+#~ msgid "Build unsigned packages"
+#~ msgstr "서명되지 않은 패키지 빌드"
+
+#~ msgid "dput upload host for .changes (debian)"
+#~ msgstr ".changes dput 업로드 호스트(debian)"
+
+#~ msgid "Build debian package with build4 (Docker)"
+#~ msgstr "build4(Docker)로 debian 패키지 빌드"
+
+#~ msgid "build4 target image (default: b4f-debian:trixie)"
+#~ msgstr "build4 대상 이미지(기본: b4f-debian:trixie)"
+
+#~ msgid "Run build4 over SSH on SERVER (implies -d)"
+#~ msgstr "SERVER에서 SSH로 build4 실행(-d 포함)"
+
+#, fuzzy
+#~ msgid "Build in local, no tag/push/release (implies -U -P)"
+#~ msgstr "로컬만 빌드(태그/푸시/릴리스 없음)"
+
+#~ msgid "Replace existing release and tag if present"
+#~ msgstr "기존 릴리스와 태그가 있으면 교체"
+
+#~ msgid "Skip sudo dpkg -i (still find debs/changes)"
+#~ msgstr "sudo dpkg -i 건너뛰기(deb/changes는 찾음)"
+
+#~ msgid "Skip git tag create/push"
+#~ msgstr "git 태그 생성/푸시 건너뛰기"
+
+#~ msgid "Skip dput upload to deb pool (-u reuses build artifacts)"
+#~ msgstr "deb 풀 dput 업로드 건너뛰기(-u는 기존 빌드 산출물 재사용)"
+
+#~ msgid "Skip GitHub release"
+#~ msgstr "GitHub 릴리스 건너뛰기"
+
+#~ msgid "Skip VSIX marketplace publish"
+#~ msgstr "VSIX 마켓플레이스 게시 건너뛰기"
+
+#~ msgid "Skip RPM build (packaging/rpm)"
+#~ msgstr "RPM 빌드 건너뛰기(rpm/Makefile)"
+
+#~ msgid "Skip Debian debuild"
+#~ msgstr "Debian debuild 건너뛰기"

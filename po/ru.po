@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gh-utils-lenik 2.1.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-06 17:11+0800\n"
+"POT-Creation-Date: 2026-09-06 22:01+0800\n"
 "PO-Revision-Date: 2026-08-23 21:30+0800\n"
 "Last-Translator: Lenik <gh-utils-lenik@bodz.net>\n"
 "Language-Team: Russian\n"
@@ -15,99 +15,6 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-
-#: src/gh_makerelease.py:40
-msgid "Create a GitHub release with auto-detected project type"
-msgstr "Создать релиз GitHub по автоматически определённому типу проекта"
-
-#: src/gh_makerelease.py:49
-msgid "Change to DIR before detecting project"
-msgstr "Перейти в DIR перед определением проекта"
-
-#: src/gh_makerelease.py:55
-msgid "Debian binary-only build (no .dsc)"
-msgstr "Сборка только бинарного Debian (без .dsc)"
-
-#: src/gh_makerelease.py:61
-msgid "Reuse build cache"
-msgstr "Повторно использовать кэш сборки"
-
-#: src/gh_makerelease.py:67
-msgid "Reuse existing artifacts; build only if missing"
-msgstr "Повторно использовать артефакты; собирать только при отсутствии"
-
-#: src/gh_makerelease.py:72
-msgid "Build unsigned packages"
-msgstr "Собирать неподписанные пакеты"
-
-#: src/gh_makerelease.py:79
-msgid "dput upload host for .changes (debian)"
-msgstr "Хост dput для .changes (debian)"
-
-#: src/gh_makerelease.py:85
-msgid "Build debian package with build4 (Docker)"
-msgstr "Собрать debian-пакет через build4 (Docker)"
-
-#: src/gh_makerelease.py:92
-msgid "build4 target image (default: b4f-debian:trixie)"
-msgstr "Целевой образ build4 (по умолчанию: b4f-debian:trixie)"
-
-#: src/gh_makerelease.py:99
-msgid "Run build4 over SSH on SERVER (implies -d)"
-msgstr "Запустить build4 по SSH на SERVER (подразумевает -d)"
-
-#: src/gh_makerelease.py:105
-#, fuzzy
-msgid "Build in local, no tag/push/release (implies -U -P)"
-msgstr "Только локальная сборка, без тега/push/релиза"
-
-#: src/gh_makerelease.py:111
-msgid "Alias for -l -I (local build, skip install)"
-msgstr ""
-
-#: src/gh_makerelease.py:117
-msgid "Replace existing release and tag if present"
-msgstr "Заменить существующий релиз и тег"
-
-#: src/gh_makerelease.py:123
-msgid "Skip sudo dpkg -i (still find debs/changes)"
-msgstr "Пропустить sudo dpkg -i (всё равно ищет deb/changes)"
-
-#: src/gh_makerelease.py:129
-msgid "Skip git tag create/push"
-msgstr "Пропустить создание/отправку git-тега"
-
-#: src/gh_makerelease.py:135
-msgid "Skip dput upload to deb pool (-u reuses build artifacts)"
-msgstr "Пропустить dput в deb pool (-u переиспользует артефакты)"
-
-#: src/gh_makerelease.py:141
-msgid "Skip GitHub release"
-msgstr "Пропустить релиз GitHub"
-
-#: src/gh_makerelease.py:147
-msgid "Skip VSIX marketplace publish"
-msgstr "Пропустить публикацию VSIX в marketplace"
-
-#: src/gh_makerelease.py:153
-msgid "Skip RPM build (packaging/rpm)"
-msgstr "Пропустить сборку RPM (rpm/Makefile)"
-
-#: src/gh_makerelease.py:159
-msgid "Skip Debian debuild"
-msgstr "Пропустить debuild Debian"
-
-#: src/gh_makerelease.py:166 src/gh_refresh_contributors.py:274
-msgid "Verbose logging"
-msgstr "Подробный журнал"
-
-#: src/gh_makerelease.py:173 src/gh_refresh_contributors.py:281
-msgid "Less output"
-msgstr "Меньше вывода"
-
-#: src/gh_makerelease.py:179 src/gh_refresh_contributors.py:283
-msgid "Show help"
-msgstr "Показать справку"
 
 #: src/gh_refresh_contributors.py:250
 msgid "Force GitHub to refresh the contributors list by temporarily renaming the default branch"
@@ -120,3 +27,73 @@ msgstr "Ветка (по умолчанию: main или master)"
 #: src/gh_refresh_contributors.py:267
 msgid "Temporary branch name (default: temp-refresh-branch)"
 msgstr "Имя временной ветки (по умолчанию: temp-refresh-branch)"
+
+#: src/gh_refresh_contributors.py:274
+msgid "Verbose logging"
+msgstr "Подробный журнал"
+
+#: src/gh_refresh_contributors.py:281
+msgid "Less output"
+msgstr "Меньше вывода"
+
+#: src/gh_refresh_contributors.py:283
+msgid "Show help"
+msgstr "Показать справку"
+
+#~ msgid "Create a GitHub release with auto-detected project type"
+#~ msgstr "Создать релиз GitHub по автоматически определённому типу проекта"
+
+#~ msgid "Change to DIR before detecting project"
+#~ msgstr "Перейти в DIR перед определением проекта"
+
+#~ msgid "Debian binary-only build (no .dsc)"
+#~ msgstr "Сборка только бинарного Debian (без .dsc)"
+
+#~ msgid "Reuse build cache"
+#~ msgstr "Повторно использовать кэш сборки"
+
+#~ msgid "Reuse existing artifacts; build only if missing"
+#~ msgstr "Повторно использовать артефакты; собирать только при отсутствии"
+
+#~ msgid "Build unsigned packages"
+#~ msgstr "Собирать неподписанные пакеты"
+
+#~ msgid "dput upload host for .changes (debian)"
+#~ msgstr "Хост dput для .changes (debian)"
+
+#~ msgid "Build debian package with build4 (Docker)"
+#~ msgstr "Собрать debian-пакет через build4 (Docker)"
+
+#~ msgid "build4 target image (default: b4f-debian:trixie)"
+#~ msgstr "Целевой образ build4 (по умолчанию: b4f-debian:trixie)"
+
+#~ msgid "Run build4 over SSH on SERVER (implies -d)"
+#~ msgstr "Запустить build4 по SSH на SERVER (подразумевает -d)"
+
+#, fuzzy
+#~ msgid "Build in local, no tag/push/release (implies -U -P)"
+#~ msgstr "Только локальная сборка, без тега/push/релиза"
+
+#~ msgid "Replace existing release and tag if present"
+#~ msgstr "Заменить существующий релиз и тег"
+
+#~ msgid "Skip sudo dpkg -i (still find debs/changes)"
+#~ msgstr "Пропустить sudo dpkg -i (всё равно ищет deb/changes)"
+
+#~ msgid "Skip git tag create/push"
+#~ msgstr "Пропустить создание/отправку git-тега"
+
+#~ msgid "Skip dput upload to deb pool (-u reuses build artifacts)"
+#~ msgstr "Пропустить dput в deb pool (-u переиспользует артефакты)"
+
+#~ msgid "Skip GitHub release"
+#~ msgstr "Пропустить релиз GitHub"
+
+#~ msgid "Skip VSIX marketplace publish"
+#~ msgstr "Пропустить публикацию VSIX в marketplace"
+
+#~ msgid "Skip RPM build (packaging/rpm)"
+#~ msgstr "Пропустить сборку RPM (rpm/Makefile)"
+
+#~ msgid "Skip Debian debuild"
+#~ msgstr "Пропустить debuild Debian"

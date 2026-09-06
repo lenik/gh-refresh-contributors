@@ -24,6 +24,7 @@ BuildRequires:  asciidoctor
 Requires:       python3
 Requires:       git
 Requires:       gh
+Requires:       zephyr
 
 %description
 This package provides:
@@ -32,9 +33,7 @@ This package provides:
 (e.g. main or master) to a temporary name and renames it back, which
 triggers GitHub to refresh the repository contributors list on the web
 interface.
-* gh-makerelease: creates a GitHub release from the version in debian/changelog,
-including a source tarball, Debian packages, and (when packaging/
-recipes exist) RPM and other platform artifacts.
+* gh-makerelease: shortcut that execs zfr-publish (zephyr).
 .
 Requires a GitHub CLI (gh) authenticated session and a git repo with
 remote "origin" pointing to the GitHub repository.
@@ -63,7 +62,6 @@ meson install -C build --destdir=%{buildroot}
 %{_bindir}/gh-refresh-contributors
 %{_bindir}/gh_utils_lib.py
 %{_bindir}/gh_utils_version.py
-%{_bindir}/gh_makerelease/
 %{_datadir}/bash-completion/completions/gh-makerelease
 %{_datadir}/bash-completion/completions/gh-refresh-contributors
 %{_mandir}/man1/gh-makerelease.1*

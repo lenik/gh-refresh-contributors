@@ -1,3 +1,12 @@
+gh-utils-lenik (2.4.8) unstable; urgency=medium
+
+  * gh-makerelease: become a simple shortcut that execs zfr-publish (or
+    ``zfr publish``); remove the in-tree gh_makerelease/ implementation.
+  * Depends on zephyr; drop obsolete unit tests and RPM %files for
+    %{_bindir}/gh_makerelease/. Docs and man pages updated.
+
+ -- Lenik (谢继雷) <lenik@bodz.net>  Sun, 06 Sep 2026 22:01:43 +0800
+
 gh-utils-lenik (2.4.7) unstable; urgency=medium
 
   * gh-makerelease: add -j/--job N (default: CPU cores when unset) and pass

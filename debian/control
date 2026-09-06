@@ -9,8 +9,8 @@ Rules-Requires-Root: no
 
 Package: gh-utils-lenik
 Architecture: all
-Depends: python3, git (>= 1:2), gh, ${misc:Depends}
-Recommends: devscripts, dpkg-dev, dput, rsync
+Depends: python3, git (>= 1:2), gh, zephyr, ${misc:Depends}
+Recommends: bash-completion
 Description: GitHub CLI helper tools
  This package provides:
  .
@@ -18,9 +18,8 @@ Description: GitHub CLI helper tools
     (e.g. main or master) to a temporary name and renames it back, which
     triggers GitHub to refresh the repository contributors list on the web
     interface.
-  * gh-makerelease: creates a GitHub release from the version in debian/changelog,
-    including a source tarball, Debian packages, and (when packaging/
-    recipes exist) RPM and other platform artifacts.
+  * gh-makerelease: shortcut that execs zfr-publish (zephyr). Prefer
+    ``zfr publish`` / ``zfr-publish`` directly.
  .
  Requires a GitHub CLI (gh) authenticated session and a git repo with
  remote "origin" pointing to the GitHub repository.

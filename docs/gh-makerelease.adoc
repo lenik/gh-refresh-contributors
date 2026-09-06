@@ -7,100 +7,45 @@ v{project-version}, {project-year}
 :man-linkstyle: blue R <>
 :nofooter:
 
-== NAME
+== Name
 
-gh-makerelease - create a GitHub release with auto-detected project type
+gh-makerelease - shortcut for zfr-publish
 
-== SYNOPSIS
+== Synopsis
 
 *gh-makerelease* [_OPTIONS_]
 
-== DESCRIPTION
+== Description
 
-*gh-makerelease* detects the project type at the repository root (_debian_, _vsix_, or _nodejs_), builds artifacts, tags _vVERSION_, and creates a GitHub release with a source tarball and build outputs. Requires *gh*(1) authenticated for GitHub.
+*gh-makerelease* is a thin shortcut for *zfr-publish*(1) from the *zephyr*
+package. It searches *PATH* for *zfr-publish*, or for *zfr* and runs
+*zfr publish*, then *exec*s that program with the same arguments.
 
-The tool is implemented in Python 3 as package _gh_makerelease_, with a shared building context (_Context_ / _Options_). The pipeline is detect → prereqs → git tag → build → VSIX publish / deb upload → GitHub release.
+All option semantics (including *-l* / *--local*, *-t* / *--test*, uploads,
+and marketplace publish) are defined by *zfr-publish*. Prefer calling
+*zfr-publish* or *zfr publish* directly.
 
-For _debian_ projects it runs *debuild*(1) or *dpkg-buildpackage*(1). When _packaging/rpm/Makefile_ (or legacy _rpm/Makefile_) is present and this host has *rpmbuild*(1) (or a matching _.build-host_), it builds binary/source RPMs (local builds use *%_topdir*, usually _$HOME/rpmbuild_; remote builds use _packaging/rpm/out_ under the project tree, then add new files into *%_topdir* without overwriting or deleting existing ones). When a remote build is not preserved, only the remote _build_dir_ is removed. Other _packaging/_ recipes (win32 mingw/innosetup/wix, macos, arch, freebsd) are built when present and buildable locally or via _.config/zephyr/<packaging>.build-host_ (project then _$HOME_; remote sync/SSH/fetch/clean is done here, not by packaging Makefiles). The GitHub release gets one source tarball: the Debian upstream archive when present, otherwise *git archive* (RPM _SOURCES_ tarballs are omitted when an _.src.rpm_ is built). Attachments include _.deb_, _.dsc_, RPM packages, _.src.rpm_, and _packaging/*/out_ artifacts as applicable. For _vsix_ and _nodejs_ it runs *pnpm package*. Release notes come from _debian/changelog_ (debian) or the latest commit message (vsix/nodejs).
+If neither *zfr-publish* nor *zfr* is found, the command exits *127*.
 
-=== VSIX extensions
+== Options
 
-After a successful *pnpm package*, when not using *-l* (*--local*), the extension is published to the Visual Studio Marketplace (*vsce publish*) and to Open VSX (*ovsx publish*) when credentials are available.
+Any options are forwarded unchanged to *zfr-publish*(1). See that manual
+(or *zfr publish -h*) for the full list.
 
-Personal access tokens are read from the first non-empty line of each file:
-
-* _~/.identity/azure-devops.id_ - Azure DevOps PAT with Marketplace (Manage) scope for *vsce*(1) (*VSCE_PAT*).
-* _~/.identity/open-vsx.id_ - Open VSX token for *ovsx*(1) (*OVSX_PAT*).
-
-If a file is missing or empty, that registry is skipped with a log message.
-
-== OPTIONS
-
-*-C*, *--chdir* _DIR_::
-  Change to _DIR_ before detecting the project type and version. Use for monorepo subdirectories (e.g. _zfr/_ inside _zephyr_). Default is the current working directory (not necessarily the git repository root).
-
-*-b*, *--build-binary*::
-  Debian binary-only build (*-b*); no _.dsc_. Default is a full source+binary build so the _.dsc_ is attached to the release.
-*-n*, *--no-pre-clean*::
-  Reuse build cache (passed through to Debian builds).
-*-u*, *--upload*::
-  Reuse existing version-scoped build artifacts when present; only rebuild if they are missing. Still installs, uploads, and creates the GitHub release.
-*--unsigned*::
-  Build unsigned Debian packages (*-us -uc*).
-*-p*, *--dput-host* _HOST_::
-  Upload the _.changes_ file with *dput*(1) to _HOST_ after a Debian build. Required for dput unless set in _~/.config/gh-makerelease.options_ (or _\$XDG_CONFIG_HOME/gh-makerelease.options_). One option per line; lines starting with _#_ are ignored. Command-line options override the config file.
-*-d*, *--docker*::
-  Build the Debian package with *build4*(1) inside Docker. Default target image is _b4f-debian:trixie_ (_b4f-<distro>:<dist>_ is _<distro>:<dist>_ with CDN mirrors). Only for debian projects.
-*-B*, *--base-image* _IMAGE_::
-  *build4* *-t* target image (default: _b4f-debian:trixie_).
-*-s*, *--docker-server* _SERVER_::
-  Run *build4* on _SERVER_ over SSH (implies *-d*). Sources are rsync'd to a temp dir on the server; built _.deb_/_.dsc_ artifacts are rsync'd back.
-*-l*, *--local*::
-  Build only; do not tag, push, publish to marketplaces, or create a GitHub release.
-  Implies *-U* (*--no-upload*) and *-P* (*--no-publish*).
-*-t*, *--test*::
-  Alias for *-l* *-I*: local build without installing packages (*sudo dpkg -i*).
-*-f*, *--force*::
-  If the release or tag already exists, delete it and recreate. Use with care.
-*-I*, *--no-install*::
-  Skip *sudo dpkg -i* after a Debian build (artifacts are still located). Useful for CI or when root is unavailable; combine with *-l* for a local build-only dry run (or use *-t*/*--test*).
-*-T*, *--no-tag*::
-  Skip creating and pushing the git release tag.
-*-U*, *--no-upload*::
-  Skip *dput* upload of the _.changes_ file to the Debian pool (distinct from *-u*/*--upload*, which reuses existing build artifacts). Implied by *-l*/*--local*.
-*-R*, *--no-release*::
-  Skip creating the GitHub release (artifacts may still be built and uploaded elsewhere).
-*-P*, *--no-publish*::
-  Skip publishing the VSIX to Visual Studio Marketplace and Open VSX. Implied by *-l*/*--local*.
-*-Y*, *--no-rpm*::
-  Skip RPM build when _packaging/rpm_ (or legacy _rpm/_) is present; other packaging targets may still run.
-*-D*, *--no-deb*::
-  Skip Debian *debuild*/*dpkg-buildpackage* (RPM and other steps may still run).
-
-If a version tag already exists locally or on origin but points at *HEAD*, it is reused without *-f*. A tag on a different commit still requires *-f*. An existing GitHub release still requires *-f* (unless *-R*/*--no-release*).
-
-=== Debian upload (*dput*)
-
-After installing built _.deb_ packages locally, *gh-makerelease* runs *dput -f* _HOST_ on the version-matched _.changes_ file when *-p* / *--dput-host* is set (from the command line or config file). On failure it retries up to 3 times with a 1s delay (covers transient *post_upload_command* SSH drops). *dput* verifies the OpenPGP signature on the _.changes_ and _.dsc_ files before upload. A message such as _Error checking signature from … SignatureVerifyError: 0_ means verification failed; upload may still proceed with *-f*. Common causes: the build was unsigned (*--unsigned* / *debuild -us -uc*), *debuild* could not sign (no maintainer key or agent), or the signing key is missing or untrusted in your keyring.
-
-*-v*, *--verbose*::
-  Enable verbose logging to stderr.
-*-q*, *--quiet*::
-  Reduce verbosity.
 *-h*, *--help*::
-  Print usage and exit.
+  Handled by *zfr-publish* after *exec*.
 
 == EXIT STATUS
 
-0 on success; non-zero on error (invalid options, not a git repo, build failure, marketplace publish failure, *gh* not authenticated, or release creation failure).
+Same as *zfr-publish*(1) on success. *127* if *zfr-publish* / *zfr* is missing.
 
 == SEE ALSO
 
-*build4*(1), *debuild*(1), *dput*(1), *gh*(1), *git*(1), *ovsx*(1), *vsce*(1), *debian/changelog*(5)
+*zfr*(1), *zfr-publish*(1), *zfr-release*(1), *gh*(1), *git*(1)
 
 == AUTHOR
 
-Lenik <gh-utils-lenik@bodz.net>
+{project-author} <{project-email}>
 
 == LICENSE
 

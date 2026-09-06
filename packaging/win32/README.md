@@ -17,7 +17,7 @@ cd packaging\win32\wix
 ```
 
 From a Unix checkout, `make -C packaging/win32` builds locally when tools
-exist (mingw-w64 / wine / wixl). Remote Windows builds use **gh-makerelease**
+exist (mingw-w64 / wine / wixl). Remote Windows builds use **zfr-publish**
 with a `.build-host` file (not `host.sh`).
 
 ### Local / cross
@@ -26,9 +26,9 @@ with a `.build-host` file (not `host.sh`).
 - **innosetup** (Windows): `build.cmd` → `build.ps1` → `ISCC.exe`
 - **innosetup** (Unix cross): `wine` + `ISCC.exe` (`INNOSETUP_DIR`)
 - **wix** (Windows): `build.cmd` → `build.ps1` → WiX 4 (`wix`) or WiX 3 (`candle`/`light`)
-- **wix** (Unix): optional `wixl`; else remote via gh-makerelease
+- **wix** (Unix): optional `wixl`; else remote via zfr-publish
 
-### `.build-host` (gh-makerelease)
+### `.build-host` (zfr-publish)
 
 ```
 <project>/.config/gh-utils-lenik/<packaging>.build-host

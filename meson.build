@@ -69,7 +69,7 @@ foreach name, src : apps
     )
 endforeach
 
-# Shared lib (builddir + install) for same-dir imports.
+# Shared lib (builddir + install) for same-dir imports (gh-refresh-contributors).
 custom_target(
     'gh_utils_lib',
     input: 'src/gh_utils_lib.py',
@@ -82,47 +82,6 @@ custom_target(
 
 # version_py is already generated into the builddir by configure_file.
 install_data(version_py, install_dir: bindir)
-
-# Package modules next to entry scripts (builddir copy + install).
-gmr_py_modules = [
-    'src/gh_makerelease/__init__.py',
-    'src/gh_makerelease/artifacts.py',
-    'src/gh_makerelease/build.py',
-    'src/gh_makerelease/build_debian.py',
-    'src/gh_makerelease/build_docker.py',
-    'src/gh_makerelease/build_nodejs.py',
-    'src/gh_makerelease/build_rpm.py',
-    'src/gh_makerelease/context.py',
-    'src/gh_makerelease/deb_upload.py',
-    'src/gh_makerelease/detect.py',
-    'src/gh_makerelease/gh_release.py',
-    'src/gh_makerelease/git_tag.py',
-    'src/gh_makerelease/prereqs.py',
-    'src/gh_makerelease/util.py',
-    'src/gh_makerelease/vsix_publish.py',
-]
-
-run_command(
-    py,
-    '-c',
-    '''
-import pathlib, shutil, sys
-src = pathlib.Path(sys.argv[1])
-dst = pathlib.Path(sys.argv[2])
-dst.mkdir(parents=True, exist_ok=True)
-for p in src.glob("*.py"):
-    shutil.copy2(p, dst / p.name)
-''',
-    meson.current_source_dir() / 'src' / 'gh_makerelease',
-    meson.current_build_dir() / 'gh_makerelease',
-    check: true,
-)
-
-install_subdir(
-    'src/gh_makerelease',
-    install_dir: bindir,
-    exclude_directories: ['__pycache__'],
-)
 
 foreach name : apps.keys()
     install_data(

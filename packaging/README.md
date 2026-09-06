@@ -6,7 +6,7 @@ Local builds: `make -C packaging/<platform>` (or `… local`). `lib/host.sh`
 checks whether this host can build a target (`can-local`).
 
 Remote builds (`.config/gh-utils-lenik/<packaging>.build-host`) are orchestrated by
-**gh-makerelease**, not by these Makefiles.
+**zfr-publish**, not by these Makefiles.
 
 | Platform | Directory | Build |
 |----------|-----------|-------|

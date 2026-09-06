@@ -8,7 +8,7 @@ make -C packaging/macos
 
 writes `packaging/macos/out/<pkg>-<ver>.pkg` via `pkgbuild`.
 
-On non-macOS hosts, use **gh-makerelease** with:
+On non-macOS hosts, use **zfr-publish** with:
 
 ```
 <project>/.config/gh-utils-lenik/macos.build-host

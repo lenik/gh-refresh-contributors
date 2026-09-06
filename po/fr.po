@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gh-utils-lenik 2.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-06 17:11+0800\n"
+"POT-Creation-Date: 2026-09-06 22:01+0800\n"
 "PO-Revision-Date: 2026-08-23 16:10+0800\n"
 "Last-Translator: Lenik <gh-utils-lenik@bodz.net>\n"
 "Language-Team: French\n"
@@ -15,99 +15,6 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-
-#: src/gh_makerelease.py:40
-msgid "Create a GitHub release with auto-detected project type"
-msgstr "Créer une publication GitHub selon le type de projet détecté"
-
-#: src/gh_makerelease.py:49
-msgid "Change to DIR before detecting project"
-msgstr "Se placer dans DIR avant de détecter le projet"
-
-#: src/gh_makerelease.py:55
-msgid "Debian binary-only build (no .dsc)"
-msgstr "Construction Debian binaire uniquement (sans .dsc)"
-
-#: src/gh_makerelease.py:61
-msgid "Reuse build cache"
-msgstr "Réutiliser le cache de construction"
-
-#: src/gh_makerelease.py:67
-msgid "Reuse existing artifacts; build only if missing"
-msgstr "Réutiliser les artefacts existants ; construire seulement si absent"
-
-#: src/gh_makerelease.py:72
-msgid "Build unsigned packages"
-msgstr "Construire des paquets non signés"
-
-#: src/gh_makerelease.py:79
-msgid "dput upload host for .changes (debian)"
-msgstr "Hôte dput pour .changes (debian)"
-
-#: src/gh_makerelease.py:85
-msgid "Build debian package with build4 (Docker)"
-msgstr "Construire le paquet debian avec build4 (Docker)"
-
-#: src/gh_makerelease.py:92
-msgid "build4 target image (default: b4f-debian:trixie)"
-msgstr "Image cible build4 (par défaut : b4f-debian:trixie)"
-
-#: src/gh_makerelease.py:99
-msgid "Run build4 over SSH on SERVER (implies -d)"
-msgstr "Exécuter build4 sur SERVER via SSH (implique -d)"
-
-#: src/gh_makerelease.py:105
-#, fuzzy
-msgid "Build in local, no tag/push/release (implies -U -P)"
-msgstr "Construction locale uniquement, sans tag/push/publication"
-
-#: src/gh_makerelease.py:111
-msgid "Alias for -l -I (local build, skip install)"
-msgstr ""
-
-#: src/gh_makerelease.py:117
-msgid "Replace existing release and tag if present"
-msgstr "Remplacer la publication et le tag existants le cas échéant"
-
-#: src/gh_makerelease.py:123
-msgid "Skip sudo dpkg -i (still find debs/changes)"
-msgstr "Ignorer sudo dpkg -i (recherche quand même deb/changes)"
-
-#: src/gh_makerelease.py:129
-msgid "Skip git tag create/push"
-msgstr "Ignorer la création/poussée du tag git"
-
-#: src/gh_makerelease.py:135
-msgid "Skip dput upload to deb pool (-u reuses build artifacts)"
-msgstr "Ignorer l'envoi dput vers le pool deb (-u réutilise les artefacts)"
-
-#: src/gh_makerelease.py:141
-msgid "Skip GitHub release"
-msgstr "Ignorer la publication GitHub"
-
-#: src/gh_makerelease.py:147
-msgid "Skip VSIX marketplace publish"
-msgstr "Ignorer la publication sur le marketplace VSIX"
-
-#: src/gh_makerelease.py:153
-msgid "Skip RPM build (packaging/rpm)"
-msgstr "Ignorer la construction RPM (rpm/Makefile)"
-
-#: src/gh_makerelease.py:159
-msgid "Skip Debian debuild"
-msgstr "Ignorer debuild Debian"
-
-#: src/gh_makerelease.py:166 src/gh_refresh_contributors.py:274
-msgid "Verbose logging"
-msgstr "Journalisation détaillée"
-
-#: src/gh_makerelease.py:173 src/gh_refresh_contributors.py:281
-msgid "Less output"
-msgstr "Moins de sortie"
-
-#: src/gh_makerelease.py:179 src/gh_refresh_contributors.py:283
-msgid "Show help"
-msgstr "Afficher l'aide"
 
 #: src/gh_refresh_contributors.py:250
 msgid "Force GitHub to refresh the contributors list by temporarily renaming the default branch"
@@ -120,3 +27,73 @@ msgstr "Branche à utiliser (par défaut : main ou master)"
 #: src/gh_refresh_contributors.py:267
 msgid "Temporary branch name (default: temp-refresh-branch)"
 msgstr "Nom de branche temporaire (par défaut : temp-refresh-branch)"
+
+#: src/gh_refresh_contributors.py:274
+msgid "Verbose logging"
+msgstr "Journalisation détaillée"
+
+#: src/gh_refresh_contributors.py:281
+msgid "Less output"
+msgstr "Moins de sortie"
+
+#: src/gh_refresh_contributors.py:283
+msgid "Show help"
+msgstr "Afficher l'aide"
+
+#~ msgid "Create a GitHub release with auto-detected project type"
+#~ msgstr "Créer une publication GitHub selon le type de projet détecté"
+
+#~ msgid "Change to DIR before detecting project"
+#~ msgstr "Se placer dans DIR avant de détecter le projet"
+
+#~ msgid "Debian binary-only build (no .dsc)"
+#~ msgstr "Construction Debian binaire uniquement (sans .dsc)"
+
+#~ msgid "Reuse build cache"
+#~ msgstr "Réutiliser le cache de construction"
+
+#~ msgid "Reuse existing artifacts; build only if missing"
+#~ msgstr "Réutiliser les artefacts existants ; construire seulement si absent"
+
+#~ msgid "Build unsigned packages"
+#~ msgstr "Construire des paquets non signés"
+
+#~ msgid "dput upload host for .changes (debian)"
+#~ msgstr "Hôte dput pour .changes (debian)"
+
+#~ msgid "Build debian package with build4 (Docker)"
+#~ msgstr "Construire le paquet debian avec build4 (Docker)"
+
+#~ msgid "build4 target image (default: b4f-debian:trixie)"
+#~ msgstr "Image cible build4 (par défaut : b4f-debian:trixie)"
+
+#~ msgid "Run build4 over SSH on SERVER (implies -d)"
+#~ msgstr "Exécuter build4 sur SERVER via SSH (implique -d)"
+
+#, fuzzy
+#~ msgid "Build in local, no tag/push/release (implies -U -P)"
+#~ msgstr "Construction locale uniquement, sans tag/push/publication"
+
+#~ msgid "Replace existing release and tag if present"
+#~ msgstr "Remplacer la publication et le tag existants le cas échéant"
+
+#~ msgid "Skip sudo dpkg -i (still find debs/changes)"
+#~ msgstr "Ignorer sudo dpkg -i (recherche quand même deb/changes)"
+
+#~ msgid "Skip git tag create/push"
+#~ msgstr "Ignorer la création/poussée du tag git"
+
+#~ msgid "Skip dput upload to deb pool (-u reuses build artifacts)"
+#~ msgstr "Ignorer l'envoi dput vers le pool deb (-u réutilise les artefacts)"
+
+#~ msgid "Skip GitHub release"
+#~ msgstr "Ignorer la publication GitHub"
+
+#~ msgid "Skip VSIX marketplace publish"
+#~ msgstr "Ignorer la publication sur le marketplace VSIX"
+
+#~ msgid "Skip RPM build (packaging/rpm)"
+#~ msgstr "Ignorer la construction RPM (rpm/Makefile)"
+
+#~ msgid "Skip Debian debuild"
+#~ msgstr "Ignorer debuild Debian"

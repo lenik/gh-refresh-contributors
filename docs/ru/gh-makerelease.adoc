@@ -2,59 +2,37 @@
 {project-author} <{project-email}>
 v{project-version}, {project-year}
 :doctype: manpage
-:manmanual: Пользовательские команды
+:manmanual: User Commands
 :mansource: gh-makerelease
 :man-linkstyle: blue R <>
 :nofooter:
 
-== ИМЯ
+== Name
 
-gh-makerelease - Создать релиз GitHub по автоматически определённому типу проекта
+gh-makerelease - shortcut for zfr-publish
 
-== СИНОПСИС
+== Synopsis
 
 *gh-makerelease* [_OPTIONS_]
 
-== ОПИСАНИЕ
+== Description
 
-*gh-makerelease* detects _debian_, _vsix_, or _nodejs_ projects, builds packages, tags _vVERSION_, and creates a GitHub release. Requires authenticated *gh*(1).
+*gh-makerelease* is a thin shortcut for *zfr-publish*(1) (zephyr). It *exec*s
+*zfr-publish* (or *zfr publish*) with the same arguments. Prefer *zfr-publish*
+directly. See *zfr-publish*(1) for options (*-l*, *-t*, etc.).
 
-Pipeline: detect → prereqs → git tag → build → VSIX publish / deb upload → GitHub release.
+== EXIT STATUS
 
-For _debian_ projects: *debuild*(1) or *dpkg-buildpackage*(1); optional *make -C rpm rpm srpm*. One source tarball on the release (Debian upstream when present). Attachments: _.deb_, _.dsc_, _.rpm_, _.src.rpm_.
+Same as *zfr-publish*(1). *127* if *zfr-publish* / *zfr* is missing.
 
-== ПАРАМЕТРЫ
+== SEE ALSO
 
-*-C*, *--chdir* _DIR_:: change directory before detection (monorepos).
-*-T*, *--no-tag*:: skip git tag.
-*-U*, *--no-upload*:: skip dput pool upload.
-*-R*, *--no-release*:: skip GitHub release.
-*-P*, *--no-publish*:: skip VSIX marketplace publish.
-*-Y*, *--no-rpm*:: skip RPM build.
-*-D*, *--no-deb*:: skip Debian debuild.
-*-l*, *--local*:: build only, no tag/push/release (implies *-U* *-P*).
-*-t*, *--test*:: alias for *-l* *-I* (local build, skip install).
-*-I*, *--no-install*:: skip *sudo dpkg -i*.
-*-u*, *--upload*:: reuse existing artifacts.
-*--unsigned*:: unsigned Debian build.
-*-p*, *--dput-host* _HOST_:: dput upload host.
-*-f*, *--force*:: replace existing tag/release.
-*-v*, *--verbose*:: verbose logging.
-*-q*, *--quiet*:: less output.
-*-h*, *--help*:: show help.
+*zfr*(1), *zfr-publish*(1)
 
-== КОД ВОЗВРАТА
+== AUTHOR
 
-0 on success; non-zero on error.
+{project-author} <{project-email}>
 
-== СМОТРИ ТАКЖЕ
-
-*build4*(1), *debuild*(1), *dput*(1), *gh*(1), *git*(1)
-
-== АВТОР
-
-Lenik <gh-utils-lenik@bodz.net>
-
-== ЛИЦЕНЗИЯ
+== LICENSE
 
 AGPL-3.0-or-later
